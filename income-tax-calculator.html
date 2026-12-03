@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Income Tax Calculator South Africa 2025/2026 | CalcVibe</title>
-<meta name="description" content="Calculate your South African income tax using SARS 2025/2026 brackets. Includes rebates and medical aid tax credits. Free, accurate, no sign-up.">
-<meta name="keywords" content="PAYE calculator South Africa 2025, income tax calculator SARS, South Africa income tax 2025 2026, SARS tax brackets, income tax calculator">
+<title>Income Tax Calculator South Africa 2026/27 (SARS) | CalcVibe</title>
+<meta name="description" content="Work out your South African income tax for 2026/27 with the latest SARS brackets, rebates, medical aid credits and retirement annuity deductions, step by step.">
+<meta name="keywords" content="income tax calculator South Africa, SARS income tax calculator 2026/27, tax brackets 2026/27, PAYE calculator, how much tax do I pay, retirement annuity tax deduction">
+<link rel="canonical" href="https://calcvibe.co.za/income-tax-calculator">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -464,6 +465,27 @@
     .related-grid { grid-template-columns: 1fr; }
     nav { padding: 0 1rem; }
   }
+
+  /* December 2026 layout: inputs and result side by side (see .cv-* in calcvibe.css) */
+  .page-header { padding: 2.25rem 1.5rem 2rem; }
+  .results { margin-top: 0; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  .related { margin-top: 1.5rem; }
+  .related-grid { grid-template-columns: repeat(3, 1fr); }
+  .cv-breakdown tr.sub th, .cv-breakdown tr.sub td { color: #fff; font-weight: 600; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  footer { margin-top: 2rem; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel { padding: 1.25rem; }
+    .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .calc-intro { font-size: 0.8rem; line-height: 1.55; margin-top: 0.6rem; }
+  }
 </style>
 <link rel="stylesheet" href="/calcvibe.css">
 </head>
@@ -472,194 +494,215 @@
 <a href="#main" class="skip-link">Skip to calculator</a>
 
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
     <span>Income Tax Calculator</span>
   </div>
 </nav>
 
 <div class="page-header">
-  <div class="eyebrow">PAYE Tax · 2025/2026</div>
+  <div class="eyebrow">Income Tax · <span data-tax="year">2026/27</span></div>
   <h1>Income Tax Calculator</h1>
-  <p class="page-sub">Calculate your annual PAYE tax using current SARS 2025/2026 brackets.</p>
-  <p class="calc-intro">South Africa uses a progressive tax system where different portions of your income are taxed at increasing rates. This calculator applies the current SARS 2025/2026 brackets, primary and secondary rebates, and medical aid credits to estimate your annual PAYE liability. Use it when preparing for tax season, negotiating a salary, or simply understanding your effective tax rate.</p>
+  <p class="page-sub">Your income tax for the year, with the latest SARS brackets, rebates and deductions.</p>
+  <p class="calc-intro">South Africa taxes income on a sliding scale: each slice of your income is taxed at its own rate. This calculator applies the SARS <span data-tax="yearLong">2026/2027</span> brackets, your age rebate, medical aid tax credits and retirement fund deductions, and shows the whole sum step by step. It's useful at tax-return time, when planning retirement annuity contributions, or to see your real tax rate.</p>
 </div>
 
-<main id="main">
-  <div class="calc-card">
-    <div class="mode-toggle" role="group" aria-label="Income period">
-      <button type="button" class="mode-btn active" id="btnAnnual" aria-pressed="true" onclick="setMode('annual')">
-        <span aria-hidden="true">📅</span> Annual Income
-      </button>
-      <button type="button" class="mode-btn" id="btnMonthly" aria-pressed="false" onclick="setMode('monthly')">
-        <span aria-hidden="true">🗓️</span> Monthly Income
-      </button>
-    </div>
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
 
-    <div class="calc-body">
-      <div class="info-row">
-        <span class="info-row-label"><span aria-hidden="true">🇿🇦</span> SARS Tax Year</span>
-        <span class="info-row-value">2025 / 2026</span>
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="mode-toggle" role="group" aria-label="Income period">
+        <button type="button" class="mode-btn active" id="btnAnnual" aria-pressed="true" onclick="setMode('annual')">
+          <span aria-hidden="true">📅</span> Per year
+        </button>
+        <button type="button" class="mode-btn" id="btnMonthly" aria-pressed="false" onclick="setMode('monthly')">
+          <span aria-hidden="true">🗓️</span> Per month
+        </button>
       </div>
 
-      <div class="field">
-        <label id="incomeLabel" for="grossIncome">Annual Gross Income</label>
-        <div class="input-wrap">
-          <span class="input-prefix">R</span>
-          <input type="text" class="js-money" id="grossIncome" placeholder="0" data-share aria-describedby="grossIncome-help">
+      <div class="calc-body">
+        <div class="info-row">
+          <span class="info-row-label"><span aria-hidden="true">🇿🇦</span> SARS Tax Year</span>
+          <span class="info-row-value" data-tax="yearSpaced">2026 / 2027</span>
         </div>
-        <span class="input-help" id="grossIncome-help">Your total income before tax. Use the toggle above for an annual or monthly figure.</span>
-      </div>
 
-      <div class="field">
-        <label for="ageBracket">Age Bracket</label>
-        <select id="ageBracket" data-share onchange="calculate()" aria-describedby="ageBracket-help">
-          <option value="under65">Under 65</option>
-          <option value="65to74">65 – 74</option>
-          <option value="75plus">75+</option>
-        </select>
-        <span class="input-help" id="ageBracket-help">SARS grants a larger tax rebate from age 65, and again from 75.</span>
-      </div>
+        <div class="field">
+          <label id="incomeLabel" for="grossIncome">Gross income for the year</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="grossIncome" placeholder="0" value="400000" data-share aria-describedby="grossIncome-help">
+          </div>
+          <span class="input-help" id="grossIncome-help">All your taxable income before tax: salary, bonuses, commission and taxable benefits. Switch to "Per month" to enter a monthly amount.</span>
+        </div>
 
-      <div class="field">
-        <label for="medMembers">Medical Aid Members</label>
-        <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
-          <option value="0">None</option>
-          <option value="1">1 member (you only)</option>
-          <option value="2">2 members (you + 1 dependant)</option>
-          <option value="3">3 members</option>
-          <option value="4">4 members</option>
-          <option value="5">5+ members</option>
-        </select>
-        <span class="input-help" id="medMembers-help">Everyone on your medical aid (you plus dependants). Each adds a monthly tax credit.</span>
-      </div>
+        <div class="field">
+          <label id="retLabel" for="retContrib">Retirement fund contributions for the year <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="retContrib" placeholder="0" value="" data-share aria-describedby="retContrib-help">
+          </div>
+          <span class="input-help" id="retContrib-help">Pension, provident and retirement annuity (RA) contributions. Deductible up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your income, to a maximum of <span data-tax="retirementDeduction.cap">R 350 000</span> a year.</span>
+        </div>
 
-      <div class="results" id="results" aria-live="polite" aria-atomic="true">
-        <div class="result-row">
-          <span class="result-label">Annual Gross Income</span>
-          <span class="result-value" id="resGross">R 0</span>
+        <div class="field">
+          <label for="ageBracket">Your age</label>
+          <select id="ageBracket" data-share onchange="calculate()" aria-describedby="ageBracket-help">
+            <option value="under65">Under 65</option>
+            <option value="65to74">65 – 74</option>
+            <option value="75plus">75 or older</option>
+          </select>
+          <span class="input-help" id="ageBracket-help">Your age on the last day of the tax year (28 February). SARS gives a bigger rebate from 65, and again from 75.</span>
         </div>
-        <div class="result-row">
-          <span class="result-label">Taxable Income</span>
-          <span class="result-value" id="resTaxable">R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Tax Before Rebates</span>
-          <span class="result-value" id="resTaxBeforeRebates">R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Primary Rebate</span>
-          <span class="result-value deduct" id="resPrimaryRebate">− R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Medical Tax Credit</span>
-          <span class="result-value deduct" id="resMedCredit">− R 0</span>
-        </div>
-        <div class="result-row total">
-          <span class="result-label">Annual Tax Payable</span>
-          <span class="result-value" id="resAnnualTax">R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Effective Tax Rate</span>
-          <span class="result-value" id="resEffectiveRate">0.0%</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Monthly Tax (PAYE)</span>
-          <span class="result-value" id="resMonthlyTax">R 0</span>
-        </div>
-      </div>
 
-      <div class="result-actions">
-        <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resAnnualTax', this)">Copy tax payable</button>
-        <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+        <div class="field">
+          <label for="medMembers">People on your medical aid</label>
+          <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
+            <option value="0">None / no medical aid</option>
+            <option value="1">1 (just you)</option>
+            <option value="2">2 (you + 1 dependant)</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+          <span class="input-help" id="medMembers-help">You plus your dependants, for the whole year. Each person gives you a tax credit.</span>
+        </div>
       </div>
     </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Your income tax">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Income tax for the year</div>
+            <div class="cv-headline-value" id="resAnnualTax">R 0</div>
+            <div class="cv-headline-sub"><span id="resMonthlyTax">R 0</span> a month (PAYE)</div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody>
+              <tr><th scope="row">Gross income</th><td id="resGross"></td></tr>
+              <tr id="rowRet"><th scope="row">Retirement deduction<span class="cv-row-note" id="retNote"></span></th><td class="deduct" id="resRet"></td></tr>
+              <tr class="sub"><th scope="row">Taxable income</th><td id="resTaxable"></td></tr>
+              <tr><th scope="row">Tax from the SARS table</th><td id="resTaxBeforeRebates"></td></tr>
+              <tr><th scope="row" id="rebateLabel">Primary rebate</th><td class="deduct" id="resRebate"></td></tr>
+              <tr id="rowMed"><th scope="row">Medical aid tax credits</th><td class="deduct" id="resMedCredit"></td></tr>
+              <tr class="total"><th scope="row">Tax payable</th><td id="resTaxTotal"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resEffectiveRate">0%</span><span class="cv-rate-label">of your gross income goes to tax (effective rate)</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resMarginal">0%</span><span class="cv-rate-label" id="resMarginalLabel">tax on each extra rand (marginal rate)</span></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resAnnualTax', this)">Copy tax payable</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" href="#steps" style="text-decoration:none">See the working ↓</a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- Explainer -->
-  <div class="accordion" id="accLearn">
-    <div class="accordion-header" onclick="toggleAccordion('accLearn')">
-      <span class="accordion-title">How Income Tax Works in South Africa</span>
-      <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  <!-- Step by step -->
+  <section class="cv-panel" id="steps" aria-labelledby="stepsTitle">
+    <h2 id="stepsTitle">Your tax, step by step</h2>
+    <p>How SARS works out tax on your income, using your numbers and the <span data-tax="year">2026/27</span> tables.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Brackets -->
+  <section class="cv-panel" aria-labelledby="bracketsTitle">
+    <h2 id="bracketsTitle">SARS tax brackets for <span data-tax="year">2026/27</span></h2>
+    <p>For the tax year 1 March 2026 to 28 February 2027. Each rate applies only to the part of your taxable income inside that band.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Taxable income (per year)</th><th scope="col">Tax</th></tr></thead>
+        <tbody id="bracketBody">
+          <tr><td>R 0 – R 245 100</td><td>18% of taxable income</td></tr>
+          <tr><td>R 245 101 – R 383 100</td><td>R 44 118 + 26% of income above R 245 100</td></tr>
+          <tr><td>R 383 101 – R 530 200</td><td>R 79 998 + 31% of income above R 383 100</td></tr>
+          <tr><td>R 530 201 – R 695 800</td><td>R 125 599 + 36% of income above R 530 200</td></tr>
+          <tr><td>R 695 801 – R 887 000</td><td>R 185 215 + 39% of income above R 695 800</td></tr>
+          <tr><td>R 887 001 – R 1 878 600</td><td>R 259 783 + 41% of income above R 887 000</td></tr>
+          <tr><td>R 1 878 601 and above</td><td>R 666 339 + 45% of income above R 1 878 600</td></tr>
+        </tbody>
+      </table>
     </div>
-    <div class="accordion-body">
-      <div class="explainer">
-        <h2>How South African income tax works</h2>
-        <p>SARS uses a <strong>progressive sliding scale</strong> — different portions of your income are taxed at progressively higher rates. Only the income within each bracket is taxed at that bracket's rate, not your entire income.</p>
+    <p style="margin-top:1rem;margin-bottom:0">Rebates: <span data-tax="rebates.primary">R 17 820</span> for everyone, plus <span data-tax="rebates.secondary">R 9 765</span> from age 65 and another <span data-tax="rebates.tertiary">R 3 249</span> from 75. Medical aid tax credits: <span data-tax="medCredit.main">R 376</span> a month each for you and your first dependant, and <span data-tax="medCredit.additional">R 254</span> a month for each other dependant.</p>
+  </section>
 
-        <p><strong>2025/2026 Tax Brackets:</strong></p>
-        <ul style="font-size:0.85rem;color:var(--ink-light);font-weight:300;line-height:1.7;padding-left:1.2rem;margin-bottom:0.75rem;">
-          <li>R0 – R237,100: 18%</li>
-          <li>R237,101 – R370,500: 26% on the amount above R237,100, plus R42,678</li>
-          <li>R370,501 – R512,800: 31% on the amount above R370,500, plus R77,362</li>
-          <li>R512,801 – R673,000: 36% on the amount above R512,800, plus R121,475</li>
-          <li>R673,001 – R857,900: 39% on the amount above R673,000, plus R179,147</li>
-          <li>R857,901 – R1,817,000: 41% on the amount above R857,900, plus R251,258</li>
-          <li>R1,817,001+: 45% on the amount above R1,817,000, plus R644,489</li>
-        </ul>
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about income tax</h2>
 
-        <p><strong>Tax rebates</strong> are fixed amounts subtracted directly from your tax liability, not your income. Every taxpayer under 65 receives the <strong>Primary Rebate (R17,235)</strong>. If you are 65 or older you also receive the <strong>Secondary Rebate (R9,444)</strong>. At 75 or older the <strong>Tertiary Rebate (R3,145)</strong> applies as well.</p>
+    <details>
+      <summary>How much tax do I pay in South Africa?</summary>
+      <p>It depends on your taxable income for the year. SARS applies the brackets above, so the first <span data-tax="brackets.0.upTo">R 245 100</span> is taxed at <span data-tax="brackets.0.rate" data-fmt="pct">18%</span>, the next slice at <span data-tax="brackets.1.rate" data-fmt="pct">26%</span>, and so on up to <span data-tax="brackets.6.rate" data-fmt="pct">45%</span>. Your rebate and any medical aid credits then come off. Enter your income above to see your own figure and the full working.</p>
+    </details>
 
-        <div class="formula-box">Annual Tax = <span>Tax on brackets</span> − Rebate(s) − Medical Credit &nbsp;(minimum R 0)</div>
+    <details>
+      <summary>What is the difference between my marginal and effective tax rate?</summary>
+      <p>Your marginal rate is the rate on the last rand you earn: the band your income reaches. Your effective rate is your total tax divided by your gross income. Because the lower slices of income are taxed at lower rates, and the rebate comes off, your effective rate is always lower than your marginal rate. Moving into a higher band only affects the income above that band's starting point, never the income below it.</p>
+    </details>
 
-        <p><strong>Medical Aid Tax Credits</strong> reduce your tax liability by R383 per month for the first two beneficiaries (you and one dependant) and R258 per month for each additional member. The credit is non-refundable — it can only reduce your tax to zero.</p>
+    <details>
+      <summary>How much can I earn before I pay tax?</summary>
+      <p>For <span data-tax="year">2026/27</span> the tax threshold is <span data-tax="thresholds.under65">R 99 000</span> a year if you're under 65, <span data-tax="thresholds.65to74">R 153 250</span> from 65, and <span data-tax="thresholds.75plus">R 171 300</span> from 75. Below that, the rebate cancels out all the tax.</p>
+    </details>
 
-        <p><strong>Marginal rate vs effective rate:</strong> Your <em>marginal rate</em> is the rate applied to your last rand of income — the highest bracket you reach. Your <em>effective rate</em> is your total tax divided by your gross income. The effective rate is always lower than the marginal rate because lower income portions are taxed at lower rates. For example, a R600,000 annual income has a marginal rate of 36% but an effective rate of around 22%.</p>
+    <details>
+      <summary>How do retirement annuity contributions affect my tax?</summary>
+      <p>Contributions to a retirement annuity, pension fund or provident fund are deducted from your income before tax is worked out, up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your income and a maximum of <span data-tax="retirementDeduction.cap">R 350 000</span> a year. Amounts above the limit carry over to future years. Enter your contributions above to see the effect on your tax for the year.</p>
+    </details>
 
-        <p>This calculator does not account for retirement annuity deductions, pension fund contributions, or other allowable deductions that may further reduce your taxable income. For complex tax situations consult a registered tax practitioner.</p>
-      </div>
-    </div>
-  </div>
+    <details>
+      <summary>Should I use this or the Salary Tax Calculator?</summary>
+      <p>Use this page for your tax over a whole year, for example at tax-return time or when you have income from more than one source. Use the <a href="/salary-calculator">Salary Tax Calculator</a> to see your monthly take-home pay after PAYE, UIF and payslip deductions.</p>
+    </details>
+  </section>
 
   <!-- Related calculators -->
   <div class="related">
     <div class="related-title">Related Calculators</div>
     <div class="related-grid">
-      <a href="/salary-calculator.html" class="related-card">
-        💼 Salary Calculator
-      </a>
-      <a href="/thirteenth-cheque-calculator.html" class="related-card">
-        🎁 13th Cheque Calculator
-      </a>
+      <a href="/salary-calculator" class="related-card"><span aria-hidden="true">💰</span> Salary Tax Calculator (monthly)</a>
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/thirteenth-cheque-calculator" class="related-card"><span aria-hidden="true">🎁</span> 13th Cheque Calculator</a>
     </div>
   </div>
 </main>
 
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> income tax tables</div>
+
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
-  <div class="footer-disclaimer">For estimation purposes only. Tax legislation may change — always verify with SARS or a registered tax practitioner.</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Tax legislation may change, so always verify with SARS or a registered tax practitioner.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Tax</span> <strong id="stickyTax">R 0</strong><span>/ year</span>
+  <a href="#resultCard">See breakdown</a>
+</div>
+
 <script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
 <script>
+  const C = CalcVibe;
+  const T = C.TAX;
   let mode = 'annual';
 
-  const BRACKETS = [
-    { min: 0,       max: 237100,   base: 0,      rate: 0.18 },
-    { min: 237100,  max: 370500,   base: 42678,  rate: 0.26 },
-    { min: 370500,  max: 512800,   base: 77362,  rate: 0.31 },
-    { min: 512800,  max: 673000,   base: 121475, rate: 0.36 },
-    { min: 673000,  max: 857900,   base: 179147, rate: 0.39 },
-    { min: 857900,  max: 1817000,  base: 251258, rate: 0.41 },
-    { min: 1817000, max: Infinity, base: 644489, rate: 0.45 }
-  ];
+  function R(n) {
+    const v = Math.round(n * 100) / 100;
+    return C.fmtR(v, v % 1 === 0 ? 0 : 2);
+  }
+  const pct = C.fmtPct;
+  function setText(id, text) { document.getElementById(id).textContent = text; }
 
-  const REBATES = {
-    under65: 17235,
-    '65to74': 17235 + 9444,
-    '75plus': 17235 + 9444 + 3145
-  };
-
-  const THRESHOLDS = {
-    under65: 95750,
-    '65to74': 148217,
-    '75plus': 165689
-  };
+  const REBATE_LABEL = { under65: 'Primary rebate', '65to74': 'Primary + secondary rebate', '75plus': 'Primary, secondary + tertiary rebate' };
 
   function setMode(m) {
     mode = m;
@@ -668,69 +711,95 @@
     document.getElementById('btnMonthly').classList.toggle('active', !isAnnual);
     document.getElementById('btnAnnual').setAttribute('aria-pressed', isAnnual ? 'true' : 'false');
     document.getElementById('btnMonthly').setAttribute('aria-pressed', isAnnual ? 'false' : 'true');
-    document.getElementById('incomeLabel').textContent = isAnnual ? 'Annual Gross Income' : 'Monthly Gross Income';
+    document.getElementById('incomeLabel').textContent = isAnnual ? 'Gross income for the year' : 'Gross income per month';
+    document.getElementById('retLabel').firstChild.textContent = isAnnual ? 'Retirement fund contributions for the year ' : 'Retirement fund contributions per month ';
     calculate();
   }
 
-  function calcTaxBeforeRebates(annualIncome) {
-    for (let i = BRACKETS.length - 1; i >= 0; i--) {
-      const b = BRACKETS[i];
-      if (annualIncome > b.min) {
-        return b.base + (annualIncome - b.min) * b.rate;
-      }
-    }
-    return 0;
-  }
-
-  function calcMedicalCredit(members) {
-    const m = parseInt(members, 10);
-    if (m === 0) return 0;
-    if (m === 1) return 383 * 12;
-    if (m === 2) return 383 * 2 * 12;
-    return (383 * 2 + 258 * (m - 2)) * 12;
-  }
-
-  function fmt(n) {
-    return 'R ' + Math.round(n).toLocaleString('en-ZA');
-  }
-
-  function fmtDeduct(n) {
-    return '− R ' + Math.round(n).toLocaleString('en-ZA');
+  function renderBrackets() {
+    document.getElementById('bracketBody').innerHTML = T.brackets.map((b, i) => {
+      const range = b.upTo === Infinity ? `${R(b.from + 1)} and above` : `${i === 0 ? 'R 0' : R(b.from + 1)} – ${R(b.upTo)}`;
+      const tax = i === 0 ? `${pct(b.rate)} of taxable income` : `${R(b.base)} + ${pct(b.rate)} of income above ${R(b.from)}`;
+      return `<tr><td>${range}</td><td>${tax}</td></tr>`;
+    }).join('');
   }
 
   function calculate() {
-    const raw = CalcVibe.parseVal(document.getElementById('grossIncome').value);
+    const k = mode === 'annual' ? 1 : 12;
+    const annualGross = C.parseVal(document.getElementById('grossIncome').value) * k;
+    const annualRet = C.parseVal(document.getElementById('retContrib').value) * k;
     const age = document.getElementById('ageBracket').value;
-    const members = document.getElementById('medMembers').value;
+    const members = parseInt(document.getElementById('medMembers').value, 10) || 0;
 
-    const annualGross = mode === 'annual' ? raw : raw * 12;
+    const deductible = C.retirementDeductible(annualRet, annualGross);
+    const taxable = annualGross - deductible;
+    const band = C.taxBand(taxable);
+    const before = C.taxBeforeRebates(taxable);
+    const rebate = C.rebateFor(age);
+    const afterRebate = Math.max(0, before - rebate);
+    const medAnnual = C.medCreditMonthly(members) * 12;
+    const medUsed = Math.min(medAnnual, afterRebate);
+    const tax = afterRebate - medUsed;
+    const rebateUsed = Math.min(rebate, before);
 
-    const taxableIncome = annualGross; // no additional deductions in this calculator
-    const taxBeforeRebates = Math.max(0, calcTaxBeforeRebates(taxableIncome));
-    const rebate = REBATES[age];
-    const taxAfterRebates = Math.max(0, taxBeforeRebates - rebate);
-    const medCredit = calcMedicalCredit(members);
-    const annualTaxPayable = Math.max(0, taxAfterRebates - medCredit);
+    setText('resAnnualTax', R(tax));
+    setText('resMonthlyTax', R(tax / 12));
+    setText('stickyTax', R(tax));
+    setText('resGross', R(annualGross));
+    setText('resRet', '− ' + R(deductible));
+    setText('retNote', deductible < annualRet ? `capped (you entered ${R(annualRet)})` : '');
+    setText('resTaxable', R(taxable));
+    setText('resTaxBeforeRebates', R(before));
+    setText('rebateLabel', REBATE_LABEL[age]);
+    setText('resRebate', '− ' + R(rebateUsed));
+    setText('resMedCredit', '− ' + R(medUsed));
+    setText('resTaxTotal', R(tax));
+    document.getElementById('rowRet').hidden = annualRet === 0;
+    document.getElementById('rowMed').hidden = members === 0;
+    setText('resEffectiveRate', pct(annualGross > 0 ? tax / annualGross : 0));
+    setText('resMarginal', afterRebate > 0 ? pct(band.rate) : '0%');
+    setText('resMarginalLabel', afterRebate > 0 ? 'tax on each extra rand (marginal rate)' : 'you are below the tax threshold');
 
-    const effectiveRate = annualGross > 0 ? (annualTaxPayable / annualGross) * 100 : 0;
-    const monthlyPAYE = annualTaxPayable / 12;
-
-    document.getElementById('resGross').textContent = fmt(annualGross);
-    document.getElementById('resTaxable').textContent = fmt(taxableIncome);
-    document.getElementById('resTaxBeforeRebates').textContent = fmt(taxBeforeRebates);
-    document.getElementById('resPrimaryRebate').textContent = fmtDeduct(rebate);
-    document.getElementById('resMedCredit').textContent = fmtDeduct(medCredit);
-    document.getElementById('resAnnualTax').textContent = fmt(annualTaxPayable);
-    document.getElementById('resEffectiveRate').textContent = effectiveRate.toFixed(1) + '%';
-    document.getElementById('resMonthlyTax').textContent = fmt(monthlyPAYE);
+    // Step by step
+    const s = [];
+    if (mode === 'monthly') s.push(`Turn your monthly income into a yearly figure: ${R(annualGross / 12)} × 12 = <strong>${R(annualGross)}</strong>.`);
+    else s.push(`Start with your gross income for the year: <strong>${R(annualGross)}</strong>.`);
+    if (annualRet > 0) {
+      s.push(`Take off the retirement contributions you can deduct: ${R(deductible)}` +
+        (deductible < annualRet ? ` (the limit is ${pct(T.retirementDeduction.pct)} of your income, up to ${R(T.retirementDeduction.cap)}; the other ${R(annualRet - deductible)} carries over to next year)` : '') +
+        `. Taxable income: ${R(annualGross)} − ${R(deductible)} = <strong>${R(taxable)}</strong>.`);
+    }
+    if (taxable <= T.thresholds[age]) {
+      s.push(`For your age, tax only starts above <strong>${R(T.thresholds[age])}</strong> a year. Your taxable income is below that, so you pay <strong>no income tax</strong>.`);
+    } else {
+      if (band.from === 0) {
+        s.push(`Apply the SARS table. Income up to ${R(band.upTo)} is taxed at ${pct(band.rate)}: ${pct(band.rate)} × ${R(taxable)} = <strong>${R(before)}</strong>.`);
+      } else {
+        const range = band.upTo === Infinity ? `above ${R(band.from)}` : `between ${R(band.from + 1)} and ${R(band.upTo)}`;
+        s.push(`Apply the SARS table. ${R(taxable)} falls in the band ${range}: ${R(band.base)} + ${pct(band.rate)} × (${R(taxable)} − ${R(band.from)}) = ` +
+          `${R(band.base)} + ${R(before - band.base)} = <strong>${R(before)}</strong>.` +
+          `<span class="cv-step-sub">${R(band.base)} is the tax on the first ${R(band.from)}; only the ${R(taxable - band.from)} above that is taxed at ${pct(band.rate)}.</span>`);
+      }
+      s.push(`Subtract your rebate (${REBATE_LABEL[age].toLowerCase()}): ${R(before)} − ${R(rebate)} = <strong>${R(afterRebate)}</strong>.`);
+      if (medAnnual > 0) {
+        s.push(`Subtract medical aid tax credits for ${members === 1 ? '1 person' : members + ' people'}: ${R(C.medCreditMonthly(members))} a month × 12 = ${R(medAnnual)}. ` +
+          `${R(afterRebate)} − ${R(medUsed)} = <strong>${R(tax)}</strong>.` +
+          (medUsed < medAnnual ? `<span class="cv-step-sub">The credits can bring your tax down to R 0, but not below.</span>` : ''));
+      }
+      s.push(`Your income tax for the year is <strong>${R(tax)}</strong>, or ${R(tax / 12)} a month. That is ${pct(annualGross > 0 ? tax / annualGross : 0)} of your gross income.`);
+    }
+    document.getElementById('stepsList').innerHTML = s.map(x => `<li>${x}</li>`).join('');
   }
 
-  // Route money formatting through the shared SA formatter (2 decimals, space groups)
-  fmt = function (n) { return CalcVibe.fmtR(n); };
-  fmtDeduct = function (n) { return CalcVibe.fmtRdeduct(n); };
+  function initStickyBar() {
+    const bar = document.getElementById('stickyBar');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(e => { bar.hidden = e[0].isIntersecting; }, { threshold: 0.15 }).observe(document.getElementById('resultCard'));
+  }
 
-  // Init
+  renderBrackets();
   calculate();
+  initStickyBar();
 </script>
 </body>
 </html>

@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Salary Tax Calculator South Africa — Take-Home Pay | CalcVibe</title>
-<meta name="description" content="Calculate your monthly take-home pay after PAYE, UIF, and medical aid credits. Free South African salary calculator using SARS 2025/2026 tax tables.">
-<meta name="keywords" content="salary calculator South Africa, take-home pay calculator, net salary South Africa, PAYE UIF deductions, take-home salary 2025">
+<title>Salary Tax Calculator South Africa 2026/27 — Take-Home Pay | CalcVibe</title>
+<meta name="description" content="Work out your take-home pay after PAYE and UIF with the SARS 2026/27 tax tables. See your tax step by step, including medical aid credits and pension.">
+<meta name="keywords" content="salary tax calculator South Africa, take-home pay calculator, how to calculate tax on salary, PAYE calculator 2026/27, net salary South Africa, SARS, UIF">
+<link rel="canonical" href="https://calcvibe.co.za/salary-calculator">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -362,37 +363,6 @@
 
   .formula-box span { color: var(--accent); font-weight: 600; }
 
-  /* ACCORDION */
-  .accordion {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    margin-top: 1.5rem;
-    overflow: hidden;
-    animation: fadeUp 0.5s ease 0.35s both;
-  }
-  .accordion-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem 1.75rem;
-    cursor: pointer;
-    background: var(--white);
-    transition: background 0.15s;
-  }
-  .accordion-header:hover { background: var(--bg); }
-  .accordion-title {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-light);
-  }
-  .accordion-chevron { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.25s; color: var(--ink-light); }
-  .accordion.open .accordion-chevron { transform: rotate(180deg); }
-  .accordion-body { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.45s ease, padding 0.25s ease; }
-  .accordion.open .accordion-body { padding: 0 1.5rem 1.5rem; max-height: 9000px; }
-  .accordion-body .explainer { border: none; padding: 0; margin-top: 0; background: transparent; border-radius: 0; animation: none; }
 
   /* RELATED */
   .related {
@@ -471,6 +441,25 @@
     .related-grid { grid-template-columns: 1fr; }
     nav { padding: 0 1rem; }
   }
+
+  /* December 2026 layout: inputs and result side by side (see .cv-* in calcvibe.css) */
+  .page-header { padding: 2.25rem 1.5rem 2rem; }
+  .results { margin-top: 0; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  .related { margin-top: 1.5rem; }
+  .related-grid { grid-template-columns: repeat(3, 1fr); }
+  footer { margin-top: 2rem; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel { padding: 1.25rem; }
+    .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .calc-intro { font-size: 0.8rem; line-height: 1.55; margin-top: 0.6rem; }
+  }
 </style>
 <link rel="stylesheet" href="/calcvibe.css">
 </head>
@@ -479,247 +468,351 @@
 <a href="#main" class="skip-link">Skip to calculator</a>
 
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
-    <span>Salary Calculator</span>
+    <span>Salary Tax Calculator</span>
   </div>
 </nav>
 
 <div class="page-header">
-  <div class="eyebrow">Take-Home Pay · South Africa</div>
-  <h1>Salary Calculator</h1>
-  <p class="page-sub">See your monthly take-home pay after PAYE, UIF, and medical aid credits.</p>
-  <p class="calc-intro">Your gross salary and the amount deposited into your bank account are rarely the same. This calculator applies PAYE income tax, UIF contributions, and medical aid tax credits to show your real monthly take-home pay. It's useful for comparing job offers, budgeting, or checking whether your payslip deductions look correct.</p>
+  <div class="eyebrow">Take-Home Pay · <span data-tax="year">2026/27</span></div>
+  <h1>Salary Tax Calculator</h1>
+  <p class="page-sub">See your take-home pay after PAYE and UIF, and exactly how the tax is worked out.</p>
+  <p class="calc-intro">Enter your monthly salary to see what lands in your bank account after PAYE income tax and UIF. The calculator uses the SARS <span data-tax="yearLong">2026/2027</span> tax tables and shows every step of the sum, so you can check a payslip, compare job offers or plan a budget.</p>
 </div>
 
-<main id="main">
-  <div class="calc-card">
-    <div class="calc-body">
-      <div class="info-row">
-        <span class="info-row-label"><span aria-hidden="true">🇿🇦</span> SARS Tax Year</span>
-        <span class="info-row-value">2025 / 2026</span>
-      </div>
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
 
-      <div class="field">
-        <label for="monthlyGross">Monthly Gross Salary</label>
-        <div class="input-wrap">
-          <span class="input-prefix">R</span>
-          <input type="text" class="js-money" id="monthlyGross" placeholder="0" value="25000" data-share aria-describedby="monthlyGross-help">
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="info-row">
+          <span class="info-row-label"><span aria-hidden="true">🇿🇦</span> SARS Tax Year</span>
+          <span class="info-row-value" data-tax="yearSpaced">2026 / 2027</span>
         </div>
-        <span class="input-help" id="monthlyGross-help">Your full salary before deductions. Enter the monthly amount.</span>
-      </div>
 
-      <div class="field">
-        <label for="ageBracket">Age Bracket</label>
-        <select id="ageBracket" data-share onchange="calculate()" aria-describedby="ageBracket-help">
-          <option value="under65">Under 65</option>
-          <option value="65to74">65 – 74</option>
-          <option value="75plus">75+</option>
-        </select>
-        <span class="input-help" id="ageBracket-help">SARS grants a larger tax rebate from age 65, and again from 75.</span>
-      </div>
+        <div class="field">
+          <label for="monthlyGross">Monthly gross salary</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="monthlyGross" placeholder="0" value="25000" data-share aria-describedby="monthlyGross-help">
+          </div>
+          <span class="input-help" id="monthlyGross-help">Your salary before any deductions, per month (the "gross" or "basic" figure on your payslip).</span>
+        </div>
 
-      <div class="field">
-        <label for="medMembers">Medical Aid Members</label>
-        <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
-          <option value="0">None</option>
-          <option value="1">1 member (you only)</option>
-          <option value="2">2 members (you + 1 dependant)</option>
-          <option value="3">3 members</option>
-          <option value="4">4 members</option>
-          <option value="5">5+ members</option>
-        </select>
-        <span class="input-help" id="medMembers-help">Everyone on your medical aid (you plus dependants). Each adds a monthly tax credit.</span>
-      </div>
+        <div class="field">
+          <label for="ageBracket">Your age</label>
+          <select id="ageBracket" data-share onchange="calculate()" aria-describedby="ageBracket-help">
+            <option value="under65">Under 65</option>
+            <option value="65to74">65 – 74</option>
+            <option value="75plus">75 or older</option>
+          </select>
+          <span class="input-help" id="ageBracket-help">SARS gives a bigger tax rebate from age 65, and again from 75.</span>
+        </div>
 
-      <div class="field">
-        <div class="label-row">
-          <label style="margin-bottom:0" for="retirementPct">Retirement Fund Contribution</label>
-          <span class="label-note">Reduces taxable income</span>
+        <div class="field">
+          <label for="medMembers">People on your medical aid</label>
+          <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
+            <option value="0">None / no medical aid</option>
+            <option value="1">1 (just you)</option>
+            <option value="2">2 (you + 1 dependant)</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+          <span class="input-help" id="medMembers-help">You plus your dependants. Each person gives you a monthly tax credit that lowers your PAYE.</span>
         </div>
-        <div class="input-wrap" style="margin-top:0.5rem">
-          <span class="input-prefix" style="left:14px;font-size:1rem">%</span>
-          <input type="number" id="retirementPct" placeholder="0" value="0" data-share oninput="calculate()" min="0" max="27.5" step="0.5" style="padding-left:2.2rem" aria-describedby="retirementPct-help">
-        </div>
-        <span class="input-help" id="retirementPct-help">Pension, provident or RA contributions as a % of salary. Tax-deductible up to 27.5%.</span>
-      </div>
 
-      <div class="results" id="results" aria-live="polite" aria-atomic="true">
-        <div class="result-row">
-          <span class="result-label">Gross Monthly Salary</span>
-          <span class="result-value" id="resGross">R 0</span>
+        <div class="field" id="premiumField" hidden>
+          <label for="medPremium">Medical aid premium you pay <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="medPremium" placeholder="0" value="" data-share aria-describedby="medPremium-help">
+          </div>
+          <span class="input-help" id="medPremium-help">If your medical aid comes off your payslip, enter your monthly share so the take-home matches your payslip. It doesn't change the tax credit.</span>
         </div>
-        <div class="result-row" id="rowRetirement">
-          <span class="result-label">Retirement Deduction</span>
-          <span class="result-value deduct" id="resRetirement">− R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Taxable Monthly Income</span>
-          <span class="result-value" id="resTaxableMonthly">R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">Monthly PAYE</span>
-          <span class="result-value deduct" id="resPAYE">− R 0</span>
-        </div>
-        <div class="result-row">
-          <span class="result-label">UIF (1%, capped at R177.12)</span>
-          <span class="result-note" id="uifCeilingNote">UIF ceiling already reached on your monthly salary.</span>
-          <span class="result-value deduct" id="resUIF">− R 0</span>
-        </div>
-        <div class="result-row" id="rowMedCredit">
-          <span class="result-label">Medical Aid Tax Credit</span>
-          <span class="result-value credit" id="resMedCredit">+ R 0</span>
-        </div>
-        <div class="result-row total">
-          <span class="result-label">Net Take-Home Pay</span>
-          <span class="result-value" id="resNetPay">R 0</span>
-        </div>
-      </div>
 
-      <div class="result-actions">
-        <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resNetPay', this)">Copy take-home</button>
-        <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+        <div class="field">
+          <div class="label-row">
+            <label style="margin-bottom:0" for="retirementPct">Pension, provident or RA contribution</label>
+            <span class="label-note">lowers your tax</span>
+          </div>
+          <div class="input-wrap" style="margin-top:0.5rem">
+            <span class="input-prefix">%</span>
+            <input type="number" id="retirementPct" placeholder="0" value="0" data-share oninput="calculate()" min="0" max="50" step="0.5" inputmode="decimal" aria-describedby="retirementPct-help">
+          </div>
+          <span class="input-help" id="retirementPct-help">The % of your salary that goes to a retirement fund each month (often 5% – 7.5% on a payslip). Leave at 0 if none. SARS lets you deduct up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your income, to a maximum of <span data-tax="retirementDeduction.cap">R 350 000</span> a year.</span>
+        </div>
       </div>
     </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Your take-home pay">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Your take-home pay</div>
+            <div class="cv-headline-value"><span id="resNetPay">R 0</span><span style="font-size:0.9rem;font-family:'Epilogue',sans-serif;color:rgba(255,255,255,0.72)"> / month</span></div>
+            <div class="cv-headline-sub"><span id="resNetYear">R 0</span> a year</div>
+          </div>
+          <table class="cv-breakdown">
+            <thead>
+              <tr><th scope="col">&nbsp;</th><th scope="col">Per month</th><th scope="col">Per year</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Gross salary</th><td id="mGross"></td><td id="yGross"></td></tr>
+              <tr id="rowRet"><th scope="row">Retirement contribution</th><td class="deduct" id="mRet"></td><td class="deduct" id="yRet"></td></tr>
+              <tr><th scope="row">PAYE income tax<span class="cv-row-note" id="payeNote"></span></th><td class="deduct" id="mPaye"></td><td class="deduct" id="yPaye"></td></tr>
+              <tr><th scope="row">UIF<span class="cv-row-note" id="uifNote"></span></th><td class="deduct" id="mUif"></td><td class="deduct" id="yUif"></td></tr>
+              <tr id="rowPrem"><th scope="row">Medical aid premium</th><td class="deduct" id="mPrem"></td><td class="deduct" id="yPrem"></td></tr>
+              <tr class="total"><th scope="row">Take-home pay</th><td id="mNet"></td><td id="yNet"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resEffRate">0%</span><span class="cv-rate-label">of your gross salary goes to PAYE</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resMarginal">0%</span><span class="cv-rate-label" id="resMarginalLabel">tax on each extra rand you earn</span></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resNetPay', this)">Copy take-home</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" href="#steps" style="text-decoration:none">See the working ↓</a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="accordion" id="accLearn">
-    <div class="accordion-header" onclick="toggleAccordion('accLearn')">
-      <span class="accordion-title">How Your Salary Deductions Work in South Africa</span>
-      <svg class="accordion-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  <!-- Step by step -->
+  <section class="cv-panel" id="steps" aria-labelledby="stepsTitle">
+    <h2 id="stepsTitle">Your tax, step by step</h2>
+    <p>This is how PAYE on your salary is worked out, using your numbers and the SARS <span data-tax="year">2026/27</span> tables. It updates as you change the calculator.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Common salaries -->
+  <section class="cv-panel" aria-labelledby="exTitle">
+    <h2 id="exTitle">Take-home pay on common salaries</h2>
+    <p>For someone under 65 with no medical aid or retirement contributions, in the <span data-tax="year">2026/27</span> tax year, rounded to the nearest rand. Click a salary to load it into the calculator.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Gross / month</th><th scope="col">PAYE</th><th scope="col">UIF</th><th scope="col">Take-home</th></tr></thead>
+        <tbody id="exBody"></tbody>
+      </table>
     </div>
-    <div class="accordion-body">
-      <div class="explainer">
-        <h2>Gross pay vs net take-home pay</h2>
-        <p>Your <strong>gross salary</strong> is what your employer pays before any deductions. Your <strong>net salary</strong> (take-home pay) is what lands in your bank account after PAYE tax and UIF are deducted. The gap between the two is often larger than people expect.</p>
+  </section>
 
-        <div class="formula-box">Net Pay = Gross − PAYE (after credits) − UIF</div>
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about tax on your salary</h2>
 
-        <p><strong>PAYE (Pay As You Earn)</strong> is income tax withheld by your employer each month. It is calculated by annualising your taxable monthly income, applying the SARS 2025/2026 sliding-scale brackets, subtracting applicable rebates and medical credits, then dividing by 12.</p>
+    <details>
+      <summary>How is tax on a salary calculated in South Africa?</summary>
+      <p>Your employer turns your monthly salary into a yearly figure, takes off retirement contributions you can deduct, and applies the SARS tax table. Each slice of income is taxed at its own rate, from <span data-tax="brackets.0.rate" data-fmt="pct">18%</span> up to <span data-tax="brackets.6.rate" data-fmt="pct">45%</span>. The tax rebate is then subtracted (<span data-tax="rebates.primary">R 17 820</span> a year for everyone under 65), the result is divided by 12, and any medical aid tax credit comes off that. What's left is your monthly PAYE. The step-by-step box above shows this with your own numbers.</p>
+    </details>
 
-        <p><strong>UIF (Unemployment Insurance Fund)</strong> is 1% of your gross monthly salary, capped at R177.12 per month (the cap applies once your gross exceeds R17,712/month). Your employer contributes a further 1% — that does not come off your pay. UIF entitles you to claim a benefit if you become unemployed, ill, or go on maternity leave.</p>
+    <details>
+      <summary>How much can I earn before I pay tax?</summary>
+      <p>For the <span data-tax="year">2026/27</span> tax year you pay no income tax if you earn less than <span data-tax="thresholds.under65">R 99 000</span> a year (about <span data-tax="thresholds.under65" data-fmt="perMonth">R 8 250</span> a month) and you're under 65. The threshold is <span data-tax="thresholds.65to74">R 153 250</span> from age 65 and <span data-tax="thresholds.75plus">R 171 300</span> from 75. UIF is still deducted below these amounts.</p>
+    </details>
 
-        <p><strong>Retirement fund contributions</strong> (pension, provident, or retirement annuity) reduce your taxable income by the contribution amount, up to a SARS maximum of 27.5% of your remuneration or taxable income, capped at R350,000 per year. Entering a contribution percentage here lowers your PAYE accordingly — it is one of the most effective ways to reduce your tax bill.</p>
+    <details>
+      <summary>What is UIF and how much is deducted?</summary>
+      <p>UIF (the Unemployment Insurance Fund) is 1% of your salary, up to a maximum of <span data-tax="uif.maxMonthly" data-fmt="R2">R 177.12</span> a month. The cap applies once you earn more than <span data-tax="uif.ceiling">R 17 712</span> a month. Your employer pays another 1% on top, which doesn't come off your pay. UIF lets you claim benefits if you lose your job, are ill for a long time, or go on maternity or parental leave.</p>
+    </details>
 
-        <p><strong>Medical Aid Tax Credits</strong> are applied against your monthly PAYE. They reduce what you owe — they are non-refundable, meaning your PAYE is reduced to zero at most.</p>
+    <details>
+      <summary>Do pension, provident or retirement annuity contributions reduce my tax?</summary>
+      <p>Yes. Contributions to a pension fund, provident fund or retirement annuity (RA) are deducted from your income before tax is worked out, up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your income and a maximum of <span data-tax="retirementDeduction.cap">R 350 000</span> a year. Amounts above that limit aren't deductible this year but carry over to later years. The take-home pay still goes down by the full contribution, because that money goes into your fund.</p>
+    </details>
 
-        <p><strong>SDL (Skills Development Levy)</strong> is 1% of payroll, paid entirely by your employer to SETA (sector training bodies). It does not appear on your payslip as a deduction from your salary — it is an employer cost on top of your remuneration.</p>
+    <details>
+      <summary>Why is my payslip different from this calculator?</summary>
+      <p>The calculator covers a regular monthly salary. Your payslip can differ because of bonuses, overtime or commission; a travel allowance or company car (these are taxable fringe benefits); your employer's contributions to medical aid or a pension fund, which count as taxable income; or other deductions such as loans, union fees or insurance. Payroll systems can also round slightly differently.</p>
+    </details>
 
-        <p>Your actual payslip may differ from this estimate due to company-specific policies, additional benefits, or other negotiated deductions.</p>
-      </div>
-    </div>
-  </div>
+    <details>
+      <summary>When do the tax rates change?</summary>
+      <p>The Minister of Finance announces new tax tables in the Budget each February, and they apply from 1 March. This calculator uses the <span data-tax="yearLong">2026/2027</span> tax year, which runs from 1 March 2026 to 28 February 2027.</p>
+    </details>
+  </section>
 
   <!-- Related calculators -->
   <div class="related">
     <div class="related-title">Related Calculators</div>
     <div class="related-grid">
-      <a href="/income-tax-calculator.html" class="related-card">
-        🧾 Income Tax Calculator
-      </a>
-      <a href="/thirteenth-cheque-calculator.html" class="related-card">
-        🎁 13th Cheque Calculator
-      </a>
+      <a href="/income-tax-calculator" class="related-card"><span aria-hidden="true">🧾</span> Income Tax Calculator (yearly)</a>
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/thirteenth-cheque-calculator" class="related-card"><span aria-hidden="true">🎁</span> 13th Cheque Calculator</a>
     </div>
   </div>
 </main>
 
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> PAYE tax tables</div>
+
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
-  <div class="footer-disclaimer">For estimation purposes only. Tax legislation may change — always verify with SARS or a registered tax practitioner.</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Tax legislation may change, so always verify with SARS or a registered tax practitioner.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
-<script>
-  const BRACKETS = [
-    { min: 0,       max: 237100,   base: 0,      rate: 0.18 },
-    { min: 237100,  max: 370500,   base: 42678,  rate: 0.26 },
-    { min: 370500,  max: 512800,   base: 77362,  rate: 0.31 },
-    { min: 512800,  max: 673000,   base: 121475, rate: 0.36 },
-    { min: 673000,  max: 857900,   base: 179147, rate: 0.39 },
-    { min: 857900,  max: 1817000,  base: 251258, rate: 0.41 },
-    { min: 1817000, max: Infinity, base: 644489, rate: 0.45 }
-  ];
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Take-home</span> <strong id="stickyNet">R 0</strong><span>/ month</span>
+  <a href="#resultCard">See breakdown</a>
+</div>
 
-  const REBATES = {
-    under65: 17235,
-    '65to74': 17235 + 9444,
-    '75plus': 17235 + 9444 + 3145
+<script src="/calcvibe.js"></script>
+<script>
+  const C = CalcVibe;
+  const T = C.TAX;
+
+  // Whole rands show without cents (R 58 392); anything else keeps 2 decimals (R 3 381.00 → R 3 381)
+  function R(n) {
+    const v = Math.round(n * 100) / 100;
+    return C.fmtR(v, v % 1 === 0 ? 0 : 2);
+  }
+  const pct = C.fmtPct;
+
+  const AGE_TEXT = {
+    under65: 'the primary rebate, which everyone gets',
+    '65to74': 'the primary rebate plus the secondary rebate for people 65 and older',
+    '75plus': 'the primary, secondary and tertiary rebates for people 75 and older'
   };
 
-  function calcTaxBeforeRebates(annualIncome) {
-    for (let i = BRACKETS.length - 1; i >= 0; i--) {
-      const b = BRACKETS[i];
-      if (annualIncome > b.min) {
-        return b.base + (annualIncome - b.min) * b.rate;
+  // Everything about one salary, per month unless named "annual"
+  function work(monthlyGross, age, members, retirementPct, premium) {
+    const annualGross = monthlyGross * 12;
+    const retMonthly = monthlyGross * retirementPct / 100;
+    const annualRet = retMonthly * 12;
+    const deductible = C.retirementDeductible(annualRet, annualGross);
+    const annualTaxable = annualGross - deductible;
+    const band = C.taxBand(annualTaxable);
+    const beforeRebates = C.taxBeforeRebates(annualTaxable);
+    const rebate = C.rebateFor(age);
+    const annualAfterRebate = Math.max(0, beforeRebates - rebate);
+    const payeBeforeCredit = annualAfterRebate / 12;
+    const medCredit = C.medCreditMonthly(members);
+    const paye = Math.max(0, payeBeforeCredit - medCredit);
+    const uif = C.uifMonthly(monthlyGross);
+    const net = Math.max(0, monthlyGross - retMonthly - paye - uif - premium);
+    return { monthlyGross, annualGross, retMonthly, annualRet, deductible, annualTaxable, band,
+             beforeRebates, rebate, annualAfterRebate, payeBeforeCredit, medCredit, paye, uif,
+             premium, net, members: parseInt(members, 10) || 0, age };
+  }
+
+  function setText(id, text) { document.getElementById(id).textContent = text; }
+
+  function renderSteps(w) {
+    const s = [];
+    s.push(`Your salary for the year: ${R(w.monthlyGross)} × 12 = <strong>${R(w.annualGross)}</strong>.`);
+
+    if (w.annualRet > 0) {
+      const capped = w.deductible < w.annualRet;
+      s.push(`Take off the retirement contributions you can deduct: ${R(w.deductible)} a year` +
+        (capped ? ` (SARS caps the deduction at ${pct(T.retirementDeduction.pct)} of your income, up to ${R(T.retirementDeduction.cap)} a year)` : '') +
+        `. Your taxable income is ${R(w.annualGross)} − ${R(w.deductible)} = <strong>${R(w.annualTaxable)}</strong>.`);
+    }
+
+    const threshold = T.thresholds[w.age];
+    if (w.annualTaxable <= threshold) {
+      s.push(`For your age, income tax only starts above <strong>${R(threshold)}</strong> a year (the tax threshold). Your taxable income is below that, so you pay <strong>no PAYE</strong>.`);
+    } else {
+      const b = w.band;
+      if (b.from === 0) {
+        s.push(`Work out the tax from the SARS table. Income up to ${R(b.upTo)} is taxed at ${pct(b.rate)}: ${pct(b.rate)} × ${R(w.annualTaxable)} = <strong>${R(w.beforeRebates)}</strong>.`);
+      } else {
+        const range = b.upTo === Infinity ? `above ${R(b.from)}` : `between ${R(b.from + 1)} and ${R(b.upTo)}`;
+        s.push(`Work out the tax from the SARS table. ${R(w.annualTaxable)} falls in the band ${range}, where tax is ${R(b.base)} plus ${pct(b.rate)} of everything above ${R(b.from)}: ` +
+          `${R(b.base)} + ${pct(b.rate)} × ${R(w.annualTaxable - b.from)} = <strong>${R(w.beforeRebates)}</strong>.` +
+          `<span class="cv-step-sub">The ${R(b.base)} is the tax on the first ${R(b.from)}, at the lower rates.</span>`);
+      }
+      s.push(`Subtract your tax rebate of ${R(w.rebate)} (${AGE_TEXT[w.age]}): ${R(w.beforeRebates)} − ${R(w.rebate)} = <strong>${R(w.annualAfterRebate)}</strong> tax for the year.`);
+      s.push(`Divide by 12 for the monthly amount: ${R(w.annualAfterRebate)} ÷ 12 = <strong>${R(w.payeBeforeCredit)}</strong>.`);
+      if (w.medCredit > 0) {
+        const who = w.members === 1 ? '1 person' : `${w.members} people`;
+        s.push(`Subtract the medical aid tax credit for ${who} (${R(T.medCredit.main)} each for you and your first dependant, ${R(T.medCredit.additional)} for each other dependant): ` +
+          `${R(w.payeBeforeCredit)} − ${R(w.medCredit)} = <strong>${R(w.paye)}</strong> PAYE a month.` +
+          (w.paye === 0 ? `<span class="cv-step-sub">The credit can bring your PAYE down to R 0, but not below.</span>` : ''));
       }
     }
-    return 0;
+
+    s.push(`UIF is 1% of your salary, up to a maximum of ${R(T.uif.maxMonthly)} a month: <strong>${R(w.uif)}</strong>.`);
+
+    let sum = `${R(w.monthlyGross)} − ${R(w.paye)} PAYE − ${R(w.uif)} UIF`;
+    if (w.retMonthly > 0) sum += ` − ${R(w.retMonthly)} retirement`;
+    if (w.premium > 0) sum += ` − ${R(w.premium)} medical aid`;
+    s.push(`Your take-home pay: ${sum} = <strong>${R(w.net)}</strong> a month.`);
+
+    document.getElementById('stepsList').innerHTML = s.map(x => `<li>${x}</li>`).join('');
   }
 
-  function calcMonthlyMedCredit(members) {
-    const m = parseInt(members, 10);
-    if (m === 0) return 0;
-    if (m === 1) return 383;
-    if (m === 2) return 383 * 2;
-    return 383 * 2 + 258 * (m - 2);
+  function renderExamples() {
+    const salaries = [10000, 15000, 20000, 25000, 30000, 40000, 50000, 75000, 100000];
+    document.getElementById('exBody').innerHTML = salaries.map(g => {
+      const w = work(g, 'under65', 0, 0, 0);
+      return `<tr><td><button type="button" class="cv-use" data-salary="${g}">${R(g)}</button></td>` +
+             `<td>${C.fmtR(w.paye, 0)}</td><td>${C.fmtR(w.uif, 0)}</td><td class="strong">${C.fmtR(w.net, 0)}</td></tr>`;
+    }).join('');
+    document.getElementById('exBody').addEventListener('click', e => {
+      const btn = e.target.closest('.cv-use');
+      if (!btn) return;
+      document.getElementById('monthlyGross').value = C.fmtVal(Number(btn.dataset.salary));
+      calculate();
+      document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
-
-  function fmt(n) { return CalcVibe.fmtR(n); }
-  function fmtDeduct(n) { return CalcVibe.fmtRdeduct(n); }
-  function fmtCredit(n) { return CalcVibe.fmtRcredit(n); }
 
   function calculate() {
-    const monthlyGross = CalcVibe.parseVal(document.getElementById('monthlyGross').value);
-    const age = document.getElementById('ageBracket').value;
     const members = document.getElementById('medMembers').value;
-    const retirementPct = Math.min(27.5, Math.max(0, parseFloat(document.getElementById('retirementPct').value) || 0));
+    document.getElementById('premiumField').hidden = members === '0';
+    const w = work(
+      C.parseVal(document.getElementById('monthlyGross').value),
+      document.getElementById('ageBracket').value,
+      members,
+      Math.min(50, Math.max(0, parseFloat(document.getElementById('retirementPct').value) || 0)),
+      members === '0' ? 0 : C.parseVal(document.getElementById('medPremium').value)
+    );
 
-    // Retirement deduction
-    const retirementDeduction = monthlyGross * (retirementPct / 100);
-    const taxableMonthly = monthlyGross - retirementDeduction;
+    setText('resNetPay', R(w.net));
+    setText('resNetYear', C.fmtR(w.net * 12, 0));
+    setText('stickyNet', R(w.net));
 
-    // Annual PAYE
-    const annualTaxable = taxableMonthly * 12;
-    const taxBeforeRebates = Math.max(0, calcTaxBeforeRebates(annualTaxable));
-    const rebate = REBATES[age];
-    const annualPAYE = Math.max(0, taxBeforeRebates - rebate);
-    let monthlyPAYE = annualPAYE / 12;
+    setText('mGross', R(w.monthlyGross));        setText('yGross', C.fmtR(w.annualGross, 0));
+    setText('mRet', '− ' + R(w.retMonthly));     setText('yRet', '− ' + C.fmtR(w.annualRet, 0));
+    setText('mPaye', '− ' + R(w.paye));          setText('yPaye', '− ' + C.fmtR(w.paye * 12, 0));
+    setText('mUif', '− ' + R(w.uif));            setText('yUif', '− ' + C.fmtR(w.uif * 12, 0));
+    setText('mPrem', '− ' + R(w.premium));       setText('yPrem', '− ' + C.fmtR(w.premium * 12, 0));
+    setText('mNet', R(w.net));                   setText('yNet', C.fmtR(w.net * 12, 0));
+    document.getElementById('rowRet').hidden = w.retMonthly === 0;
+    document.getElementById('rowPrem').hidden = w.premium === 0;
+    setText('payeNote', w.medCredit > 0 ? `after ${R(Math.min(w.medCredit, w.payeBeforeCredit))} medical aid credit` : '');
+    setText('uifNote', w.monthlyGross > T.uif.ceiling ? `capped at ${R(T.uif.maxMonthly)}` : '1% of salary');
 
-    // Medical credit applied against PAYE (non-refundable)
-    const monthlyMedCredit = calcMonthlyMedCredit(members);
-    const monthlyPAYE_afterCredit = Math.max(0, monthlyPAYE - monthlyMedCredit);
+    const eff = w.monthlyGross > 0 ? w.paye / w.monthlyGross : 0;
+    setText('resEffRate', pct(eff));
+    const taxed = w.annualAfterRebate > 0;
+    setText('resMarginal', taxed ? pct(w.band.rate) : '0%');
+    setText('resMarginalLabel', taxed ? 'tax on each extra rand you earn (your top rate)' : 'you are below the tax threshold');
 
-    // UIF: 1% of gross, capped at R177.12
-    const uif = Math.min(monthlyGross * 0.01, 177.12);
-
-    // Net take-home
-    const netPay = monthlyGross - monthlyPAYE_afterCredit - uif;
-
-    // Update DOM
-    document.getElementById('resGross').textContent = fmt(monthlyGross);
-    document.getElementById('resRetirement').textContent = fmtDeduct(retirementDeduction);
-    document.getElementById('resTaxableMonthly').textContent = fmt(taxableMonthly);
-    document.getElementById('resPAYE').textContent = fmtDeduct(monthlyPAYE_afterCredit);
-    document.getElementById('resUIF').textContent = fmtDeduct(uif);
-    document.getElementById('uifCeilingNote').classList.toggle('visible', monthlyGross >= 17712);
-    document.getElementById('resMedCredit').textContent = fmtCredit(monthlyMedCredit);
-    document.getElementById('resNetPay').textContent = fmt(Math.max(0, netPay));
-
-    // Show/hide retirement row
-    document.getElementById('rowRetirement').classList.toggle('hidden', retirementDeduction === 0);
-
-    // Show/hide medical credit row
-    document.getElementById('rowMedCredit').classList.toggle('hidden', monthlyMedCredit === 0);
+    renderSteps(w);
   }
 
-  // Init
+  // Phones: keep the answer on screen while the result box is scrolled away
+  function initStickyBar() {
+    const bar = document.getElementById('stickyBar');
+    const card = document.getElementById('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => {
+      bar.hidden = entries[0].isIntersecting;
+    }, { threshold: 0.15 }).observe(card);
+  }
+
+  renderExamples();
   calculate();
+  initStickyBar();
 </script>
 </body>
 </html>
