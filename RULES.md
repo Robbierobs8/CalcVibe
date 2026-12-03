@@ -22,8 +22,11 @@ grouping) rather than `toLocaleString`, which is browser-dependent. Use 0
 decimals for large projections (retirement, compound) and 2 for everyday amounts.
 
 ## Shared Assets (load on every calculator)
-- `<link rel="stylesheet" href="/calcvibe.css">` just before `</head>`
-- `<script src="/calcvibe.js"></script>` just before the page's own `<script>`
+- `<link rel="stylesheet" href="/calcvibe.css?v=YYYYMMDD">` just before `</head>`
+- `<script src="/calcvibe.js?v=YYYYMMDD"></script>` just before the page's own `<script>`
+- Cloudflare tells browsers to cache these two files for 4 hours (pages: 0). Whenever you change
+  calcvibe.css or calcvibe.js, bump `?v=` to today's date on EVERY page, or returning visitors get
+  new pages with old shared files.
 - calcvibe.js provides: fmtR / parseVal / fmtVal, money-input wiring (class
   `js-money`), copy-to-clipboard (`CalcVibe.copyResult`), shareable URLs
   (`data-share` attribute + `CalcVibe.copyShareLink`), and accessible accordions.
