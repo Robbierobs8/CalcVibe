@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>CalcVibe — Free South African Calculators</title>
-<meta name="description" content="Free, accurate South African calculators for tax, VAT, UIF, bonds, salary and more. Built for South Africans.">
+<title>CalcVibe — Free South African Salary, Tax &amp; Retirement Calculators</title>
+<meta name="description" content="Free South African calculators using the SARS 2026/27 tables: take-home pay, income tax, retirement savings and compound interest. No sign-up needed.">
+<link rel="canonical" href="https://calcvibe.co.za/">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -481,6 +482,47 @@
     .mission-overlay { padding: 0; }
     .mission-card { max-width: none; max-height: 100vh; height: 100%; border-radius: 0; padding: 3.5rem 1.5rem 2rem; }
   }
+  /* Most used (featured) cards — December 2026 */
+  .hero { padding: 3.5rem 2rem 3rem; }
+  .feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+  .feat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.6rem 1.6rem 1.4rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+  .feat-card:hover, .feat-card:focus-visible { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--accent); }
+  .feat-top { display: flex; align-items: center; justify-content: space-between; }
+  .feat-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 3px 9px; border-radius: 12px; }
+  .feat-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-top: 0.4rem; }
+  .feat-desc { font-size: 0.86rem; color: var(--ink-light); line-height: 1.55; font-weight: 400; flex: 1; }
+  .feat-cta { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-top: 0.4rem; }
+  .feat-card:hover .feat-cta span { display: inline-block; transform: translateX(3px); transition: transform 0.2s; }
+
+  /* More calculators — compact link lists */
+  .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+  .more-group { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem 1.4rem; }
+  .more-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.5rem; }
+  .more-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1rem; }
+  .more-list a { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; font-size: 0.88rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .more-list a:hover, .more-list a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 760px) {
+    .feat-grid, .more-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 2.25rem 1rem 2rem; }
+    .feat-card { padding: 1.25rem; }
+    .feat-name { font-size: 1.15rem; }
+  }
 </style>
 </head>
 <body>
@@ -493,10 +535,6 @@
       CalcVibe<span class="logo-dot"></span>
     </a>
     <button type="button" class="nav-mission" id="missionOpen" aria-haspopup="dialog" aria-controls="missionModal" onclick="openMission()">Our Mission</button>
-    <div class="nav-tracker-wrap">
-      <a href="/portfolio-tracker.html" class="nav-mission">Portfolio Tracker</a>
-      <span class="nav-badge-wip">Under Construction</span>
-    </div>
   </div>
   <span class="nav-tag"><span aria-hidden="true">🇿🇦</span> South Africa</span>
 </nav>
@@ -523,145 +561,78 @@
 
 <main id="main">
 
-  <!-- Finance Calculators -->
+  <!-- Most used: the calculators people search for (Search Console, Dec 2026) + Compound Interest -->
   <div class="section-header">
-    <div class="section-title">Finance</div>
+    <h2 class="section-title">Most used</h2>
     <div class="section-line"></div>
   </div>
 
-  <div class="calc-grid">
-    <a href="/compound-interest-calculator.html" class="calc-card live" style="animation-delay:0.05s">
-      <div class="calc-icon" aria-hidden="true">📈</div>
-      <div class="calc-info">
-        <div class="calc-name">Compound Interest <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">See how your savings or investments grow over time with compounding.</div>
+  <div class="feat-grid">
+    <a href="/salary-calculator" class="feat-card" style="animation-delay:0.05s">
+      <div class="feat-top">
+        <div class="calc-icon" aria-hidden="true">💰</div>
+        <span class="feat-tag">SARS <span data-tax="year">2026/27</span></span>
       </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
+      <h3 class="feat-name">Salary Tax Calculator</h3>
+      <p class="feat-desc">Your monthly take-home pay after PAYE and UIF, with every step of the tax sum shown.</p>
+      <span class="feat-cta">Work out my take-home <span aria-hidden="true">→</span></span>
     </a>
 
-    <a href="/vat-calculator.html" class="calc-card live" style="animation-delay:0.1s">
-      <div class="calc-icon" aria-hidden="true">🧾</div>
-      <div class="calc-info">
-        <div class="calc-name">VAT Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Add or remove 15% South African VAT instantly. For business and personal use.</div>
+    <a href="/income-tax-calculator" class="feat-card" style="animation-delay:0.1s">
+      <div class="feat-top">
+        <div class="calc-icon" aria-hidden="true">🧾</div>
+        <span class="feat-tag">SARS <span data-tax="year">2026/27</span></span>
       </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
+      <h3 class="feat-name">Income Tax Calculator</h3>
+      <p class="feat-desc">Your tax for the year with the latest brackets, rebates, medical aid credits and RA deductions.</p>
+      <span class="feat-cta">Work out my tax <span aria-hidden="true">→</span></span>
     </a>
 
-    <a href="/bond-repayment-calculator.html" class="calc-card live" style="animation-delay:0.15s">
-      <div class="calc-icon" aria-hidden="true">🏠</div>
-      <div class="calc-info">
-        <div class="calc-name">Bond Repayment <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Calculate monthly bond repayments at current SA home loan rates.</div>
+    <a href="/retirement-calculator" class="feat-card" style="animation-delay:0.15s">
+      <div class="feat-top">
+        <div class="calc-icon" aria-hidden="true">🎯</div>
       </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
+      <h3 class="feat-name">Retirement Calculator</h3>
+      <p class="feat-desc">Project your RA, pension or provident fund, see it in today's money, and the income it could pay you.</p>
+      <span class="feat-cta">Plan my retirement <span aria-hidden="true">→</span></span>
     </a>
 
-    <a href="/retirement-calculator.html" class="calc-card live" style="animation-delay:0.2s">
-      <div class="calc-icon" aria-hidden="true">🎯</div>
-      <div class="calc-info">
-        <div class="calc-name">Retirement Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Plan your retirement with SA-specific RA and pension projections.</div>
+    <a href="/compound-interest-calculator" class="feat-card" style="animation-delay:0.2s">
+      <div class="feat-top">
+        <div class="calc-icon" aria-hidden="true">📈</div>
       </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/property-cost-of-ownership-calculator.html" class="calc-card live" style="animation-delay:0.25s">
-      <div class="calc-icon" aria-hidden="true">🏡</div>
-      <div class="calc-info">
-        <div class="calc-name">Property Cost of Ownership <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">See the true monthly cost of owning a property — beyond just the bond.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/rental-property-investment-calculator.html" class="calc-card live" style="animation-delay:0.3s">
-      <div class="calc-icon" aria-hidden="true">🔑</div>
-      <div class="calc-info">
-        <div class="calc-name">Rental Property Investment <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Find out if a rental property is cashflow positive. Airbnb and long-term.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
+      <h3 class="feat-name">Compound Interest Calculator</h3>
+      <p class="feat-desc">See how your savings or investments grow over time, with monthly top-ups and inflation.</p>
+      <span class="feat-cta">Grow my savings <span aria-hidden="true">→</span></span>
     </a>
   </div>
 
-  <!-- Tax & Salary -->
+  <!-- More calculators: live and indexed, kept compact -->
   <div class="section-header">
-    <div class="section-title">Tax & Salary</div>
+    <h2 class="section-title">More calculators</h2>
     <div class="section-line"></div>
   </div>
 
-  <div class="calc-grid">
-    <a href="/income-tax-calculator.html" class="calc-card live" style="animation-delay:0.1s">
-      <div class="calc-icon" aria-hidden="true">💼</div>
-      <div class="calc-info">
-        <div class="calc-name">Income Tax Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Calculate your PAYE tax based on current SARS tax brackets.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/salary-calculator.html" class="calc-card live" style="animation-delay:0.15s">
-      <div class="calc-icon" aria-hidden="true">💰</div>
-      <div class="calc-info">
-        <div class="calc-name">Salary Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">See your take-home pay after tax, UIF and other deductions.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/thirteenth-cheque-calculator.html" class="calc-card live" style="animation-delay:0.2s">
-      <div class="calc-icon" aria-hidden="true">🎁</div>
-      <div class="calc-info">
-        <div class="calc-name">13th Cheque Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Work out your year-end bonus and what you'll take home after tax.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-  </div>
-
-  <!-- Labour -->
-  <div class="section-header">
-    <div class="section-title">Labour & HR</div>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="calc-grid">
-    <a href="/uif-calculator.html" class="calc-card live" style="animation-delay:0.05s">
-      <div class="calc-icon" aria-hidden="true">🛡️</div>
-      <div class="calc-info">
-        <div class="calc-name">UIF Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Calculate UIF contributions and benefits under South African labour law.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/overtime-calculator.html" class="calc-card live" style="animation-delay:0.1s">
-      <div class="calc-icon" aria-hidden="true">⏰</div>
-      <div class="calc-info">
-        <div class="calc-name">Overtime Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Calculate overtime pay based on BCEA rules and your hourly rate.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/leave-payout-calculator.html" class="calc-card live" style="animation-delay:0.15s">
-      <div class="calc-icon" aria-hidden="true">🌴</div>
-      <div class="calc-info">
-        <div class="calc-name">Leave Payout Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Work out your leave payout value when leaving a job.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
-
-    <a href="/retrenchment-calculator.html" class="calc-card live" style="animation-delay:0.2s">
-      <div class="calc-icon" aria-hidden="true">📋</div>
-      <div class="calc-info">
-        <div class="calc-name">Retrenchment Calculator <span class="badge badge-new">New</span></div>
-        <div class="calc-desc">Understand your severance package based on years of service.</div>
-      </div>
-      <div class="calc-arrow" aria-hidden="true">→</div>
-    </a>
+  <div class="more-grid">
+    <div class="more-group">
+      <h3 class="more-title">Money &amp; property</h3>
+      <ul class="more-list">
+        <li><a href="/vat-calculator"><span aria-hidden="true">🧾</span> VAT Calculator</a></li>
+        <li><a href="/bond-repayment-calculator"><span aria-hidden="true">🏠</span> Bond Repayment</a></li>
+        <li><a href="/property-cost-of-ownership-calculator"><span aria-hidden="true">🏡</span> Property Cost of Ownership</a></li>
+        <li><a href="/rental-property-investment-calculator"><span aria-hidden="true">🔑</span> Rental Property Investment</a></li>
+        <li><a href="/thirteenth-cheque-calculator"><span aria-hidden="true">🎁</span> 13th Cheque</a></li>
+      </ul>
+    </div>
+    <div class="more-group">
+      <h3 class="more-title">Work &amp; labour</h3>
+      <ul class="more-list">
+        <li><a href="/uif-calculator"><span aria-hidden="true">🛡️</span> UIF Calculator</a></li>
+        <li><a href="/overtime-calculator"><span aria-hidden="true">⏰</span> Overtime</a></li>
+        <li><a href="/leave-payout-calculator"><span aria-hidden="true">🌴</span> Leave Payout</a></li>
+        <li><a href="/retrenchment-calculator"><span aria-hidden="true">📋</span> Retrenchment</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Trust strip -->
@@ -702,8 +673,7 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/cv-auth.js"></script>
+<script src="/calcvibe.js"></script>
 <script>
   (function () {
     var modal = document.getElementById('missionModal');

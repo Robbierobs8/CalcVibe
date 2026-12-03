@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Page not found | CalcVibe</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Cloudflare Pages serves this file, with a 404 status, for any address that doesn't exist.
+     Without it, every unknown address showed the home page and Google flagged duplicates. */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 64px; display: flex; align-items: center; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  main { flex: 1; max-width: 640px; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 800; margin-bottom: 0.75rem; }
+  p { color: var(--ink-light); margin-bottom: 2rem; }
+  ul { list-style: none; display: grid; gap: 0.75rem; text-align: left; }
+  li a { display: flex; align-items: center; gap: 0.75rem; background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.1rem; color: var(--ink); text-decoration: none; font-weight: 500; }
+  li a:hover, li a:focus-visible { border-color: var(--accent); color: var(--accent); }
+  .home { display: inline-block; margin-top: 1.75rem; color: var(--accent); font-weight: 600; }
+  footer { text-align: center; font-size: 0.75rem; color: var(--ink-light); padding: 2rem; }
+</style>
+<link rel="stylesheet" href="/calcvibe.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<nav><a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a></nav>
+<main id="main">
+  <h1>We couldn't find that page</h1>
+  <p>The address may be mistyped, or the page has moved. These are the calculators people use most:</p>
+  <ul>
+    <li><a href="/salary-calculator"><span aria-hidden="true">💰</span> Salary Tax Calculator: take-home pay after PAYE and UIF</a></li>
+    <li><a href="/income-tax-calculator"><span aria-hidden="true">🧾</span> Income Tax Calculator: your tax for the year</a></li>
+    <li><a href="/retirement-calculator"><span aria-hidden="true">🎯</span> Retirement Calculator</a></li>
+    <li><a href="/compound-interest-calculator"><span aria-hidden="true">📈</span> Compound Interest Calculator</a></li>
+  </ul>
+  <a class="home" href="/">See all calculators →</a>
+</main>
+<footer>CalcVibe — Free South African financial &amp; labour calculators</footer>
+</body>
+</html>
