@@ -4,8 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Retirement Calculator South Africa | CalcVibe</title>
-<meta name="description" content="Project your South African retirement savings. Calculate your RA fund value, real purchasing power and sustainable monthly income using SA pension rules.">
+<title>Retirement Calculator South Africa: RA &amp; Pension | CalcVibe</title>
+<meta name="description" content="Project your retirement savings in South Africa: retirement annuity, pension and provident fund growth, what it is worth in today's money, and a sustainable monthly income.">
+<link rel="canonical" href="https://calcvibe.co.za/retirement-calculator">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -793,6 +794,7 @@
     .field-row { grid-template-columns: 1fr; }
     nav { padding: 0 1rem; }
   }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
 </style>
 <link rel="stylesheet" href="/calcvibe.css">
 </head>
@@ -801,9 +803,9 @@
 <a href="#main" class="skip-link">Skip to calculator</a>
 
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
     <span>Retirement Calculator</span>
   </div>
@@ -813,6 +815,7 @@
   <div class="eyebrow">Retirement Planning · South Africa</div>
   <h1>Retirement Calculator</h1>
   <p class="page-sub">Project your retirement savings using South African RA and pension rules.</p>
+  <p class="calc-intro">See what your retirement annuity, pension or provident fund could grow to by the age you retire, what that is worth in today's money, and how much monthly income it could pay you. Change your contributions, returns and retirement age to compare scenarios.</p>
 </div>
 
 <main id="main">
@@ -821,7 +824,7 @@
 
       <div class="info-row">
         <span class="info-row-label"><span aria-hidden="true">🇿🇦</span> RA Tax Deduction Limit</span>
-        <span class="info-row-value">27.5% of income (max R350,000/yr)</span>
+        <span class="info-row-value"><span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of income (max <span data-tax="retirementDeduction.cap">R 350 000</span>/yr)</span>
       </div>
 
       <div class="field-row">
@@ -905,7 +908,7 @@
         </div>
       </div>
 
-      <div class="results" aria-live="polite" aria-atomic="true">
+      <div class="results" id="retResults" aria-live="polite" aria-atomic="true">
         <div class="result-col-header" id="resultColHeader" style="display:none">
           <span class="result-col-lbl nominal">Nominal Value</span>
           <span class="result-col-lbl real">In Today's Money</span>
@@ -995,7 +998,7 @@
           </table>
         </div>
 
-        <h2>South African retirement tax rules (2025/2026 tax year)</h2>
+        <h2>South African retirement tax rules (2026/27 tax year)</h2>
         <p><strong>Section 11F contribution deduction</strong></p>
         <p>Contributions to RAs, pension and provident funds are tax-deductible up to <strong>27.5% of the greater of your remuneration or taxable income</strong>, capped at <strong>R350,000 per tax year</strong>.</p>
         <p>Contributions above this cap are not tax-deductible in the current year, but unused deductions carry forward and may reduce tax on your eventual retirement lump sum or annuity income.</p>
@@ -1016,7 +1019,7 @@
           <li><strong>Provident Funds:</strong> contributions made before 1 March 2021 (plus growth on those contributions) may be taken in full as a lump sum. Contributions made after that date follow the one-third / two-thirds rule.</li>
         </ul>
 
-        <h2>SARS retirement lump sum tax table (2025/2026)</h2>
+        <h2>SARS retirement lump sum tax table (2026/27, unchanged from 2025/26)</h2>
         <p>The tax-free portion of your retirement lump sum is a <strong>cumulative lifetime threshold</strong>. It aggregates all previous retirement lump sums, severance benefits, and pre-retirement withdrawals from the Two-Pot savings component.</p>
         <div class="table-scroll">
           <table>
@@ -1103,26 +1106,29 @@
   <div class="related">
     <div class="related-title">Related Calculators</div>
     <div class="related-grid">
-      <a href="/compound-interest-calculator.html" class="related-card">
+      <a href="/compound-interest-calculator" class="related-card">
         📈 Compound Interest
       </a>
-      <a href="/thirteenth-cheque-calculator.html" class="related-card">
+      <a href="/thirteenth-cheque-calculator" class="related-card">
         🎁 13th Cheque Calculator
       </a>
     </div>
   </div>
 </main>
 
-<div class="last-updated">Rates &amp; figures last updated: May 2026 | Based on SARS 2025/2026 retirement tax tables, Section 11F of the Income Tax Act, and the Two-Pot Retirement System</div>
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>At retirement</span> <strong id="stickyFV">R 0</strong>
+  <a href="#retResults">See results</a>
+</div>
+
+<div class="last-updated">Rates &amp; figures last updated: December 2026 | Based on SARS 2026/2027 retirement tax tables, Section 11F of the Income Tax Act, and the Two-Pot Retirement System</div>
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
   <div class="footer-disclaimer">For estimation purposes only. This is not financial advice. Returns are not guaranteed. Consult a registered financial adviser before making retirement planning decisions. Tax rules are subject to change — verify with SARS or a tax professional.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
 <script>
   var drawdownMode = 'pct';
   var inflationOn  = false;
@@ -1290,6 +1296,18 @@
   }
 
   calculate();
+
+  // Phones: keep the projected fund value on screen while the results are scrolled away
+  (function () {
+    const bar = document.getElementById('stickyBar');
+    const src = document.getElementById('resNominal');
+    const sync = () => { document.getElementById('stickyFV').textContent = src.textContent; };
+    new MutationObserver(sync).observe(src, { childList: true, characterData: true, subtree: true });
+    sync();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(e => { bar.hidden = e[0].isIntersecting; }, { threshold: 0.15 }).observe(document.getElementById('retResults'));
+    }
+  })();
 </script>
 </body>
 </html>

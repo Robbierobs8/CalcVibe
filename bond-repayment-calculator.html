@@ -6,6 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Bond Repayment Calculator South Africa | CalcVibe</title>
 <meta name="description" content="Calculate your monthly bond repayment in South Africa. Enter property price, deposit, interest rate and term to see your monthly payment instantly.">
+<link rel="canonical" href="https://calcvibe.co.za/bond-repayment-calculator">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -544,9 +545,9 @@
 <a href="#main" class="skip-link">Skip to calculator</a>
 
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
     <span>Bond Repayment Calculator</span>
   </div>
@@ -712,7 +713,7 @@
 
         <p><strong>Bond registration costs</strong> are split into two components. The <em>Deeds Office Levy</em> is the official government registration charge calculated on the Deeds Office 2025/2026 tariff scale. The <em>Bond Attorney Fees</em> are the conveyancing attorney's prescribed tariff fee (Law Society scale), plus 15% VAT. Both are applied to the loan amount.</p>
 
-        <p><strong>Transfer and conveyancing costs</strong> are also two components. <em>Transfer Duty</em> is the SARS government tax on the property purchase price — properties up to R1,100,000 are exempt and rates from 3% to 13% apply above that. <em>Transfer Attorney Fees</em> are the conveyancing attorney's prescribed fee for registering the transfer (Law Society scale), plus 15% VAT.</p>
+        <p><strong>Transfer and conveyancing costs</strong> are also two components. <em>Transfer Duty</em> is the SARS government tax on the property purchase price — properties up to R 1 210 000 are exempt (SARS table from 1 April 2025) and rates from 3% to 13% apply above that. <em>Transfer Attorney Fees</em> are the conveyancing attorney's prescribed fee for registering the transfer (Law Society scale), plus 15% VAT.</p>
 
         <p><strong>Impact of extra payments:</strong> Because SA home loans are amortised, making additional payments directly reduces your outstanding principal. This has a compounding benefit — less principal means less interest charged each month, which means more of every future payment goes toward capital. Even a modest extra payment of R1,000 per month on a R1.5m bond at 11.5% can save over R400,000 in interest and shorten the loan by more than 5 years. Contact your bank to ensure extra payments are applied to the capital balance.</p>
       </div>
@@ -722,26 +723,24 @@
   <div class="related">
     <div class="related-title">Related Calculators</div>
     <div class="related-grid">
-      <a href="/compound-interest-calculator.html" class="related-card">
+      <a href="/compound-interest-calculator" class="related-card">
         📈 Compound Interest
       </a>
-      <a href="/retirement-calculator.html" class="related-card">
+      <a href="/retirement-calculator" class="related-card">
         🏖️ Retirement Calculator
       </a>
     </div>
   </div>
 </main>
 
-<div class="last-updated">Rates &amp; figures last updated: May 2026 | Based on SARS 2025/2026 transfer duty rates and Deeds Office tariffs</div>
+<div class="last-updated">Rates &amp; figures last updated: December 2026 | Based on the SARS transfer duty table from 1 April 2025 (unchanged for 2026/27) and Deeds Office tariffs</div>
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
-  <div class="footer-disclaimer">For estimation purposes only. Bond registration fees are approximate — actual costs vary by attorney. Transfer duty figures are based on SARS 2025/2026 rates. Always confirm with your bank, attorney, or a registered mortgage originator.</div>
+  <div class="footer-disclaimer">For estimation purposes only. Bond registration fees are approximate — actual costs vary by attorney. Transfer duty figures are based on the SARS table in force from 1 April 2025. Always confirm with your bank, attorney, or a registered mortgage originator.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
 <script>
   function fmtVal(n) {
     const num = Math.round(parseFloat(n) || 0);
@@ -768,14 +767,9 @@
     return Math.round(fee * 1.15);
   }
 
-  // SARS 2025/2026 transfer duty (government tax)
+  // SARS transfer duty: shared table in calcvibe.js (CalcVibe.TAX.transferDuty)
   function calcTransferDuty(price) {
-    if (price <= 1100000)  return 0;
-    if (price <= 1512500)  return (price - 1100000) * 0.03;
-    if (price <= 2117500)  return 12375  + (price - 1512500) * 0.06;
-    if (price <= 2722500)  return 48675  + (price - 2117500) * 0.08;
-    if (price <= 12100000) return 97075  + (price - 2722500) * 0.11;
-    return 1128600 + (price - 12100000) * 0.13;
+    return CalcVibe.transferDuty(price);
   }
 
   // Law Society prescribed attorney fee scale + 15% VAT

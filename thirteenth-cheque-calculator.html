@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>13th Cheque Calculator South Africa — Year-End Bonus After Tax | CalcVibe</title>
-<meta name="description" content="Calculate your 13th cheque take-home pay after PAYE tax and UIF. Free South African year-end bonus calculator using 2025/2026 SARS tax brackets. No sign-up needed.">
+<meta name="description" content="Calculate your 13th cheque take-home pay after PAYE tax and UIF. Free South African year-end bonus calculator using 2026/27 SARS tax brackets. No sign-up needed.">
+<link rel="canonical" href="https://calcvibe.co.za/thirteenth-cheque-calculator">
 <meta name="keywords" content="13th cheque calculator South Africa, year-end bonus tax calculator, 13th cheque after tax, bonus tax South Africa, year-end bonus SARS">
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -469,9 +470,9 @@
 <a href="#main" class="skip-link">Skip to calculator</a>
 
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
     <span>13th Cheque Calculator</span>
   </div>
@@ -498,7 +499,7 @@
     <div class="calc-body">
       <div class="info-row">
         <span class="info-label"><span aria-hidden="true">🇿🇦</span> SARS Tax Year</span>
-        <span class="info-value">2025 / 2026</span>
+        <span class="info-value" data-tax="yearSpaced">2026 / 2027</span>
       </div>
 
       <div class="field">
@@ -569,9 +570,9 @@
         <p>This calculator works out the tax by comparing your annual PAYE with and without the bonus:</p>
         <div class="formula-box">Tax on Bonus = <span>Tax(Annual Salary + Bonus)</span> − <span>Tax(Annual Salary alone)</span></div>
 
-        <p>UIF contributions of <strong>1%</strong> apply to the bonus up to the annual remuneration ceiling of <strong>R212,544</strong>. Once your regular salary already exceeds this ceiling, no further UIF is deducted from the bonus.</p>
+        <p>UIF contributions of <strong>1%</strong> apply to the bonus up to the annual remuneration ceiling of <strong>R 212 544</strong>. Once your regular salary already exceeds this ceiling, no further UIF is deducted from the bonus.</p>
 
-        <p>Tax rebates applied (2025/2026): Primary <strong>R17,235</strong> · Secondary 65+ <strong>R9,444</strong> · Tertiary 75+ <strong>R3,145</strong>. Medical tax credits and retirement fund deductions are not included — consult a tax professional for a full picture.</p>
+        <p>Tax rebates applied (<span data-tax="year">2026/27</span>): Primary <strong data-tax="rebates.primary">R 17 820</strong> · Secondary 65+ <strong data-tax="rebates.secondary">R 9 765</strong> · Tertiary 75+ <strong data-tax="rebates.tertiary">R 3 249</strong>. Medical tax credits and retirement fund deductions are not included — consult a tax professional for a full picture.</p>
 
         <p><strong>13th cheque vs performance bonus:</strong> A 13th cheque is a contractual entitlement — a guaranteed extra month's salary specified in your employment contract. A performance bonus is discretionary and varies based on individual or company performance. Both are treated as income and taxed at your marginal rate by SARS, but a 13th cheque is predictable and can be planned for. If your contract specifies a 13th cheque, your employer is legally obliged to pay it; a performance bonus is at the employer's discretion unless contractually guaranteed.</p>
       </div>
@@ -581,49 +582,32 @@
   <div class="related">
     <div class="related-title">Other Calculators</div>
     <div class="related-grid">
-      <a href="/vat-calculator.html" class="related-card">
+      <a href="/vat-calculator" class="related-card">
         🧾 VAT Calculator
       </a>
-      <a href="/compound-interest-calculator.html" class="related-card">
+      <a href="/compound-interest-calculator" class="related-card">
         📈 Compound Interest
       </a>
     </div>
   </div>
 </main>
 
-<div class="last-updated">Rates &amp; figures last updated: May 2026 | Based on SARS 2025/2026 PAYE tax tables</div>
+<div class="last-updated">Rates &amp; figures last updated: December 2026 | Based on SARS 2026/2027 PAYE tax tables</div>
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
   <div class="footer-disclaimer">For estimation purposes only. Tax rules may change — always verify with SARS or a qualified tax professional. This calculator does not account for medical tax credits, retirement fund contributions, or other personal deductions.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
 <script>
   let mode = 'full';
 
-  const BRACKETS = [
-    { min: 0,        max: 237100,   base: 0,      rate: 0.18 },
-    { min: 237100,   max: 370500,   base: 42678,  rate: 0.26 },
-    { min: 370500,   max: 512800,   base: 77362,  rate: 0.31 },
-    { min: 512800,   max: 673000,   base: 121475, rate: 0.36 },
-    { min: 673000,   max: 857900,   base: 179147, rate: 0.39 },
-    { min: 857900,   max: 1817000,  base: 251258, rate: 0.41 },
-    { min: 1817000,  max: Infinity, base: 644489, rate: 0.45 },
-  ];
-
-  const REBATES = { under65: 17235, '65to74': 26679, '75plus': 29824 };
-  const UIF_ANNUAL_CEILING = 212544;
+  // SARS figures come from the shared table in calcvibe.js (CalcVibe.TAX)
+  const UIF_ANNUAL_CEILING = CalcVibe.TAX.uif.ceiling * 12;
 
   function annualTax(income, age) {
-    let tax = 0;
-    for (const b of BRACKETS) {
-      if (income <= b.min) break;
-      tax = b.base + (Math.min(income, b.max) - b.min) * b.rate;
-    }
-    return Math.max(0, tax - REBATES[age]);
+    return Math.max(0, CalcVibe.taxBeforeRebates(income) - CalcVibe.rebateFor(age));
   }
 
   function fmtVal(n) {

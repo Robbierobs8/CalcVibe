@@ -7,6 +7,7 @@
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <title>Property Cost of Ownership Calculator South Africa — CalcVibe</title>
 <meta name="description" content="Calculate the true monthly cost of owning property in South Africa. Bond repayment, rates, levies, maintenance and more — all in one place. Free, no sign-up needed.">
+<link rel="canonical" href="https://calcvibe.co.za/property-cost-of-ownership-calculator">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -774,9 +775,9 @@
 
 <!-- ── NAV ── -->
 <nav>
-  <a href="/index.html" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
   <div class="breadcrumb">
-    <a href="/index.html">Home</a>
+    <a href="/">Home</a>
     <span>›</span>
     <span>Property Cost of Ownership</span>
   </div>
@@ -842,14 +843,14 @@
             <div class="field-label">
               <span class="label-with-tip">
                 Transfer &amp; Legal Costs
-                <span class="tip-wrap"><span class="tip-icon">i</span><span class="tip-box">Auto-calculated from property price using SARS 2025/2026 transfer duty rates. Edit to override. Does not include conveyancing attorney fees.</span></span>
+                <span class="tip-wrap"><span class="tip-icon">i</span><span class="tip-box">Auto-calculated from property price using the SARS transfer duty table in force from 1 April 2025. Edit to override. Does not include conveyancing attorney fees.</span></span>
               </span>
               <div class="field-num-wrap">
                 <span class="field-unit">R</span>
-                <input type="text" inputmode="numeric" class="field-num" id="transferNum" value="35 625" data-share style="width:80px" oninput="onNumInput('transferNum','transferSlider',500000)" onfocus="this.value=String(parseVal(this.value)||'')" onblur="this.value=fmtVal(parseVal(this.value));calculate()">
+                <input type="text" inputmode="numeric" class="field-num" id="transferNum" value="27 786" data-share style="width:80px" oninput="onNumInput('transferNum','transferSlider',500000)" onfocus="this.value=String(parseVal(this.value)||'')" onblur="this.value=fmtVal(parseVal(this.value));calculate()">
               </div>
             </div>
-            <input type="range" id="transferSlider" min="0" max="500000" step="1000" value="35625" oninput="onSlider('transferSlider','transferNum',false);">
+            <input type="range" id="transferSlider" min="0" max="500000" step="1000" value="27786" oninput="onSlider('transferSlider','transferNum',false);">
           </div>
 
           <!-- Furnishings -->
@@ -1042,7 +1043,7 @@
 
         <p><strong>Rates and taxes</strong> are levied by your local municipality and are based on the municipal valuation of your property. They typically range from R500 to R3,000+ per month depending on property value and the municipality. <strong>Levies</strong> (also called body corporate contributions) apply to sectional title properties like flats or townhouses, and cover shared building maintenance, insurance, and management. Levies can vary significantly — a modest complex might charge R1,200/month while a high-end estate could charge R4,000 or more.</p>
 
-        <p><strong>Transfer duty</strong> is a government tax paid when you purchase a property worth more than R1,100,000 (as of 2024). It is calculated on a sliding scale and can amount to several hundred thousand rand on higher-value properties. Conveyancing fees, bond registration costs, and deeds office fees add further to your upfront bill. Use the CalcVibe Bond Calculator to get a detailed estimate.</p>
+        <p><strong>Transfer duty</strong> is a government tax paid when you purchase a property worth more than R 1 210 000 (SARS table from 1 April 2025, unchanged for 2026/27). It is calculated on a sliding scale and can amount to several hundred thousand rand on higher-value properties. Conveyancing fees, bond registration costs, and deeds office fees add further to your upfront bill. Use the CalcVibe Bond Calculator to get a detailed estimate.</p>
 
         <p><strong>Maintenance reserve</strong> is the amount you should set aside each month for repairs and upkeep. The widely cited rule of thumb is to budget 1% of the property's value per year — so a R2 million home would require roughly R1,667 per month in maintenance reserves. Older properties, larger stands, and properties with pools or lifts typically require more. Failing to budget for maintenance is one of the leading causes of financial stress for property owners.</p>
 
@@ -1055,10 +1056,10 @@
   <div class="related">
     <div class="related-title">Related Calculators</div>
     <div class="related-grid">
-      <a href="/bond-repayment-calculator.html" class="related-card">
+      <a href="/bond-repayment-calculator" class="related-card">
         Bond Repayment Calculator
       </a>
-      <a href="/rental-property-investment-calculator.html" class="related-card">
+      <a href="/rental-property-investment-calculator" class="related-card">
         Rental Property Investment Calculator
       </a>
     </div>
@@ -1067,16 +1068,14 @@
 </main>
 
 <!-- ── FOOTER ── -->
-<div class="last-updated">Rates &amp; figures last updated: May 2026 | Based on SARS 2025/2026 transfer duty rates and Deeds Office tariffs</div>
+<div class="last-updated">Rates &amp; figures last updated: December 2026 | Based on the SARS transfer duty table from 1 April 2025 (unchanged for 2026/27) and Deeds Office tariffs</div>
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; property calculators</div>
   <div class="footer-disclaimer">For estimation purposes only. Interest rates, municipal charges, and levies are illustrative and subject to change. This tool does not constitute financial, legal, or tax advice. Always consult a qualified financial adviser and conveyancing attorney before purchasing property.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/calcvibe.js"></script>
-<script src="/cv-auth.js"></script>
 <script>
   /* ============================================================
      DATA
@@ -1102,15 +1101,11 @@
   let municipalVisible = false;
 
   /* ============================================================
-     TRANSFER DUTY & BOND REGISTRATION (SARS / Deeds Office 2025/2026)
+     TRANSFER DUTY (shared SARS table) & BOND REGISTRATION (Deeds Office)
   ============================================================ */
+  // SARS transfer duty: shared table in calcvibe.js (CalcVibe.TAX.transferDuty)
   function calcTransferDuty(price) {
-    if (price <= 1100000)  return 0;
-    if (price <= 1512500)  return (price - 1100000) * 0.03;
-    if (price <= 2117500)  return 12375  + (price - 1512500) * 0.06;
-    if (price <= 2722500)  return 48675  + (price - 2117500) * 0.08;
-    if (price <= 12100000) return 97075  + (price - 2722500) * 0.11;
-    return 1128600 + (price - 12100000) * 0.13;
+    return CalcVibe.transferDuty(price);
   }
 
   function calcBondReg(bondAmt) {
@@ -1501,6 +1496,7 @@
   renderCostRows();
   initTooltips();
   updateMaintDisplay();
+  autoFillTransfer(); // follow the shared SARS table on load
   calculate();
 
   window.addEventListener('resize', calculate);
