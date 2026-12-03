@@ -395,3 +395,175 @@ input:focus-visible,
   .cva-modal { padding: 1.5rem; border-radius: 12px; }
   .cva-email-short { max-width: 80px; }
 }
+
+/* ---- [hidden] always hides ----
+   Component rules like `.cva-account-btn { display: flex }` were beating the
+   hidden attribute, so signed-out visitors saw "Sign in" AND an account bubble. */
+[hidden] { display: none !important; }
+
+/* =====================================================================
+   Core-calculator layout (Salary, Income Tax): inputs and result side by
+   side on wide screens, a take-home bar on phones, a step-by-step box,
+   example table and FAQ. Added December 2026.
+   ===================================================================== */
+.cv-layout { max-width: 1060px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.cv-cols { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 900px) {
+  .cv-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cv-sticky { position: sticky; top: 80px; }
+}
+
+.cv-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(26, 26, 46, 0.07);
+  padding: 1.75rem;
+}
+.cv-panel + .cv-panel, .cv-cols + .cv-panel { margin-top: 1.5rem; }
+.cv-panel h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.cv-panel > p { font-size: 0.88rem; color: var(--ink-light); line-height: 1.65; margin-bottom: 1rem; }
+
+/* Result headline inside the dark results box */
+.cv-headline { padding-bottom: 1rem; margin-bottom: 0.5rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.cv-headline-label { font-size: 0.78rem; font-weight: 500; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.72); }
+.cv-headline-value {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 700;
+  color: #6ee9a0;
+  line-height: 1.15;
+}
+.cv-headline-sub { font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); }
+
+/* Month / year breakdown table inside the dark results box */
+.cv-breakdown { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.cv-breakdown th, .cv-breakdown td { padding: 0.5rem 0; text-align: right; font-weight: 500; color: rgba(255, 255, 255, 0.88); }
+.cv-breakdown th:first-child { text-align: left; font-weight: 400; color: rgba(255, 255, 255, 0.72); padding-right: 0.5rem; }
+.cv-breakdown thead th { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); padding-top: 0; }
+.cv-breakdown tbody tr + tr th, .cv-breakdown tbody tr + tr td { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.cv-breakdown td { padding-left: 0.75rem; white-space: nowrap; }
+.cv-breakdown .deduct { color: #ff9d9d; }
+.cv-breakdown tr.total th, .cv-breakdown tr.total td { font-weight: 600; color: #6ee9a0; border-top: 1px solid rgba(255, 255, 255, 0.25); }
+.cv-row-note { display: block; font-size: 0.7rem; color: rgba(255, 255, 255, 0.55); }
+
+.cv-rates { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+.cv-rate { background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 0.7rem 0.85rem; }
+.cv-rate-num { display: block; font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: #fff; }
+.cv-rate-label { display: block; font-size: 0.72rem; line-height: 1.35; color: rgba(255, 255, 255, 0.72); }
+
+/* Step-by-step working */
+.cv-steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+.cv-steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.7rem 0 0.7rem 2.6rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink);
+  border-top: 1px solid var(--border);
+}
+.cv-steps li:first-child { border-top: none; }
+.cv-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.7rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cv-steps strong { color: var(--accent); font-weight: 600; }
+.cv-steps .cv-step-sub { display: block; font-size: 0.78rem; color: var(--ink-light); }
+
+/* Simple data table (examples) */
+.cv-table-wrap { overflow-x: auto; }
+.cv-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.cv-table th, .cv-table td { padding: 0.6rem 0.5rem; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.cv-table th:first-child, .cv-table td:first-child { text-align: left; }
+.cv-table thead th { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: var(--ink); font-weight: 600; }
+.cv-table thead th:first-child { border-top-left-radius: 8px; }
+.cv-table thead th:last-child { border-top-right-radius: 8px; }
+.cv-table td.strong { font-weight: 600; color: var(--accent); }
+.cv-use {
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* FAQ (native details/summary, keyboard accessible by default) */
+.cv-faq details { border-top: 1px solid var(--border); }
+.cv-faq details:last-child { border-bottom: 1px solid var(--border); }
+.cv-faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.95rem 2rem 0.95rem 0;
+  position: relative;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.cv-faq summary::-webkit-details-marker { display: none; }
+.cv-faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 0.25rem;
+  top: 0.8rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+.cv-faq details[open] summary::after { content: '−'; }
+.cv-faq details p { font-size: 0.87rem; color: var(--ink-light); line-height: 1.7; padding: 0 0 1rem; }
+
+/* "Rates & figures last updated" notice (RULES.md) */
+.last-updated {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-light);
+  font-family: 'Epilogue', sans-serif;
+  padding: 0.75rem 2rem 0;
+}
+
+/* Take-home bar on phones: shows the answer while the result box is off screen */
+.cv-sticky-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18);
+  font-size: 0.85rem;
+}
+.cv-sticky-bar strong { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #6ee9a0; }
+.cv-sticky-bar a { margin-left: auto; color: #fff; font-weight: 600; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 900px) { .cv-sticky-bar { display: none !important; } }
+
+/* Phones: keep the intro paragraph from pushing the calculator off the first screen */
+@media (max-width: 480px) {
+  .calc-intro { font-size: 0.8rem; line-height: 1.55; margin-top: 0.6rem; }
+}

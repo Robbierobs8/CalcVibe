@@ -34,6 +34,120 @@
     return parts.join('.');
   }
 
+  /* ---- SARS figures: ONE table for every calculator ----
+     2026/27 tax year (1 March 2026 – 28 February 2027), checked on sars.gov.za
+     on 3 December 2026. Update this block every year after the Budget (late
+     February) and every page picks it up. */
+  var TAX = {
+    year: '2026/27',
+    yearLong: '2026/2027',
+    yearSpaced: '2026 / 2027',
+    checked: 'December 2026',
+    // Individuals: tax = base + rate × (taxable income − from)
+    brackets: [
+      { from: 0,       upTo: 245100,   base: 0,      rate: 0.18 },
+      { from: 245100,  upTo: 383100,   base: 44118,  rate: 0.26 },
+      { from: 383100,  upTo: 530200,   base: 79998,  rate: 0.31 },
+      { from: 530200,  upTo: 695800,   base: 125599, rate: 0.36 },
+      { from: 695800,  upTo: 887000,   base: 185215, rate: 0.39 },
+      { from: 887000,  upTo: 1878600,  base: 259783, rate: 0.41 },
+      { from: 1878600, upTo: Infinity, base: 666339, rate: 0.45 }
+    ],
+    rebates: { primary: 17820, secondary: 9765, tertiary: 3249 },
+    thresholds: { under65: 99000, '65to74': 153250, '75plus': 171300 },
+    // Medical scheme fees tax credit, per month
+    medCredit: { main: 376, firstDependant: 376, additional: 254 },
+    // UIF: 1% employee (+1% employer), monthly remuneration ceiling since 1 June 2021
+    uif: { rate: 0.01, ceiling: 17712 },
+    // Retirement fund contributions: deductible up to 27.5% of income, capped per year
+    retirementDeduction: { pct: 0.275, cap: 350000 },
+    // Transfer duty on property: table in force from 1 April 2025, unchanged from 1 April 2026
+    transferDutyFrom: '1 April 2025',
+    transferDuty: [
+      { from: 0,        upTo: 1210000,  base: 0,       rate: 0 },
+      { from: 1210000,  upTo: 1663800,  base: 0,       rate: 0.03 },
+      { from: 1663800,  upTo: 2329300,  base: 13614,   rate: 0.06 },
+      { from: 2329300,  upTo: 2994800,  base: 53544,   rate: 0.08 },
+      { from: 2994800,  upTo: 13310000, base: 106784,  rate: 0.11 },
+      { from: 13310000, upTo: Infinity, base: 1241456, rate: 0.13 }
+    ]
+  };
+
+  function bandFor(table, amount) {
+    for (var i = table.length - 1; i >= 0; i--) {
+      if (amount > table[i].from) return table[i];
+    }
+    return table[0];
+  }
+
+  // Tax on a year's taxable income, before rebates
+  function taxBeforeRebates(annualTaxable) {
+    var a = Math.max(0, Number(annualTaxable) || 0);
+    var b = bandFor(TAX.brackets, a);
+    return b.base + (a - b.from) * b.rate;
+  }
+
+  // Total rebate for an age bracket: 'under65' | '65to74' | '75plus'
+  function rebateFor(age) {
+    var r = TAX.rebates.primary;
+    if (age === '65to74' || age === '75plus') r += TAX.rebates.secondary;
+    if (age === '75plus') r += TAX.rebates.tertiary;
+    return r;
+  }
+
+  // Medical aid tax credit per MONTH for the number of people on the medical aid
+  function medCreditMonthly(members) {
+    var m = parseInt(members, 10) || 0;
+    if (m <= 0) return 0;
+    if (m === 1) return TAX.medCredit.main;
+    return TAX.medCredit.main + TAX.medCredit.firstDependant + TAX.medCredit.additional * (m - 2);
+  }
+
+  // Deductible retirement contributions for a year (27.5% of income, capped)
+  function retirementDeductible(annualContribution, annualIncome) {
+    var limit = Math.min(TAX.retirementDeduction.pct * Math.max(0, annualIncome), TAX.retirementDeduction.cap);
+    return Math.min(Math.max(0, annualContribution), limit);
+  }
+
+  function uifMonthly(monthlyGross) {
+    return Math.min(Math.max(0, monthlyGross), TAX.uif.ceiling) * TAX.uif.rate;
+  }
+
+  function transferDuty(price) {
+    var p = Math.max(0, Number(price) || 0);
+    var b = bandFor(TAX.transferDuty, p);
+    return b.base + (p - b.from) * b.rate;
+  }
+
+  TAX.uif.maxMonthly = TAX.uif.ceiling * TAX.uif.rate; // R177.12
+
+  // 0.275 -> "27.5%", 0.18 -> "18%"
+  function fmtPct(v) {
+    var n = Math.round(Number(v) * 1000) / 10;
+    return (n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)) + '%';
+  }
+
+  /* Page text that quotes a SARS figure uses <span data-tax="rebates.primary">R 17 820</span>.
+     The HTML keeps the current value (for readers without JavaScript); this refreshes it
+     from the table above so the words never drift from the maths.
+     data-fmt: "pct" (0.18 -> 18%), "R2" (2 decimals), "perMonth" (÷ 12), default rand. */
+  function fillTaxFigures(root) {
+    root = root || document;
+    var els = root.querySelectorAll('[data-tax]');
+    Array.prototype.forEach.call(els, function (el) {
+      var path = el.getAttribute('data-tax').split('.');
+      var v = TAX;
+      for (var i = 0; i < path.length && v != null; i++) v = v[path[i]];
+      if (v == null) return;
+      var f = el.getAttribute('data-fmt');
+      if (typeof v !== 'number') el.textContent = v;
+      else if (f === 'pct') el.textContent = fmtPct(v);
+      else if (f === 'R2') el.textContent = fmtR(v, 2);
+      else if (f === 'perMonth') el.textContent = fmtR(v / 12, 0);
+      else el.textContent = fmtR(v, 0);
+    });
+  }
+
   /* ---- Unified money inputs ----
      Any <input class="js-money"> becomes a numeric text field that groups digits
      on blur, shows the raw number on focus, and calls the page's calculate() live. */
@@ -174,6 +288,7 @@
 
   /* ---- Init ---- */
   document.addEventListener('DOMContentLoaded', function () {
+    fillTaxFigures();
     attachMoneyInputs();
     initAccordions();
     if (applyShareParams()) runCalculate();
@@ -190,7 +305,16 @@
     copyResult: copyResult,
     buildShareUrl: buildShareUrl,
     copyShareLink: copyShareLink,
-    toggleAccordion: toggleAccordion
+    toggleAccordion: toggleAccordion,
+    TAX: TAX,
+    fmtPct: fmtPct,
+    taxBand: function (annualTaxable) { return bandFor(TAX.brackets, Math.max(0, Number(annualTaxable) || 0)); },
+    taxBeforeRebates: taxBeforeRebates,
+    rebateFor: rebateFor,
+    medCreditMonthly: medCreditMonthly,
+    retirementDeductible: retirementDeductible,
+    uifMonthly: uifMonthly,
+    transferDuty: transferDuty
   };
 
   // Back-compat globals so existing inline handlers keep working
