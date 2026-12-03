@@ -29,6 +29,33 @@ decimals for large projections (retirement, compound) and 2 for everyday amounts
   (`data-share` attribute + `CalcVibe.copyShareLink`), and accessible accordions.
 - Do NOT re-declare a local `toggleAccordion`; the shared one syncs aria-expanded.
 
+## SARS Figures — ONE Shared Table (MANDATORY)
+All tax brackets, rebates, thresholds, medical aid credits, the UIF ceiling, the retirement
+deduction cap and transfer duty live in `CalcVibe.TAX` at the top of `calcvibe.js`.
+- Never copy a bracket table or rebate into a page. Use the helpers: `CalcVibe.taxBeforeRebates()`,
+  `taxBand()`, `rebateFor(age)`, `medCreditMonthly(members)`, `retirementDeductible()`,
+  `uifMonthly()`, `transferDuty()`.
+- Text that quotes a figure uses `<span data-tax="rebates.primary">R 17 820</span>` (current value
+  in the HTML, refreshed from the table on load). `data-fmt="pct"` for rates, `"perMonth"`, `"R2"`.
+- Every year after the Budget (late February; new tables apply from 1 March): update `TAX` from
+  sars.gov.za, then the "last updated" notices. Nothing else should need editing.
+
+## URLs & SEO (MANDATORY)
+The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
+- Internal links use the clean URL: `href="/salary-calculator"`, home is `href="/"`. Never `.html`.
+- Every page has `<link rel="canonical" href="https://calcvibe.co.za/<page>">` (no `.html`).
+- `sitemap.xml` lists clean URLs only. `404.html` is served for unknown addresses; keep it.
+- Pages that aren't ready for Google get `<meta name="robots" content="noindex">` and stay out of the sitemap.
+
+## Core Calculators (80/20, December 2026)
+Google Search Console showed ~90% of search impressions are salary/tax and retirement queries.
+- Core, featured on the home page: Salary Tax, Income Tax, Retirement, Compound Interest.
+  Improvements go here first. Salary and Income Tax use the side-by-side `.cv-*` layout in
+  `calcvibe.css` (result beside the inputs, take-home bar on phones, step-by-step working, FAQ).
+- Everything else is parked: live, in the sitemap, listed under "More calculators", no new work.
+- Sign-in (Supabase, `cv-auth.js`) is parked with the Portfolio Tracker and loads ONLY on
+  `portfolio-tracker.html` (library pinned to an exact version). Don't add it to other pages.
+
 ## Design System
 All calculators must use:
 - Fonts: Playfair Display (headings) + Epilogue (body)
@@ -59,8 +86,9 @@ Before pushing any new calculator:
 - [ ] Shared calcvibe.css + calcvibe.js loaded; formatting via CalcVibe.fmtR
 - [ ] Copy-result + Share-link buttons wired; inputs marked `data-share`
 - [ ] Mobile responsive
-- [ ] Added to index.html with correct badge
-- [ ] Added to sitemap.xml
+- [ ] Added to index.html (under "More calculators" unless it is a core calculator)
+- [ ] Added to sitemap.xml with its clean URL; canonical tag on the page
+- [ ] Any SARS figure comes from `CalcVibe.TAX`, not a local copy
 - [ ] Disclaimer at bottom: "For estimation purposes only"
 
 ## SEO Requirements for New Calculators
