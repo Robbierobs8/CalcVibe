@@ -25,7 +25,7 @@ decimals for large projections (retirement, compound) and 2 for everyday amounts
 - `<link rel="stylesheet" href="/calcvibe.css?v=YYYYMMDD">` just before `</head>`
 - `<script src="/calcvibe.js?v=YYYYMMDD"></script>` just before the page's own `<script>`
 - Cloudflare tells browsers to cache these two files for 4 hours (pages: 0). Whenever you change
-  calcvibe.css or calcvibe.js, bump `?v=` to today's date on EVERY page, or returning visitors get
+  calcvibe.css or calcvibe.js, bump `?v=` to today's date on EVERY page (a second change on the same day: add -2, -3), or returning visitors get
   new pages with old shared files. Then run `node tools/build-salary-pages.js`: the generated pages
   copy the `?v=` from salary-calculator.html.
 - calcvibe.js provides: fmtR / parseVal / fmtVal, money-input wiring (class

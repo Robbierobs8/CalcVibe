@@ -36,8 +36,11 @@
 
   /* ---- SARS figures: ONE table for every calculator ----
      2026/27 tax year (1 March 2026 – 28 February 2027), checked on sars.gov.za
-     on 3 December 2026. Update this block every year after the Budget (late
-     February) and every page picks it up. */
+     on 3 December 2026; retirement deduction cap corrected to R430 000 on
+     5 December 2026 (SARS "Budget 2026 Frequently Asked Questions"). Update
+     this block every year after the Budget (late February) and every page
+     picks it up. Also read SARS's Budget FAQ page: not every change is on
+     the tax-rates pages. */
   var TAX = {
     year: '2026/27',
     yearLong: '2026/2027',
@@ -60,7 +63,7 @@
     // UIF: 1% employee (+1% employer), monthly remuneration ceiling since 1 June 2021
     uif: { rate: 0.01, ceiling: 17712 },
     // Retirement fund contributions: deductible up to 27.5% of income, capped per year
-    retirementDeduction: { pct: 0.275, cap: 350000 },
+    retirementDeduction: { pct: 0.275, cap: 430000 }, // cap raised from R350 000 in Budget 2026
     // Transfer duty on property: table in force from 1 April 2025, unchanged from 1 April 2026
     transferDutyFrom: '1 April 2025',
     transferDuty: [

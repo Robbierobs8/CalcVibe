@@ -36,7 +36,7 @@ const T = C.TAX;
 
 // Use the same ?v= for calcvibe.css/js as the rest of the site (RULES.md > Shared Assets)
 const salaryPage = fs.readFileSync(path.join(ROOT, 'salary-calculator.html'), 'utf8');
-const ASSET_V = (salaryPage.match(/calcvibe\.js\?v=(\d+)/) || [])[1];
+const ASSET_V = (salaryPage.match(/calcvibe\.js\?v=([0-9-]+)/) || [])[1];
 if (!ASSET_V) throw new Error('Could not find calcvibe.js?v= in salary-calculator.html');
 
 /* ---- Formatting ---- */
