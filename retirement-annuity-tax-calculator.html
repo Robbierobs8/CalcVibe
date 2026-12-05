@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>RA Tax Calculator South Africa 2026/27: Retirement Annuity Tax Saving | CalcVibe</title>
+<meta name="description" content="How much tax your retirement annuity saves you in 2026/27, the real cost of each rand you add, and how much more you can contribute before the 28 February deadline.">
+<meta name="keywords" content="RA tax calculator, retirement annuity tax saving calculator, RA tax deduction 2026/27, how much can I contribute to an RA, 27.5% retirement deduction, R430 000 cap, SARS">
+<link rel="canonical" href="https://calcvibe.co.za/retirement-annuity-tax-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"RA Tax Saving Calculator","item":"https://calcvibe.co.za/retirement-annuity-tax-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix { position: absolute; left: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .raise-note { margin-top: 1rem; font-size: 0.84rem; line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .raise-note strong { color: #6ee9a0; font-weight: 600; }
+  .cv-table .over { display: block; font-size: 0.7rem; font-weight: 500; color: var(--ink-light); }
+  .deadline { display: inline-block; margin-top: 1rem; font-size: 0.85rem; color: var(--ink); background: #fff6e5; border: 1px solid #f3d9a4; border-radius: 10px; padding: 0.5rem 0.9rem; }
+  .cv-panel p a, .cv-points a, .cv-faq a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-5">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>RA Tax Saving</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Retirement · SARS <span data-tax="year">2026/27</span></div>
+  <h1>RA Tax Saving Calculator</h1>
+  <p class="page-sub">How much tax a retirement annuity saves you, and how much more you can still put in this tax year.</p>
+  <p class="calc-intro">Money you put into a retirement annuity (RA), pension or provident fund comes off your taxable income, up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your income or <span data-tax="retirementDeduction.cap">R 430 000</span> a year. Enter your salary and your RA contributions to see the tax you get back.</p>
+  <p class="deadline" id="deadline">Contributions must reach your RA by <strong>28 February 2027</strong> to count for the <span data-tax="year">2026/27</span> tax year.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="monthlyGross">Your gross salary, per month</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="monthlyGross" placeholder="0" value="35000" data-share aria-describedby="monthlyGross-help">
+          </div>
+          <span class="input-help" id="monthlyGross-help">Before tax and deductions, as on your payslip.</span>
+        </div>
+
+        <div class="field">
+          <label for="raMonthly">RA debit order, per month</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="raMonthly" placeholder="0" value="2000" data-share aria-describedby="raMonthly-help">
+          </div>
+          <span class="input-help" id="raMonthly-help">Counted for all 12 months of the tax year. Started part-way through? Put the total for the year in the box below instead.</span>
+        </div>
+
+        <div class="field">
+          <label for="raLump">Once-off RA contributions this tax year <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="raLump" placeholder="0" value="" data-share aria-describedby="raLump-help">
+          </div>
+          <span class="input-help" id="raLump-help">A top-up, such as part of your bonus, paid in before the end of February.</span>
+        </div>
+
+        <div class="field">
+          <label for="workPct">Pension or provident fund contribution through work</label>
+          <div class="input-wrap">
+            <span class="input-prefix">%</span>
+            <input type="number" id="workPct" placeholder="0" value="0" data-share oninput="calculate()" min="0" max="50" step="0.5" inputmode="decimal" aria-describedby="workPct-help">
+          </div>
+          <span class="input-help" id="workPct-help">As a % of gross salary. It shares the same yearly limit as your RA.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageBracket">Your age</label>
+            <select id="ageBracket" data-share onchange="calculate()">
+              <option value="under65">Under 65</option>
+              <option value="65to74">65 – 74</option>
+              <option value="75plus">75 or older</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="medMembers">People on your medical aid</label>
+            <select id="medMembers" data-share onchange="calculate()">
+              <option value="0">None</option>
+              <option value="1">1 (just you)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Tax saved by your RA">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Your RA saves you</div>
+            <div class="cv-headline-value"><span id="resSaving">R 0</span><span style="font-size:0.9rem;font-family:'Epilogue',sans-serif;color:rgba(255,255,255,0.72)"> tax a year</span></div>
+            <div class="cv-headline-sub" id="resSub"></div>
+          </div>
+          <table class="cv-breakdown">
+            <thead><tr><th scope="col">Per year</th><th scope="col">Without RA</th><th scope="col">With RA</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gross income</th><td id="i0"></td><td id="i1"></td></tr>
+              <tr><th scope="row">Retirement deduction</th><td class="deduct" id="d0"></td><td class="deduct" id="d1"></td></tr>
+              <tr><th scope="row">Taxable income</th><td id="t0"></td><td id="t1"></td></tr>
+              <tr><th scope="row">Income tax</th><td class="deduct" id="x0"></td><td class="deduct" id="x1"></td></tr>
+              <tr class="total"><th scope="row">Tax saved</th><td>—</td><td id="sv"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resCost">R 0</span><span class="cv-rate-label" id="resCostLabel">real cost of each R 1 000 you add</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resRoom">R 0</span><span class="cv-rate-label" id="resRoomLabel">more you can put in this tax year with a deduction</span></div>
+          </div>
+          <p class="raise-note" id="resNote"></p>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resSaving', this)">Copy amount</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- How -->
+  <section class="cv-panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the saving is worked out</h2>
+    <p>Your tax for the year is worked out twice, with and without your RA, using the SARS <span data-tax="yearLong">2026/2027</span> tables. The difference is what the RA saves you.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Table -->
+  <section class="cv-panel" aria-labelledby="tableTitle">
+    <h2 id="tableTitle">Tax saved at different RA amounts</h2>
+    <p>On your salary and settings, for a debit order that runs the whole tax year. Above the yearly limit, the extra isn't deducted this year (it carries over). Click an amount to load it into the calculator.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">RA / month</th><th scope="col">Tax saved / year</th><th scope="col">Real cost / month</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- How you get it back -->
+  <section class="cv-panel" aria-labelledby="backTitle">
+    <h2 id="backTitle">How you get the tax back</h2>
+    <ul class="cv-points">
+      <li><strong>RA paid by your own debit order:</strong> your RA provider sends you a tax certificate (IT3(f)) after the tax year. SARS usually pre-fills it on your tax return; check it's there. The saving comes back as a refund after you file, or lowers the tax you owe.</li>
+      <li><strong>RA paid through your employer's payroll:</strong> your employer takes it into account in your PAYE, so you see the saving in your take-home pay each month.</li>
+      <li><strong>Pension or provident fund at work:</strong> already taken into account in your PAYE. This calculator counts it so you can see how much of the yearly limit is left.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about RA tax deductions</h2>
+
+    <details>
+      <summary>How much can I put into an RA and still get a tax deduction?</summary>
+      <p>Up to <span data-tax="retirementDeduction.pct" data-fmt="pct">27.5%</span> of your remuneration or taxable income (whichever is higher), with a maximum of <span data-tax="retirementDeduction.cap">R 430 000</span> a year in the <span data-tax="year">2026/27</span> tax year. The limit is for all your retirement contributions together: RA, pension fund and provident fund.</p>
+    </details>
+
+    <details>
+      <summary>What is the deadline for RA contributions?</summary>
+      <p>The tax year ends on the last day of February. Contributions that reach your RA by then count for that tax year; anything later counts for the next one. Payments can take a few days to clear, so don't leave a top-up to the last day.</p>
+    </details>
+
+    <details>
+      <summary>What happens if I contribute more than the limit?</summary>
+      <p>You don't lose it. Contributions above the limit carry over to the next tax year and can be deducted then. Any that are never deducted can be taken tax-free when you retire, as part of your lump sum or as a reduction of the tax on your annuity.</p>
+    </details>
+
+    <details>
+      <summary>Does my employer's contribution count?</summary>
+      <p>Yes. Since March 2016, what your employer pays into your pension or provident fund is added to your taxable income as a fringe benefit and then treated as your own contribution, so it uses up part of the same limit. If your payslip shows an employer contribution, include it in the work percentage above, and add it to your gross salary too.</p>
+    </details>
+
+    <details>
+      <summary>Can I get money out of my RA before I retire?</summary>
+      <p>Mostly not before 55. Under the two-pot system, from 1 September 2024 part of each new contribution goes into a savings pot you can withdraw from once a tax year, but withdrawals are taxed at your marginal rate. See what you'd get with the <a href="/two-pot-withdrawal-calculator">Two-Pot Withdrawal Calculator</a>.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/tax-free-savings-calculator" class="related-card"><span aria-hidden="true">🌱</span> Tax-Free Savings (TFSA)</a>
+      <a href="/income-tax-calculator" class="related-card"><span aria-hidden="true">🧾</span> Income Tax Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> tax tables</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-links"><a href="/about">About CalcVibe &amp; how we check our numbers</a></div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Other income, such as interest or rent, changes the result; always verify with SARS, your fund or a registered tax practitioner.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Tax saved</span> <strong id="stickySaving">R 0</strong><span>/ year</span>
+  <a href="#resultCard">See breakdown</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-5"></script>
+<script>
+  const C = CalcVibe, T = C.TAX;
+  const $ = id => document.getElementById(id);
+  const setText = (id, t) => { $(id).textContent = t; };
+  const R0 = n => C.fmtR(Math.round(n), 0);
+  const pct = (n, dp = 0) => String(Number((n * 100).toFixed(dp))) + '%';
+
+  // The tax year ends on the last day of February (29th in a leap year)
+  const endYear = parseInt(T.year.slice(0, 4), 10) + 1;
+  const febDays = new Date(Date.UTC(endYear, 2, 0)).getUTCDate();
+  $('deadline').innerHTML = `Contributions must reach your RA by <strong>${febDays} February ${endYear}</strong> to count for the ${T.year} tax year.`;
+
+  function inputs() {
+    return {
+      annualGross: Math.max(0, C.parseVal($('monthlyGross').value)) * 12,
+      raAnnual: Math.max(0, C.parseVal($('raMonthly').value)) * 12 + Math.max(0, C.parseVal($('raLump').value)),
+      workPct: Math.min(50, Math.max(0, parseFloat($('workPct').value) || 0)),
+      age: $('ageBracket').value,
+      members: $('medMembers').value
+    };
+  }
+
+  // Tax for the year with a given total of retirement contributions
+  function yearFor(inp, contributions) {
+    const deduction = C.retirementDeductible(contributions, inp.annualGross);
+    const taxable = Math.max(0, inp.annualGross - deduction);
+    return { deduction, taxable, tax: C.annualTax(taxable, inp.age, inp.members) };
+  }
+
+  function calculate() {
+    const inp = inputs();
+    const work = inp.annualGross * inp.workPct / 100;
+    const limit = Math.min(T.retirementDeduction.pct * inp.annualGross, T.retirementDeduction.cap);
+    const a = yearFor(inp, work), b = yearFor(inp, work + inp.raAnnual);
+    const saving = a.tax - b.tax;
+    const total = work + inp.raAnnual;
+    const excess = Math.max(0, total - limit), room = Math.max(0, limit - total);
+
+    setText('resSaving', R0(saving));
+    setText('stickySaving', R0(saving));
+    setText('resSub', a.tax === 0 && inp.annualGross > 0
+      ? 'You pay no income tax on this salary, so an RA can’t save you tax. Your RA still grows free of tax on interest, dividends and growth.'
+      : inp.raAnnual > 0
+      ? `${R0(saving / 12)} a month. SARS pays back ${pct(saving / inp.raAnnual)} of the ${R0(inp.raAnnual)} you put into your RA this tax year.`
+      : 'Enter your RA contributions to see the tax saved.');
+    setText('i0', R0(inp.annualGross)); setText('i1', R0(inp.annualGross));
+    setText('d0', (a.deduction ? '− ' : '') + R0(a.deduction)); setText('d1', (b.deduction ? '− ' : '') + R0(b.deduction));
+    setText('t0', R0(a.taxable)); setText('t1', R0(b.taxable));
+    setText('x0', (a.tax ? '− ' : '') + R0(a.tax)); setText('x1', (b.tax ? '− ' : '') + R0(b.tax));
+    setText('sv', R0(saving));
+
+    // Real cost of the next R 1 000, if there's room for it
+    const nextSave = room >= 1000 ? b.tax - yearFor(inp, total + 1000).tax : 0;
+    if (room >= 1000 && b.tax > 0) {
+      setText('resCost', R0(1000 - nextSave));
+      setText('resCostLabel', `real cost of the next R 1 000 you add (SARS pays ${R0(nextSave)})`);
+    } else {
+      setText('resCost', 'R 1 000');
+      setText('resCostLabel', room < 1000 ? 'real cost of more: you\'ve reached the yearly limit' : 'real cost of more: you pay no tax to save');
+    }
+    setText('resRoom', R0(room));
+    setText('resRoomLabel', room > 0 ? 'more you can put in this tax year with a deduction' : 'room left: you\'ve reached the yearly limit');
+
+    // Note: excess, or what filling the room would save
+    if (excess > 0.5) {
+      $('resNote').innerHTML = `You're ${R0(excess)} over this year's limit of ${R0(limit)}. That isn't lost: it carries over to next year's deduction, or comes out tax-free when you retire.`;
+    } else if (room >= 1000 && b.tax > 0) {
+      const fill = b.tax - yearFor(inp, limit).tax;
+      $('resNote').innerHTML = `Putting the full ${R0(room)} in before ${febDays} February ${endYear} would save another <strong>${R0(fill)}</strong> in tax.`;
+    } else $('resNote').innerHTML = '';
+
+    // Steps
+    const steps = [];
+    steps.push(`Your income for the year: ${C.fmtR(inp.annualGross / 12, 0)} × 12 = <strong>${R0(inp.annualGross)}</strong>.`);
+    steps.push(`Your yearly limit: ${pct(T.retirementDeduction.pct, 1)} of ${R0(inp.annualGross)} = ${R0(T.retirementDeduction.pct * inp.annualGross)}` +
+      (T.retirementDeduction.pct * inp.annualGross > T.retirementDeduction.cap ? `, more than the ${R0(T.retirementDeduction.cap)} cap, so the limit is <strong>${R0(limit)}</strong>.` : `. That's under the ${R0(T.retirementDeduction.cap)} cap, so the limit is <strong>${R0(limit)}</strong>.`));
+    steps.push(`Your contributions: ` + (work > 0 ? `${R0(work)} through work + ` : '') + `${R0(inp.raAnnual)} to your RA = ${R0(total)}. You can deduct <strong>${R0(b.deduction)}</strong>` + (excess > 0.5 ? ` (the limit).` : '.'));
+    steps.push(`Tax without the RA: on ${R0(a.taxable)} taxable income, after rebates` + (inp.members !== '0' ? ' and medical tax credits' : '') + `, ${R0(a.tax)}.`);
+    steps.push(`Tax with the RA: on ${R0(b.taxable)}, ${R0(b.tax)}. Saving: <strong>${R0(saving)}</strong>.` +
+      (inp.raAnnual > 0 && saving > 0 ? `<span class="cv-step-sub">Your top tax rate is ${pct(C.taxBand(b.taxable).rate)}, so each rand you deduct saves up to ${Math.round(C.taxBand(b.taxable).rate * 100)} cents.</span>` : ''));
+    $('stepsList').innerHTML = steps.map(x => `<li>${x}</li>`).join('');
+
+    // Table
+    const amounts = [500, 1000, 2000, 3000, 5000, 7500, 10000, 15000];
+    $('tableBody').innerHTML = amounts.map(m => {
+      const s = a.tax - yearFor(inp, work + m * 12).tax;
+      const over = work + m * 12 > limit + 0.5;
+      return `<tr><td><button type="button" class="cv-use" data-ra="${m}">${C.fmtR(m, 0)}</button></td><td class="strong">${R0(s)}${over ? '<span class="over"> limit reached</span>' : ''}</td><td>${R0(m - s / 12)}</td></tr>`;
+    }).join('');
+  }
+
+  $('tableBody').addEventListener('click', e => {
+    const btn = e.target.closest('.cv-use');
+    if (!btn) return;
+    $('raMonthly').value = C.fmtVal(Number(btn.dataset.ra));
+    $('raLump').value = '';
+    calculate();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  (function () {
+    const bar = $('stickyBar'), card = $('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>
