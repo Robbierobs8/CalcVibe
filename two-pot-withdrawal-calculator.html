@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Two-Pot Withdrawal Calculator 2026/27: Tax &amp; What You Get | CalcVibe</title>
+<meta name="description" content="See how much tax comes off a two-pot savings withdrawal and what lands in your account, using your salary and the SARS 2026/27 tax tables.">
+<meta name="keywords" content="two-pot withdrawal calculator, two pot tax calculator, savings pot withdrawal tax South Africa, two-pot retirement system, SARS tax directive, 2026/27">
+<link rel="canonical" href="https://calcvibe.co.za/two-pot-withdrawal-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Two-Pot Withdrawal Calculator","item":"https://calcvibe.co.za/two-pot-withdrawal-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix, .input-suffix { position: absolute; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  .input-prefix { left: 14px; }
+  .input-suffix { right: 14px; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input.no-prefix { padding-left: 1rem; }
+  input.has-suffix { padding-right: 3.2rem; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .cv-warn { margin-top: 0.9rem; background: rgba(232,160,32,0.14); border: 1px solid rgba(232,160,32,0.45); color: #ffd890; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.8rem; line-height: 1.5; }
+  .later-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; max-width: 460px; margin-bottom: 1rem; }
+  .later-result { font-size: 0.95rem; line-height: 1.7; color: var(--ink); background: var(--accent-light); border-radius: 12px; padding: 1rem 1.15rem; }
+  .later-result strong { color: var(--accent); }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row, .later-inputs { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-2">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Two-Pot Withdrawal</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Two-pot retirement · <span data-tax="year">2026/27</span></div>
+  <h1>Two-Pot Withdrawal Calculator</h1>
+  <p class="page-sub">How much of a savings pot withdrawal you actually get, after tax.</p>
+  <p class="calc-intro">A withdrawal from your two-pot savings pot is added to your income for the year and taxed at your top rate, so how much you lose depends on what you earn. Enter the amount and your salary to see the tax, what lands in your account, and how the sum is worked out with the SARS <span data-tax="yearLong">2026/2027</span> tables.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="withdrawal">Amount you want to withdraw</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="withdrawal" placeholder="0" value="20000" data-share aria-describedby="withdrawal-help">
+          </div>
+          <span class="input-help" id="withdrawal-help">At least <span data-tax="twoPot.minWithdrawal">R 2 000</span>, once per tax year (1 March to the end of February), from your savings pot only.</span>
+        </div>
+
+        <div class="field">
+          <label for="monthlySalary">Your monthly taxable salary</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="monthlySalary" placeholder="0" value="25000" data-share aria-describedby="monthlySalary-help">
+          </div>
+          <span class="input-help" id="monthlySalary-help">Your gross monthly salary, less any pension, provident or RA contributions taken off your payslip. Enter 0 if you have no other income this tax year.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageYears">Your age</label>
+            <div class="input-wrap">
+              <input type="number" class="no-prefix" id="ageYears" value="35" min="18" max="100" step="1" inputmode="numeric" data-share oninput="calculate()" aria-describedby="ageYears-help">
+            </div>
+            <span class="input-help" id="ageYears-help">From 65, SARS gives a bigger tax rebate.</span>
+          </div>
+          <div class="field">
+            <label for="medMembers">People on your medical aid</label>
+            <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
+              <option value="0">None</option>
+              <option value="1">1 (just you)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+            <span class="input-help" id="medMembers-help">Medical aid tax credits lower your tax.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fundFee">Your fund's withdrawal fee <span class="label-note">optional</span></label>
+            <div class="input-wrap">
+              <span class="input-prefix">R</span>
+              <input type="text" class="js-money" id="fundFee" placeholder="0" value="" data-share aria-describedby="fundFee-help">
+            </div>
+            <span class="input-help" id="fundFee-help">Most funds charge an admin fee per withdrawal. Your fund's website or app shows it.</span>
+          </div>
+          <div class="field">
+            <label for="savingsPot">Balance in your savings pot <span class="label-note">optional</span></label>
+            <div class="input-wrap">
+              <span class="input-prefix">R</span>
+              <input type="text" class="js-money" id="savingsPot" placeholder="0" value="" data-share aria-describedby="savingsPot-help">
+            </div>
+            <span class="input-help" id="savingsPot-help">From your fund's statement or app. Used to check the amount and show what's left.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="What you get">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Paid into your account</div>
+            <div class="cv-headline-value"><span id="resNet">R 0</span></div>
+            <div class="cv-headline-sub" id="resNetSub">from a withdrawal of R 0</div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody>
+              <tr><th scope="row">Withdrawal</th><td id="bWithdrawal"></td></tr>
+              <tr><th scope="row">Income tax on the withdrawal<span class="cv-row-note" id="taxNote"></span></th><td class="deduct" id="bTax"></td></tr>
+              <tr id="rowFee"><th scope="row">Fund fee</th><td class="deduct" id="bFee"></td></tr>
+              <tr class="total"><th scope="row">Paid to you</th><td id="bNet"></td></tr>
+              <tr id="rowLeft"><th scope="row">Left in your savings pot</th><td id="bLeft"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resTaxPct">0%</span><span class="cv-rate-label">of the withdrawal goes to tax</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resTopRate">0%</span><span class="cv-rate-label" id="resTopRateLabel">your top tax rate this year, with the withdrawal</span></div>
+          </div>
+          <div class="cv-warn" id="warnBox" hidden></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resNet', this)">Copy amount</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" href="#steps" style="text-decoration:none">See the working ↓</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Step by step -->
+  <section class="cv-panel" id="steps" aria-labelledby="stepsTitle">
+    <h2 id="stepsTitle">Your tax, step by step</h2>
+    <p>A savings pot withdrawal is taxed like extra income: SARS works out your tax for the year with and without it, and the difference is the tax on the withdrawal.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+    <p class="input-help" style="margin-top:0.75rem">Your fund deducts the tax before paying you, using a tax directive from SARS based on an estimate of your rate. If the estimate was too high or too low, the difference is settled when SARS assesses your tax return.</p>
+  </section>
+
+  <!-- Amount table -->
+  <section class="cv-panel" aria-labelledby="amountsTitle">
+    <h2 id="amountsTitle">Tax on different withdrawal amounts</h2>
+    <p id="amountsIntro">For your salary and age, in the <span data-tax="year">2026/27</span> tax year. Click an amount to load it into the calculator.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Withdrawal</th><th scope="col">Tax</th><th scope="col">% taxed</th><th scope="col">Paid to you</th></tr></thead>
+        <tbody id="amountsBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Cost later -->
+  <section class="cv-panel" aria-labelledby="laterTitle">
+    <h2 id="laterTitle">What the withdrawal could have grown to</h2>
+    <p>Money left in your savings pot stays invested. This estimates what the amount you withdraw could be worth at retirement if it stayed, in today's money (after inflation).</p>
+    <div class="later-inputs">
+      <div class="field">
+        <label for="retireAge">Age you plan to retire</label>
+        <div class="input-wrap"><input type="number" class="no-prefix" id="retireAge" value="65" min="40" max="80" step="1" inputmode="numeric" data-share oninput="calculate()" aria-describedby="retireAge-help"></div>
+        <span class="input-help" id="retireAge-help">Many funds use 55 to 65.</span>
+      </div>
+      <div class="field">
+        <label for="realReturn">Growth above inflation</label>
+        <div class="input-wrap"><input type="number" class="no-prefix has-suffix" id="realReturn" value="4" min="0" max="10" step="0.5" inputmode="decimal" data-share oninput="calculate()" aria-describedby="realReturn-help"><span class="input-suffix">% / yr</span></div>
+        <span class="input-help" id="realReturn-help">An assumption, not a promise. Balanced funds have aimed for 3% – 5% above inflation over long periods.</span>
+      </div>
+    </div>
+    <div class="later-result" id="laterResult" aria-live="polite"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about two-pot withdrawals</h2>
+
+    <details>
+      <summary>How is a two-pot withdrawal taxed?</summary>
+      <p>A withdrawal from your savings pot is added to your taxable income for the tax year and taxed at your marginal (top) rate, like a bonus. It is not taxed with the retirement lump-sum tables. Your fund gets a tax directive from SARS and deducts the tax before paying you. If the directive's estimate doesn't match your actual tax for the year, the difference is settled on your tax assessment.</p>
+    </details>
+
+    <details>
+      <summary>What is the minimum I can withdraw, and how often?</summary>
+      <p>You can withdraw at least <span data-tax="twoPot.minWithdrawal">R 2 000</span>, once per tax year. The tax year runs from 1 March to the end of February. Only the savings pot can be withdrawn before retirement; the retirement pot can't.</p>
+    </details>
+
+    <details>
+      <summary>How much is in my savings pot?</summary>
+      <p>Since <span data-tax="twoPot.start">1 September 2024</span>, a third of new contributions goes to your savings pot and two-thirds to your retirement pot. When the system started, funds also moved <span data-tax="twoPot.seedPct" data-fmt="pct">10%</span> of what you had saved on 31 August 2024, up to <span data-tax="twoPot.seedMax">R 30 000</span>, into the savings pot. Your fund's statement or app shows your balance.</p>
+    </details>
+
+    <details>
+      <summary>Can SARS take money I owe from my withdrawal?</summary>
+      <p>Yes. If you have outstanding tax debt, SARS can include it in the tax directive, so the fund pays it to SARS and less is paid to you. This calculator doesn't include tax debt.</p>
+    </details>
+
+    <details>
+      <summary>Why is the tax higher than my usual PAYE percentage?</summary>
+      <p>Your usual PAYE percentage is an average across all your income, including the part taxed at lower rates or covered by your rebate. A withdrawal sits on top of your salary, so all of it is taxed at your top rate, or at a higher rate if it pushes your income into the next bracket.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/salary-calculator" class="related-card"><span aria-hidden="true">💰</span> Salary Tax Calculator</a>
+      <a href="/income-tax-calculator" class="related-card"><span aria-hidden="true">🧾</span> Income Tax Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> tax tables and SARS guidance on two-pot withdrawals</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Your fund's tax directive, fees and any tax you owe SARS can change what is paid to you; always verify with your fund, SARS or a registered tax practitioner.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Paid to you</span> <strong id="stickyNet">R 0</strong>
+  <a href="#resultCard">See breakdown</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-2"></script>
+<script>
+  const C = CalcVibe;
+  const T = C.TAX;
+  const pct = C.fmtPct;
+  function R(n) { const v = Math.round(n * 100) / 100; return C.fmtR(v, v % 1 === 0 ? 0 : 2); }
+  const val = id => C.parseVal(document.getElementById(id).value);
+  const setText = (id, t) => { document.getElementById(id).textContent = t; };
+
+  // Tax on a withdrawal = tax for the year with it − tax for the year without it
+  function withdrawalTax(annualIncome, amount, age, members) {
+    const before = C.annualTax(annualIncome, age, members);
+    const after = C.annualTax(annualIncome + amount, age, members);
+    return { before, after, tax: after - before };
+  }
+
+  function renderSteps(s) {
+    const st = [];
+    st.push(`Your taxable income for the ${T.year} tax year without the withdrawal: ${R(s.salary)} × 12 = <strong>${R(s.annual)}</strong>.`);
+    const credits = s.members > 0 ? ' and medical aid tax credits' : '';
+    st.push(`Income tax on that, after your rebate${credits}: <strong>${R(s.t.before)}</strong>` +
+      (s.t.before === 0 ? ` (below the tax threshold of ${R(T.thresholds[s.age])} a year for your age).` : '.'));
+    st.push(`Add the withdrawal to your income for the year: ${R(s.annual)} + ${R(s.w)} = <strong>${R(s.annual + s.w)}</strong>. Income tax on that: <strong>${R(s.t.after)}</strong>.`);
+    if (s.t.tax <= 0) {
+      st.push(`The tax on your withdrawal is the difference: <strong>R 0</strong>. Your income for the year, including the withdrawal, stays below the point where you start paying tax.`);
+    } else {
+      const bBefore = C.taxBand(s.annual), bAfter = C.taxBand(s.annual + s.w);
+      let sub = '';
+      if (s.t.before === 0) sub = `<span class="cv-step-sub">Part of the withdrawal is covered by your rebate, because your salary alone is below the tax threshold.</span>`;
+      else if (bAfter.rate > bBefore.rate) sub = `<span class="cv-step-sub">The withdrawal pushes your income from the ${pct(bBefore.rate)} bracket into the ${pct(bAfter.rate)} bracket, so part of it is taxed at ${pct(bAfter.rate)}.</span>`;
+      st.push(`The tax on your withdrawal is the difference: ${R(s.t.after)} − ${R(s.t.before)} = <strong>${R(s.t.tax)}</strong>, which is ${pct(s.t.tax / s.w)} of the amount you take out.` + sub);
+    }
+    if (s.fee > 0) st.push(`Your fund's fee comes off too: <strong>${R(s.fee)}</strong>.`);
+    st.push(`Paid to you: ${R(s.w)} − ${R(s.t.tax)} tax${s.fee > 0 ? ` − ${R(s.fee)} fee` : ''} = <strong>${R(s.net)}</strong>.`);
+    document.getElementById('stepsList').innerHTML = st.map(x => `<li>${x}</li>`).join('');
+  }
+
+  function renderAmounts(s) {
+    const set = [2000, 5000, 10000, 20000, 30000, 50000];
+    if (s.w >= T.twoPot.minWithdrawal && !set.includes(s.w)) set.push(s.w);
+    set.sort((a, b) => a - b);
+    document.getElementById('amountsBody').innerHTML = set.map(a => {
+      const t = withdrawalTax(s.annual, a, s.age, s.members).tax;
+      const net = Math.max(0, a - t - s.fee);
+      const mine = a === s.w ? ' class="sat-current"' : '';
+      return `<tr${mine}><td><button type="button" class="cv-use" data-amount="${a}">${C.fmtR(a, 0)}</button></td>` +
+             `<td>${C.fmtR(t, 0)}</td><td>${pct(t / a)}</td><td class="strong">${C.fmtR(net, 0)}</td></tr>`;
+    }).join('');
+    setText('amountsIntro', `For a monthly taxable salary of ${C.fmtR(s.salary, 0)}${s.fee > 0 ? `, after your ${C.fmtR(s.fee, 0)} fund fee` : ''}, in the ${T.year} tax year. Click an amount to load it into the calculator.`);
+  }
+
+  function renderLater(s) {
+    const retire = Math.min(80, Math.max(40, parseFloat(document.getElementById('retireAge').value) || 65));
+    const real = Math.min(10, Math.max(0, parseFloat(document.getElementById('realReturn').value) || 0)) / 100;
+    const years = Math.max(0, Math.round(retire - s.ageYears));
+    const box = document.getElementById('laterResult');
+    if (s.w <= 0) { box.innerHTML = 'Enter an amount to see this.'; return; }
+    if (years === 0) {
+      box.innerHTML = `You're at or past the retirement age you entered, so there's no growth to compare. Withdrawing gives you <strong>${R(s.net)}</strong> now.`;
+      return;
+    }
+    const future = s.w * Math.pow(1 + real, years);
+    box.innerHTML = `Left invested, <strong>${R(s.w)}</strong> could grow to about <strong>${C.fmtR(future, 0)}</strong> in today's money by age ${retire} ` +
+      `(${years} year${years === 1 ? '' : 's'} at ${pct(real)} a year above inflation). Withdrawing it now gives you <strong>${R(s.net)}</strong> after tax${s.fee > 0 ? ' and fees' : ''}. ` +
+      `<span class="input-help" style="display:inline">Money left in the savings pot is taxed when you take it out later, so the two figures aren't directly comparable, but they show the trade-off.</span>`;
+  }
+
+  function calculate() {
+    const w = Math.max(0, val('withdrawal'));
+    const salary = Math.max(0, val('monthlySalary'));
+    const ageYears = Math.min(100, Math.max(18, parseFloat(document.getElementById('ageYears').value) || 35));
+    const age = C.ageBracket(ageYears);
+    const members = parseInt(document.getElementById('medMembers').value, 10) || 0;
+    const fee = Math.max(0, val('fundFee'));
+    const pot = val('savingsPot');
+    const annual = salary * 12;
+    const t = withdrawalTax(annual, w, age, members);
+    const net = Math.max(0, w - t.tax - fee);
+    const s = { w, salary, ageYears, age, members, fee, pot, annual, t, net };
+
+    setText('resNet', R(net));
+    setText('stickyNet', R(net));
+    setText('resNetSub', `from a withdrawal of ${R(w)}`);
+    setText('bWithdrawal', R(w));
+    setText('bTax', '− ' + R(t.tax));
+    setText('bFee', '− ' + R(fee));
+    setText('bNet', R(net));
+    document.getElementById('rowFee').hidden = fee === 0;
+    document.getElementById('rowLeft').hidden = !(pot > 0);
+    setText('bLeft', R(Math.max(0, pot - w)));
+    setText('taxNote', t.tax > 0 ? 'deducted by your fund (tax directive)' : 'below the tax threshold');
+    setText('resTaxPct', w > 0 ? pct(t.tax / w) : '0%');
+    const taxedAfter = t.after > 0;
+    setText('resTopRate', taxedAfter ? pct(C.taxBand(annual + w).rate) : '0%');
+    setText('resTopRateLabel', taxedAfter ? 'your top tax rate this year, with the withdrawal' : 'you stay below the tax threshold');
+
+    const warns = [];
+    if (w > 0 && w < T.twoPot.minWithdrawal) warns.push(`The minimum withdrawal is ${R(T.twoPot.minWithdrawal)}.`);
+    if (pot > 0 && w > pot) warns.push(`That's more than the ${R(pot)} in your savings pot. You can only withdraw what's in it.`);
+    if (pot > 0 && pot < T.twoPot.minWithdrawal) warns.push(`Your savings pot holds less than ${R(T.twoPot.minWithdrawal)}, so you can't withdraw from it yet.`);
+    const wb = document.getElementById('warnBox');
+    wb.hidden = warns.length === 0;
+    wb.textContent = warns.join(' ');
+
+    renderSteps(s);
+    renderAmounts(s);
+    renderLater(s);
+  }
+
+  document.getElementById('amountsBody').addEventListener('click', e => {
+    const btn = e.target.closest('.cv-use');
+    if (!btn) return;
+    document.getElementById('withdrawal').value = C.fmtVal(Number(btn.dataset.amount));
+    calculate();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Phones: keep the answer on screen while the result box is scrolled away
+  (function () {
+    const bar = document.getElementById('stickyBar');
+    const card = document.getElementById('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>

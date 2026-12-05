@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Net to Gross Salary Calculator South Africa 2026/27 | CalcVibe</title>
+<meta name="description" content="Find the gross salary you need for the take-home pay you want, after PAYE, UIF, pension and medical aid, with the SARS 2026/27 tax tables.">
+<meta name="keywords" content="net to gross salary calculator South Africa, gross up calculator, what salary do I need to take home, reverse salary calculator, PAYE 2026/27, SARS, UIF">
+<link rel="canonical" href="https://calcvibe.co.za/net-to-gross-salary-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Net to Gross Salary Calculator","item":"https://calcvibe.co.za/net-to-gross-salary-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix { position: absolute; left: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-2">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Net to Gross Salary</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Salary · SARS <span data-tax="year">2026/27</span></div>
+  <h1>Net to Gross Salary Calculator</h1>
+  <p class="page-sub">The salary you need to ask for to take home the amount you want.</p>
+  <p class="calc-intro">Know what you need in your bank account each month? Enter it here to find the gross salary that gets you there after PAYE, UIF, pension and medical aid, using the SARS <span data-tax="yearLong">2026/2027</span> tax tables. Handy for negotiating a salary, comparing job offers or working out what to pay someone.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="targetNet">Take-home pay you want, per month</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="targetNet" placeholder="0" value="20000" data-share aria-describedby="targetNet-help">
+          </div>
+          <span class="input-help" id="targetNet-help">What should land in your bank account after all deductions.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageBracket">Your age</label>
+            <select id="ageBracket" data-share onchange="calculate()" aria-describedby="ageBracket-help">
+              <option value="under65">Under 65</option>
+              <option value="65to74">65 – 74</option>
+              <option value="75plus">75 or older</option>
+            </select>
+            <span class="input-help" id="ageBracket-help">From 65 SARS gives a bigger rebate.</span>
+          </div>
+          <div class="field">
+            <label for="medMembers">People on your medical aid</label>
+            <select id="medMembers" data-share onchange="calculate()" aria-describedby="medMembers-help">
+              <option value="0">None</option>
+              <option value="1">1 (just you)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+            <span class="input-help" id="medMembers-help">Each person gives you a tax credit.</span>
+          </div>
+        </div>
+
+        <div class="field" id="premiumField" hidden>
+          <label for="medPremium">Medical aid premium off your payslip <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="medPremium" placeholder="0" value="" data-share aria-describedby="medPremium-help">
+          </div>
+          <span class="input-help" id="medPremium-help">Your monthly share if it comes off your salary, so the take-home is what's left after it.</span>
+        </div>
+
+        <div class="field">
+          <label for="retirementPct">Pension, provident or RA contribution off your payslip</label>
+          <div class="input-wrap">
+            <span class="input-prefix">%</span>
+            <input type="number" id="retirementPct" placeholder="0" value="0" data-share oninput="calculate()" min="0" max="50" step="0.5" inputmode="decimal" aria-describedby="retirementPct-help">
+          </div>
+          <span class="input-help" id="retirementPct-help">As a % of gross salary. It lowers your tax, but also your take-home, so the gross needed goes up.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Gross salary needed">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Gross salary you need</div>
+            <div class="cv-headline-value"><span id="resGross">R 0</span><span style="font-size:0.9rem;font-family:'Epilogue',sans-serif;color:rgba(255,255,255,0.72)"> / month</span></div>
+            <div class="cv-headline-sub"><span id="resGrossYear">R 0</span> a year</div>
+          </div>
+          <table class="cv-breakdown">
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">Per month</th><th scope="col">Per year</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gross salary</th><td id="mGross"></td><td id="yGross"></td></tr>
+              <tr id="rowRet"><th scope="row">Retirement contribution</th><td class="deduct" id="mRet"></td><td class="deduct" id="yRet"></td></tr>
+              <tr><th scope="row">PAYE income tax</th><td class="deduct" id="mPaye"></td><td class="deduct" id="yPaye"></td></tr>
+              <tr><th scope="row">UIF</th><td class="deduct" id="mUif"></td><td class="deduct" id="yUif"></td></tr>
+              <tr id="rowPrem"><th scope="row">Medical aid premium</th><td class="deduct" id="mPrem"></td><td class="deduct" id="yPrem"></td></tr>
+              <tr class="total"><th scope="row">Take-home pay</th><td id="mNet"></td><td id="yNet"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resGap">R 0</span><span class="cv-rate-label">more than your take-home goes to deductions</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resPer1000">R 0</span><span class="cv-rate-label">extra gross for every R 1 000 more take-home</span></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resGross', this)">Copy gross salary</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" id="checkLink" href="/salary-calculator" style="text-decoration:none">Check it in the Salary Calculator →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- How -->
+  <section class="cv-panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How this is worked out</h2>
+    <p>There's no simple formula to go from take-home pay back to a gross salary, because PAYE is charged in brackets and UIF is capped. So the calculator tries gross salaries until the take-home pay, worked out exactly as the <a href="/salary-calculator" style="color:var(--accent)">Salary Tax Calculator</a> does, matches what you want, then rounds the gross up to the next rand.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Table -->
+  <section class="cv-panel" aria-labelledby="tableTitle">
+    <h2 id="tableTitle">Gross salary for common take-home amounts</h2>
+    <p id="tableIntro">With your age, medical aid and pension settings, <span data-tax="year">2026/27</span>. Click an amount to load it into the calculator.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Take-home / month</th><th scope="col">Gross needed</th><th scope="col">PAYE</th><th scope="col">Gross / year</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about gross and net salary</h2>
+
+    <details>
+      <summary>What is the difference between gross and net salary?</summary>
+      <p>Gross salary is what you earn before anything is taken off. Net salary, or take-home pay, is what's paid into your bank account after PAYE income tax, UIF and any deductions such as pension or medical aid contributions.</p>
+    </details>
+
+    <details>
+      <summary>Why does each extra R 1 000 take-home cost more than R 1 000 gross?</summary>
+      <p>Every extra rand of salary is taxed at your top (marginal) rate, from <span data-tax="brackets.0.rate" data-fmt="pct">18%</span> to <span data-tax="brackets.6.rate" data-fmt="pct">45%</span>, and UIF takes 1% until you reach the cap. So to keep R 1 000 more, your gross has to rise by R 1 000 plus the tax on the increase.</p>
+    </details>
+
+    <details>
+      <summary>Is gross salary the same as cost-to-company (CTC)?</summary>
+      <p>Not always. Cost-to-company is everything your employer spends on you. It can include the employer's share of pension, medical aid, UIF (another 1%) and the Skills Development Levy, on top of your gross salary. If an offer is quoted as CTC, ask how it is made up before comparing it with this figure.</p>
+    </details>
+
+    <details>
+      <summary>I'm employing a domestic worker. Can I use this?</summary>
+      <p>Yes, for the PAYE and UIF part. Most domestic workers earn below the tax threshold of <span data-tax="thresholds.under65">R 99 000</span> a year, so only UIF comes off. As the employer you also pay 1% UIF on top, which isn't included here.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/salary-calculator" class="related-card"><span aria-hidden="true">💰</span> Salary Tax Calculator</a>
+      <a href="/income-tax-calculator" class="related-card"><span aria-hidden="true">🧾</span> Income Tax Calculator</a>
+      <a href="/salary-after-tax/30000" class="related-card"><span aria-hidden="true">📄</span> R 30 000 a month after tax</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> PAYE tax tables</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Payroll systems can round differently, and bonuses, allowances and fringe benefits change PAYE; always verify with SARS or a registered tax practitioner.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Gross needed</span> <strong id="stickyGross">R 0</strong><span>/ month</span>
+  <a href="#resultCard">See breakdown</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-2"></script>
+<script>
+  const C = CalcVibe;
+  const T = C.TAX;
+  const setText = (id, t) => { document.getElementById(id).textContent = t; };
+  function R(n) { const v = Math.round(n * 100) / 100; return C.fmtR(v, v % 1 === 0 ? 0 : 2); }
+
+  /* Smallest whole-rand gross salary whose take-home is at least the target.
+     Take-home rises with gross (the top tax rate is 45% and UIF is capped), so a
+     bisection search finds it; then step to the whole rand. */
+  function grossFor(target, opts) {
+    if (target <= 0) return 0;
+    const net = g => C.monthlyPay(g, opts).net;
+    let lo = 0, hi = Math.max(1000, target * 2.5 + opts.premium * 2);
+    while (net(hi) < target) hi *= 2;
+    for (let i = 0; i < 60; i++) {
+      const mid = (lo + hi) / 2;
+      if (net(mid) >= target) hi = mid; else lo = mid;
+    }
+    let g = Math.ceil(hi - 1e-9);
+    while (g > 0 && net(g - 1) >= target) g--;
+    return g;
+  }
+
+  function options() {
+    const members = document.getElementById('medMembers').value;
+    return {
+      age: document.getElementById('ageBracket').value,
+      members,
+      retirementPct: Math.min(50, Math.max(0, parseFloat(document.getElementById('retirementPct').value) || 0)),
+      premium: members === '0' ? 0 : Math.max(0, C.parseVal(document.getElementById('medPremium').value))
+    };
+  }
+
+  function calculate() {
+    const opts = options();
+    document.getElementById('premiumField').hidden = opts.members === '0';
+    const target = Math.max(0, C.parseVal(document.getElementById('targetNet').value));
+    const g = grossFor(target, opts);
+    const w = C.monthlyPay(g, opts);
+
+    setText('resGross', R(g));
+    setText('stickyGross', R(g));
+    setText('resGrossYear', C.fmtR(g * 12, 0));
+    setText('mGross', R(g));                    setText('yGross', C.fmtR(g * 12, 0));
+    setText('mRet', '− ' + R(w.retMonthly));    setText('yRet', '− ' + C.fmtR(w.retMonthly * 12, 0));
+    setText('mPaye', '− ' + R(w.paye));         setText('yPaye', '− ' + C.fmtR(w.paye * 12, 0));
+    setText('mUif', '− ' + R(w.uif));           setText('yUif', '− ' + C.fmtR(w.uif * 12, 0));
+    setText('mPrem', '− ' + R(w.premium));      setText('yPrem', '− ' + C.fmtR(w.premium * 12, 0));
+    setText('mNet', R(w.net));                  setText('yNet', C.fmtR(w.net * 12, 0));
+    document.getElementById('rowRet').hidden = w.retMonthly === 0;
+    document.getElementById('rowPrem').hidden = w.premium === 0;
+    setText('resGap', C.fmtR(g - w.net, 0));
+    const extra = target > 0 ? grossFor(target + 1000, opts) - g : 0;
+    setText('resPer1000', C.fmtR(extra, 0));
+
+    // Link to the forward calculator with the same settings
+    const p = new URLSearchParams({ monthlyGross: g, ageBracket: opts.age, medMembers: opts.members, retirementPct: opts.retirementPct });
+    if (opts.premium > 0) p.set('medPremium', opts.premium);
+    document.getElementById('checkLink').href = '/salary-calculator?' + p.toString();
+
+    const steps = [];
+    steps.push(`You want to take home <strong>${R(target)}</strong> a month.`);
+    steps.push(`A gross salary of <strong>${R(g)}</strong> a month (${C.fmtR(g * 12, 0)} a year) gives` +
+      (w.retMonthly > 0 ? ` ${R(w.retMonthly)} to your retirement fund,` : '') +
+      ` ${R(w.paye)} PAYE and ${R(w.uif)} UIF` + (w.premium > 0 ? `, and ${R(w.premium)} goes to medical aid` : '') + `.`);
+    steps.push(`That leaves <strong>${R(w.net)}</strong>` + (w.net - target >= 0.005 ? `, ${R(w.net - target)} more than you asked for because the salary is rounded up to the next rand.` : ', exactly what you asked for.'));
+    if (target > 0 && g > 1) {
+      const below = C.monthlyPay(g - 1, opts).net;
+      steps.push(`One rand less (${R(g - 1)}) would leave ${R(below)}, which is short of your target.`);
+    }
+    document.getElementById('stepsList').innerHTML = steps.map(x => `<li>${x}</li>`).join('');
+
+    const targets = [10000, 15000, 20000, 25000, 30000, 40000, 50000, 75000];
+    document.getElementById('tableBody').innerHTML = targets.map(t => {
+      const gg = grossFor(t, opts);
+      const ww = C.monthlyPay(gg, opts);
+      return `<tr><td><button type="button" class="cv-use" data-net="${t}">${C.fmtR(t, 0)}</button></td><td class="strong">${C.fmtR(gg, 0)}</td><td>${C.fmtR(ww.paye, 0)}</td><td>${C.fmtR(gg * 12, 0)}</td></tr>`;
+    }).join('');
+  }
+
+  document.getElementById('tableBody').addEventListener('click', e => {
+    const btn = e.target.closest('.cv-use');
+    if (!btn) return;
+    document.getElementById('targetNet').value = C.fmtVal(Number(btn.dataset.net));
+    calculate();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  (function () {
+    const bar = document.getElementById('stickyBar');
+    const card = document.getElementById('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>

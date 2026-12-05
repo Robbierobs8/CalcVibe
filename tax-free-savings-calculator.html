@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Tax-Free Savings Account (TFSA) Calculator South Africa 2026/27 | CalcVibe</title>
+<meta name="description" content="See how much your TFSA could grow and the month you'll reach the R500 000 lifetime limit, using the R46 000 annual limit from 1 March 2026.">
+<meta name="keywords" content="TFSA calculator, tax-free savings account calculator South Africa, TFSA limit 2026, R46 000 TFSA limit, R500 000 lifetime limit, SARS tax free investment">
+<link rel="canonical" href="https://calcvibe.co.za/tax-free-savings-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Tax-Free Savings Calculator","item":"https://calcvibe.co.za/tax-free-savings-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child, .calc-card .calc-body > .field-row:last-child .field { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix, .input-suffix { position: absolute; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  .input-prefix { left: 14px; }
+  .input-suffix { right: 14px; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input.no-prefix { padding-left: 1rem; }
+  input.has-suffix { padding-right: 3.4rem; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .max-btn { margin-top: 0.45rem; font: inherit; font-size: 0.75rem; font-weight: 600; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .limit-box { margin: 0.25rem 0 0.9rem; padding: 0.8rem 0.9rem; border-radius: 10px; background: rgba(110,233,160,0.1); border: 1px solid rgba(110,233,160,0.3); }
+  .limit-label { font-size: 0.74rem; color: rgba(255,255,255,0.72); }
+  .limit-value { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: #fff; line-height: 1.3; }
+  .limit-sub { font-size: 0.76rem; color: rgba(255,255,255,0.72); }
+  .cv-warn { margin-top: 0.9rem; background: rgba(232,160,32,0.14); border: 1px solid rgba(232,160,32,0.45); color: #ffd890; border-radius: 10px; padding: 0.6rem 0.8rem; font-size: 0.8rem; line-height: 1.5; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  .cv-table tr.limit-row td { background: var(--accent-light); font-weight: 600; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-2">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Tax-Free Savings</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">TFSA · <span data-tax="tfsa.annual">R 46 000</span> a year from 1 March 2026</div>
+  <h1>Tax-Free Savings Calculator</h1>
+  <p class="page-sub">How much your TFSA could grow, and when you'll reach the lifetime limit.</p>
+  <p class="calc-intro">You can put up to <span data-tax="tfsa.annual">R 46 000</span> a year into tax-free savings accounts, and <span data-tax="tfsa.lifetime">R 500 000</span> in your lifetime, and pay no tax on the interest, dividends or growth. Enter what you save to see your balance in the years ahead, the month you'll hit the lifetime limit, and whether you're about to go over a limit and pay SARS's 40% penalty.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="monthly">Monthly contribution</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="monthly" placeholder="0" value="3000" data-share aria-describedby="monthly-help">
+          </div>
+          <span class="input-help" id="monthly-help">To use the whole annual limit, save <span id="maxMonthlyText">R 3 833.33</span> a month.</span>
+          <button type="button" class="max-btn" id="useMax">Use the maximum</button>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="balance">Current TFSA balance</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R</span>
+              <input type="text" class="js-money" id="balance" placeholder="0" value="0" data-share aria-describedby="balance-help">
+            </div>
+            <span class="input-help" id="balance-help">What your TFSAs are worth today, growth included.</span>
+          </div>
+          <div class="field">
+            <label for="usedLifetime">Contributed so far, ever</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R</span>
+              <input type="text" class="js-money" id="usedLifetime" placeholder="0" value="0" data-share aria-describedby="usedLifetime-help">
+            </div>
+            <span class="input-help" id="usedLifetime-help">Only what you paid in counts towards the <span data-tax="tfsa.lifetime">R 500 000</span>, not growth.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="usedThisYear">Paid in this tax year</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R</span>
+              <input type="text" class="js-money" id="usedThisYear" placeholder="0" value="0" data-share aria-describedby="usedThisYear-help">
+            </div>
+            <span class="input-help" id="usedThisYear-help">Since 1 March. Already included in "contributed so far".</span>
+          </div>
+          <div class="field">
+            <label for="growth">Expected growth</label>
+            <div class="input-wrap">
+              <input type="number" class="no-prefix has-suffix" id="growth" value="9" min="0" max="20" step="0.5" inputmode="decimal" data-share oninput="calculate()" aria-describedby="growth-help">
+              <span class="input-suffix">% / yr</span>
+            </div>
+            <span class="input-help" id="growth-help">Before inflation. An assumption, not a promise: cash earns less, shares can earn more but go up and down.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="increase">Increase each year <span class="label-note">optional</span></label>
+            <div class="input-wrap">
+              <input type="number" class="no-prefix has-suffix" id="increase" value="0" min="0" max="20" step="0.5" inputmode="decimal" data-share oninput="calculate()" aria-describedby="increase-help">
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="input-help" id="increase-help">Raise your monthly amount by this much every 1 March.</span>
+          </div>
+          <div class="field">
+            <label for="years">Years to show</label>
+            <div class="input-wrap">
+              <input type="number" class="no-prefix has-suffix" id="years" value="20" min="1" max="50" step="1" inputmode="numeric" data-share oninput="calculate()" aria-describedby="years-help">
+              <span class="input-suffix">years</span>
+            </div>
+            <span class="input-help" id="years-help">Up to 50. <label for="inflation" style="display:inline;font-size:inherit;margin:0">Inflation</label>: <input type="number" id="inflation" value="4.5" min="0" max="15" step="0.5" inputmode="decimal" data-share oninput="calculate()" style="width:4.2rem;padding:0.2rem 0.4rem;font-size:0.8rem;display:inline-block" aria-label="Inflation per year, used for today's money">% a year, for "today's money".</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Your TFSA projection">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label" id="resLabel">Your TFSA in 20 years</div>
+            <div class="cv-headline-value"><span id="resFinal">R 0</span></div>
+            <div class="cv-headline-sub"><span id="resReal">R 0</span> in today's money</div>
+          </div>
+          <div class="limit-box">
+            <div class="limit-label"><span data-tax="tfsa.lifetime">R 500 000</span> lifetime limit</div>
+            <div class="limit-value" id="resLimit">—</div>
+            <div class="limit-sub" id="resLimitSub"></div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody>
+              <tr><th scope="row">Already in your TFSA</th><td id="bStart"></td></tr>
+              <tr><th scope="row">You still pay in</th><td id="bPaid"></td></tr>
+              <tr><th scope="row">Tax-free growth</th><td id="bGrowth"></td></tr>
+              <tr class="total"><th scope="row">Balance at the end</th><td id="bFinal"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-warn" id="warnBox" hidden></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resFinal', this)">Copy balance</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" href="#yearTable" style="text-decoration:none">Year by year ↓</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Year by year -->
+  <section class="cv-panel" id="yearTable" aria-labelledby="yearsTitle">
+    <h2 id="yearsTitle">Year by year</h2>
+    <p>Each row is a SARS tax year (1 March to the end of February). Contributions stop at the annual limit each year and at the lifetime limit; the balance keeps growing after that.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Tax year</th><th scope="col">Paid in</th><th scope="col">Lifetime used</th><th scope="col">Balance</th></tr></thead>
+        <tbody id="yearBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about tax-free savings accounts</h2>
+
+    <details>
+      <summary>What are the TFSA limits for 2026/27?</summary>
+      <p>From 1 March 2026 you can contribute up to <span data-tax="tfsa.annual">R 46 000</span> a year, up from <span data-tax="previous.tfsa.annual">R 36 000</span>. The lifetime limit stays at <span data-tax="tfsa.lifetime">R 500 000</span>. The limits apply to all your tax-free accounts added together, and any part of the annual limit you don't use is lost; it doesn't carry over.</p>
+    </details>
+
+    <details>
+      <summary>What happens if I go over the limit?</summary>
+      <p>SARS charges tax of <span data-tax="tfsa.penaltyRate" data-fmt="pct">40%</span> on the amount above the annual or lifetime limit, added to your normal tax on assessment. For example, paying in R 50 000 in one tax year is R 4 000 over the annual limit, which costs R 1 600.</p>
+    </details>
+
+    <details>
+      <summary>Does growth count towards the limits?</summary>
+      <p>No. Only the money you pay in counts. Interest, dividends and growth that stay in the account don't use up your annual or lifetime limit, so your balance can grow well beyond <span data-tax="tfsa.lifetime">R 500 000</span>.</p>
+    </details>
+
+    <details>
+      <summary>If I withdraw money, can I put it back?</summary>
+      <p>You can, but it counts as a new contribution and uses your annual and lifetime limits again. Withdrawals don't give you back any limit. Moving money directly from one tax-free account to another (a transfer between providers) doesn't count as a contribution.</p>
+    </details>
+
+    <details>
+      <summary>What happens when I reach the R 500 000 lifetime limit?</summary>
+      <p>You can't pay in any more, but everything already in your account keeps growing tax-free for as long as you leave it there, and withdrawals stay tax-free.</p>
+    </details>
+
+    <details>
+      <summary>Can I open a TFSA for my child?</summary>
+      <p>Yes. Parents can invest on behalf of a minor child, but the contributions use the child's own annual and lifetime limits.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/compound-interest-calculator" class="related-card"><span aria-hidden="true">📈</span> Compound Interest Calculator</a>
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/two-pot-withdrawal-calculator" class="related-card"><span aria-hidden="true">🪙</span> Two-Pot Withdrawal Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS tax-free investment limits for <span data-tax="yearLong">2026/2027</span></div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or investment advice. Growth is an assumption; real returns go up and down and fees reduce them. Always check your contributions with your provider and SARS.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Balance</span> <strong id="stickyFinal">R 0</strong>
+  <a href="#resultCard">See details</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-2"></script>
+<script>
+  const C = CalcVibe;
+  const T = C.TAX;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const val = id => C.parseVal(document.getElementById(id).value);
+  const num = (id, lo, hi, dflt) => { const v = parseFloat(document.getElementById(id).value); return Math.min(hi, Math.max(lo, isNaN(v) ? dflt : v)); };
+  const setText = (id, t) => { document.getElementById(id).textContent = t; };
+  function R(n) { const v = Math.round(n * 100) / 100; return C.fmtR(v, v % 1 === 0 ? 0 : 2); }
+  // Tax year label for a date: March 2026 – February 2027 is "2026/27"
+  function taxYearOf(y, m) { const start = m >= 2 ? y : y - 1; return start + '/' + String((start + 1) % 100).padStart(2, '0'); }
+
+  /* Month-by-month simulation from next month. Contributions are paid at the start of each
+     month and capped by what's left of the annual and lifetime limits; growth is added monthly
+     at the equivalent monthly rate. */
+  function simulate(o) {
+    const now = new Date();
+    let y = now.getFullYear(), m = now.getMonth() + 1;          // next month
+    if (m === 12) { m = 0; y++; }
+    const monthlyRate = Math.pow(1 + o.growth, 1 / 12) - 1;
+    let balance = o.balance, lifetime = o.usedLifetime;
+    let thisYear = o.usedThisYear, monthly = o.monthly;
+    let paid = 0, limitDate = null, wantedThisYear = o.usedThisYear, overYears = [];
+    const rows = [];
+    let row = { year: taxYearOf(y, m), paid: 0, partial: m !== 2 };
+    if (lifetime >= T.tfsa.lifetime) limitDate = 'already';
+    for (let i = 0; i < o.years * 12; i++) {
+      if (m === 2 && i > 0) {                                      // 1 March: new tax year
+        rows.push(Object.assign(row, { lifetime, balance }));
+        if (wantedThisYear > T.tfsa.annual) overYears.push(row.year);
+        row = { year: taxYearOf(y, m), paid: 0, partial: false };
+        thisYear = 0; wantedThisYear = 0;
+        monthly = monthly * (1 + o.increase);
+      }
+      wantedThisYear += monthly;
+      const c = Math.max(0, Math.min(monthly, T.tfsa.annual - thisYear, T.tfsa.lifetime - lifetime));
+      balance = (balance + c) * (1 + monthlyRate);
+      thisYear += c; lifetime += c; paid += c; row.paid += c;
+      if (!limitDate && lifetime >= T.tfsa.lifetime - 0.005) limitDate = { y, m };
+      m++; if (m === 12) { m = 0; y++; }
+    }
+    rows.push(Object.assign(row, { lifetime, balance, partial: row.partial || m !== 2 }));
+    if (wantedThisYear > T.tfsa.annual) overYears.push(row.year);
+    return { balance, paid, lifetime, limitDate, rows, overYears };
+  }
+
+  function calculate() {
+    const o = {
+      monthly: Math.max(0, val('monthly')),
+      balance: Math.max(0, val('balance')),
+      usedLifetime: Math.max(0, val('usedLifetime')),
+      usedThisYear: Math.max(0, val('usedThisYear')),
+      growth: num('growth', 0, 20, 9) / 100,
+      increase: num('increase', 0, 20, 0) / 100,
+      years: Math.round(num('years', 1, 50, 20)),
+      inflation: num('inflation', 0, 15, 4.5) / 100
+    };
+    const s = simulate(o);
+    const real = s.balance / Math.pow(1 + o.inflation, o.years);
+
+    setText('resLabel', `Your TFSA in ${o.years} year${o.years === 1 ? '' : 's'}`);
+    setText('resFinal', C.fmtR(s.balance, 0));
+    setText('stickyFinal', C.fmtR(s.balance, 0));
+    setText('resReal', C.fmtR(real, 0));
+    setText('bStart', C.fmtR(o.balance, 0));
+    setText('bPaid', C.fmtR(s.paid, 0));
+    setText('bGrowth', C.fmtR(s.balance - o.balance - s.paid, 0));
+    setText('bFinal', C.fmtR(s.balance, 0));
+
+    if (s.limitDate === 'already') {
+      setText('resLimit', 'Already reached');
+      setText('resLimitSub', "You can't pay in more, but your balance keeps growing tax-free.");
+    } else if (s.limitDate) {
+      setText('resLimit', `${MONTHS[s.limitDate.m]} ${s.limitDate.y}`);
+      setText('resLimitSub', `in the ${taxYearOf(s.limitDate.y, s.limitDate.m)} tax year. After that your money keeps growing tax-free, but you can't add more.`);
+    } else {
+      setText('resLimit', `Not within ${o.years} years`);
+      setText('resLimitSub', `${C.fmtR(s.lifetime, 0)} of ${C.fmtR(T.tfsa.lifetime, 0)} used by then (${C.fmtPct(s.lifetime / T.tfsa.lifetime)}).`);
+    }
+
+    const warns = [];
+    const yearly = o.monthly * 12;
+    if (yearly > T.tfsa.annual) {
+      const over = yearly - T.tfsa.annual;
+      warns.push(`${R(o.monthly)} a month is ${C.fmtR(yearly, 0)} a year, ${C.fmtR(over, 0)} over the ${C.fmtR(T.tfsa.annual, 0)} annual limit. SARS would charge ${C.fmtPct(T.tfsa.penaltyRate)} on the excess (${C.fmtR(over * T.tfsa.penaltyRate, 0)} a year). The projection stops your contributions at the limit.`);
+    } else if (s.overYears.length) {
+      warns.push(`With the yearly increase, your contributions go over the ${C.fmtR(T.tfsa.annual, 0)} annual limit from the ${s.overYears[0]} tax year. SARS charges ${C.fmtPct(T.tfsa.penaltyRate)} on any excess; the projection stops at the limit.`);
+    }
+    if (o.usedThisYear > T.tfsa.annual) warns.push(`You've already paid in more than ${C.fmtR(T.tfsa.annual, 0)} this tax year: the excess is taxed at ${C.fmtPct(T.tfsa.penaltyRate)}.`);
+    if (o.usedLifetime > T.tfsa.lifetime) warns.push(`Your contributions are over the ${C.fmtR(T.tfsa.lifetime, 0)} lifetime limit: the excess is taxed at ${C.fmtPct(T.tfsa.penaltyRate)}.`);
+    if (o.usedThisYear > o.usedLifetime) warns.push(`"Paid in this tax year" is more than "contributed so far, ever". The second figure should include the first.`);
+    const wb = document.getElementById('warnBox');
+    wb.hidden = warns.length === 0;
+    wb.textContent = warns.join(' ');
+
+    const limitYear = s.limitDate && s.limitDate !== 'already' ? taxYearOf(s.limitDate.y, s.limitDate.m) : null;
+    document.getElementById('yearBody').innerHTML = s.rows.map(r => {
+      const cls = r.year === limitYear ? ' class="limit-row"' : '';
+      return `<tr${cls}><td>${r.year}${r.partial ? ' <span class="input-help" style="display:inline">(part)</span>' : ''}</td><td>${C.fmtR(r.paid, 0)}</td><td>${C.fmtR(r.lifetime, 0)}</td><td class="strong">${C.fmtR(r.balance, 0)}</td></tr>`;
+    }).join('');
+  }
+
+  document.getElementById('maxMonthlyText').textContent = C.fmtR(T.tfsa.annual / 12, 2);
+  document.getElementById('useMax').addEventListener('click', () => {
+    document.getElementById('monthly').value = C.fmtVal(Math.floor(T.tfsa.annual / 12 * 100) / 100);
+    calculate();
+  });
+
+  (function () {
+    const bar = document.getElementById('stickyBar');
+    const card = document.getElementById('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>
