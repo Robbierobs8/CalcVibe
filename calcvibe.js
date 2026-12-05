@@ -65,6 +65,12 @@
     // Retirement fund contributions: deductible up to 27.5% of income, capped per year
     retirementDeduction: { pct: 0.275, cap: 430000 }, // cap raised from R350 000 in Budget 2026
     // Transfer duty on property: table in force from 1 April 2025, unchanged from 1 April 2026
+    // Tax-free savings accounts: annual limit raised from R36 000 on 1 March 2026 (SARS Tax Free
+    // Investments page); 40% tax on contributions above either limit. Growth doesn't count.
+    tfsa: { annual: 46000, lifetime: 500000, penaltyRate: 0.40 },
+    // Two-pot retirement system (from 1 September 2024): savings-component withdrawals are added
+    // to your income and taxed at your marginal rate; at least R2 000, once per tax year.
+    twoPot: { minWithdrawal: 2000, seedPct: 0.10, seedMax: 30000, start: '1 September 2024' },
     transferDutyFrom: '1 April 2025',
     transferDuty: [
       { from: 0,        upTo: 1210000,  base: 0,       rate: 0 },
@@ -95,7 +101,8 @@
       thresholds: { under65: 95750, '65to74': 148217, '75plus': 165689 },
       medCredit: { main: 364, firstDependant: 364, additional: 246 },
       uif: { rate: 0.01, ceiling: 17712 },
-      retirementDeduction: { pct: 0.275, cap: 350000 }
+      retirementDeduction: { pct: 0.275, cap: 350000 },
+      tfsa: { annual: 36000, lifetime: 500000, penaltyRate: 0.40 }
     }
   };
 
@@ -153,6 +160,21 @@
      opts: { age: 'under65' | '65to74' | '75plus', members: people on medical aid,
              retirementPct: % of salary to a retirement fund, premium: medical aid
              premium per month (lowers take-home, not tax) } */
+  /* Income tax for a whole tax year on a given taxable income, after the age rebate
+     and the medical aid tax credits (which can bring tax down to R 0, not below).
+     age: 'under65' | '65to74' | '75plus'; members: people on the medical aid. */
+  function annualTax(annualTaxable, age, members, t) {
+    t = t || TAX;
+    var afterRebate = Math.max(0, taxBeforeRebates(annualTaxable, t) - rebateFor(age || 'under65', t));
+    return Math.max(0, afterRebate - medCreditMonthly(members, t) * 12);
+  }
+
+  // Age in years -> the rebate bracket SARS uses
+  function ageBracket(years) {
+    var y = Number(years) || 0;
+    return y >= 75 ? '75plus' : y >= 65 ? '65to74' : 'under65';
+  }
+
   function monthlyPay(monthlyGross, opts, t) {
     t = t || TAX;
     opts = opts || {};
@@ -410,6 +432,8 @@
     retirementDeductible: retirementDeductible,
     uifMonthly: uifMonthly,
     monthlyPay: monthlyPay,
+    annualTax: annualTax,
+    ageBracket: ageBracket,
     transferDuty: transferDuty
   };
 
