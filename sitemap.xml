@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://calcvibe.co.za/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -69,6 +69,21 @@
     <loc>https://calcvibe.co.za/retrenchment-calculator</loc>
     <lastmod>2026-12-03</lastmod>
     <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://calcvibe.co.za/two-pot-withdrawal-calculator</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calcvibe.co.za/tax-free-savings-calculator</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://calcvibe.co.za/net-to-gross-salary-calculator</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.8</priority>
   </url>
   <!-- salary-after-tax:start -->
   <url>

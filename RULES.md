@@ -80,8 +80,12 @@ The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
 
 ## Core Calculators (80/20, December 2026)
 Google Search Console showed ~90% of search impressions are salary/tax and retirement queries.
-- Core, featured on the home page: Salary Tax, Income Tax, Retirement, Compound Interest.
-  Improvements go here first. Salary and Income Tax use the side-by-side `.cv-*` layout in
+- Core, featured on the home page in two groups:
+  - Salary & tax: Salary Tax, Income Tax, Net to Gross (added Dec 2026), the /salary-after-tax pages.
+  - Retirement & savings: Two-Pot Withdrawal and Tax-Free Savings (added Dec 2026), Retirement,
+    Compound Interest.
+  Improvements and new calculators go here first: answer a real "how much" or "when" question
+  people search for, in the salary/tax/retirement/savings space. Salary and Income Tax use the side-by-side `.cv-*` layout in
   `calcvibe.css` (result beside the inputs, take-home bar on phones, step-by-step working, FAQ).
 - Everything else is parked: live, in the sitemap, listed under "More calculators", no new work.
 - Sign-in (Supabase, `cv-auth.js`) is parked with the Portfolio Tracker and loads ONLY on
