@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Retirement Lump Sum Tax Calculator South Africa 2026/27 | CalcVibe</title>
+<meta name="description" content="Work out the tax on a pension, provident fund or RA lump sum at retirement, on resignation or on retrenchment, with the SARS 2026/27 lump sum tax tables.">
+<meta name="keywords" content="retirement lump sum tax calculator, pension payout tax South Africa, provident fund withdrawal tax, lump sum tax table 2026/27, R550 000 tax free, severance pay tax, SARS">
+<link rel="canonical" href="https://calcvibe.co.za/retirement-lump-sum-tax-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Retirement Lump Sum Tax Calculator","item":"https://calcvibe.co.za/retirement-lump-sum-tax-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix { position: absolute; left: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .raise-note { margin-top: 1rem; font-size: 0.84rem; line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .raise-note strong { color: #6ee9a0; font-weight: 600; }
+  .lump-sub { display: block; font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+  .lump-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .lump-h { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.6rem; }
+  .lump-tables .cv-table th, .lump-tables .cv-table td { text-align: left; white-space: normal; }
+  .cv-panel p a, .cv-faq a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  @media (max-width: 720px) { .lump-tables { grid-template-columns: 1fr; } }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-6">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Lump Sum Tax</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Retirement · SARS <span data-tax="year">2026/27</span></div>
+  <h1>Retirement Lump Sum Tax Calculator</h1>
+  <p class="page-sub">How much tax SARS takes from a pension, provident fund or RA payout, and what you'll receive.</p>
+  <p class="calc-intro">Lump sums from a retirement fund have their own SARS tax tables. At retirement the first <span data-tax="lumpSum.retirement.1.from">R 550 000</span> is tax-free over your lifetime; if you cash out when you resign, only the first <span data-tax="lumpSum.withdrawal.1.from">R 27 500</span> is. Enter your payout to see the tax and what lands in your account.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="kind">Why you're getting the lump sum</label>
+          <select id="kind" data-share onchange="calculate()" aria-describedby="kind-help">
+            <option value="retirement">Retiring (55+), ill health or death</option>
+            <option value="withdrawal">Resigning or cashing out early</option>
+            <option value="severance">Retrenched (severance or fund payout)</option>
+          </select>
+          <span class="input-help" id="kind-help">Each uses a different SARS table.</span>
+        </div>
+
+        <div class="field">
+          <label for="amount">Lump sum you're taking in cash</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="amount" placeholder="0" value="800000" data-share aria-describedby="amount-help">
+          </div>
+          <span class="input-help" id="amount-help">Before tax. Only the part you take as cash, not the part that buys an annuity.</span>
+        </div>
+
+        <div class="field">
+          <label for="earlier">Lump sums you've had before <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="earlier" placeholder="0" value="" data-share aria-describedby="earlier-help">
+          </div>
+          <span class="input-help" id="earlier-help">Earlier retirement lump sums (since October 2007), fund withdrawals (since March 2009) and severance pay (since March 2011). They use up your tax-free amount.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Tax on your lump sum">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">You receive</div>
+            <div class="cv-headline-value" id="resNet">R 0</div>
+            <div class="cv-headline-sub" id="resSub"></div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody id="resBreak"></tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resAvg">0%</span><span class="cv-rate-label">of the lump sum goes to tax</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resFree">R 0</span><span class="cv-rate-label" id="resFreeLabel">of your tax-free amount left after this</span></div>
+          </div>
+          <p class="raise-note" id="resNote"></p>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resNet', this)">Copy amount</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- How -->
+  <section class="cv-panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the tax is worked out</h2>
+    <p>SARS adds this lump sum to all the lump sums you've had before, works out the tax on the total from the table, and takes off the tax on the earlier ones. So earlier payouts push this one into higher rates.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Tables -->
+  <section class="cv-panel" aria-labelledby="tablesTitle">
+    <h2 id="tablesTitle">The SARS lump sum tax tables, <span data-tax="year">2026/27</span></h2>
+    <p>Unchanged from the year before. "Taxable" means the lump sum plus earlier lump sums.</p>
+    <div class="lump-tables">
+      <div>
+        <h3 class="lump-h">At retirement, death or retrenchment</h3>
+        <div class="cv-table-wrap"><table class="cv-table"><thead><tr><th scope="col">Taxable lump sum</th><th scope="col">Tax</th></tr></thead><tbody id="tblRet"></tbody></table></div>
+      </div>
+      <div>
+        <h3 class="lump-h">On withdrawal before retirement</h3>
+        <div class="cv-table-wrap"><table class="cv-table"><thead><tr><th scope="col">Taxable lump sum</th><th scope="col">Tax</th></tr></thead><tbody id="tblWd"></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-panel" aria-labelledby="compTitle">
+    <h2 id="compTitle">Tax on common lump sums</h2>
+    <p>For a first lump sum, with no earlier payouts.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Lump sum</th><th scope="col">Tax at retirement</th><th scope="col">Tax on withdrawal</th></tr></thead>
+        <tbody id="compBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about lump sum tax</h2>
+
+    <details>
+      <summary>How much of my retirement lump sum is tax-free?</summary>
+      <p>The first <span data-tax="lumpSum.retirement.1.from">R 550 000</span>, but it's a lifetime amount, not per payout. Earlier retirement lump sums, fund withdrawals and severance pay all count towards it. If you cashed out a fund when you changed jobs, you have less tax-free left at retirement.</p>
+    </details>
+
+    <details>
+      <summary>Why is cashing out when I resign taxed so much more?</summary>
+      <p>Withdrawals before retirement use a different table: only the first <span data-tax="lumpSum.withdrawal.1.from">R 27 500</span> is tax-free, compared with <span data-tax="lumpSum.retirement.1.from">R 550 000</span> at retirement. The withdrawal also counts against your tax-free amount at retirement. Moving the money to a preservation fund or RA instead isn't taxed.</p>
+    </details>
+
+    <details>
+      <summary>How much can I take in cash when I retire?</summary>
+      <p>It depends on your fund and when the money was saved. Usually you can take up to a third of your pension or RA savings as cash and must use the rest to buy an annuity (a monthly income). Since the two-pot system started on 1 September 2024, new savings in the retirement pot can't be taken as cash. Ask your fund for the exact split.</p>
+    </details>
+
+    <details>
+      <summary>Is a two-pot savings withdrawal taxed with these tables?</summary>
+      <p>No. Withdrawals from your two-pot savings pot are added to your income for the year and taxed at your marginal rate, like a salary. Use the <a href="/two-pot-withdrawal-calculator">Two-Pot Withdrawal Calculator</a> for those.</p>
+    </details>
+
+    <details>
+      <summary>Is severance pay taxed the same way?</summary>
+      <p>Yes. Severance pay from your employer when you're retrenched is taxed with the retirement table, and it shares the same lifetime tax-free <span data-tax="lumpSum.retirement.1.from">R 550 000</span>. To work out what you're owed, see the <a href="/retrenchment-calculator">Retrenchment Calculator</a>.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/living-annuity-calculator" class="related-card"><span aria-hidden="true">⏳</span> How Long Will My Savings Last?</a>
+      <a href="/two-pot-withdrawal-calculator" class="related-card"><span aria-hidden="true">🪙</span> Two-Pot Withdrawal Calculator</a>
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on the SARS retirement lump sum tax tables for <span data-tax="yearLong">2026/2027</span></div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-links"><a href="/about">About CalcVibe &amp; how we check our numbers</a></div>
+  <div class="footer-disclaimer">For estimation purposes only. Your fund applies for a tax directive from SARS before paying out, and that is the final figure. CalcVibe does not give financial or tax advice.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>You receive</span> <strong id="stickyNet">R 0</strong>
+  <a href="#resultCard">See the tax</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-6"></script>
+<script>
+  const C = CalcVibe, T = C.TAX;
+  const $ = id => document.getElementById(id);
+  const setText = (id, t) => { $(id).textContent = t; };
+  const R0 = n => C.fmtR(Math.round(n), 0);
+  const pct = (n, dp = 1) => String(Number((n * 100).toFixed(dp))) + '%';
+
+  // The parts of [from, to) that fall in each band of a table
+  function slices(table, from, to) {
+    return table.map(b => ({ rate: b.rate, amt: Math.max(0, Math.min(to, b.upTo) - Math.max(from, b.from)) })).filter(x => x.amt > 0.5);
+  }
+
+  function calculate() {
+    const kindSel = $('kind').value;
+    const kind = kindSel === 'withdrawal' ? 'withdrawal' : 'retirement';
+    const table = T.lumpSum[kind];
+    const amount = Math.max(0, C.parseVal($('amount').value));
+    const earlier = Math.max(0, C.parseVal($('earlier').value));
+    const tax = C.lumpSumTax(amount, earlier, kind);
+    const net = amount - tax;
+    const freeTotal = table[1].from;
+
+    setText('resNet', R0(net));
+    setText('stickyNet', R0(net));
+    setText('resSub', amount > 0 ? `of your ${R0(amount)} lump sum, after ${R0(tax)} tax` : 'Enter your lump sum.');
+
+    // Breakdown by rate
+    const parts = slices(table, earlier, earlier + amount);
+    const rows = [['Lump sum', R0(amount), '']];
+    parts.forEach(p => rows.push([p.rate === 0 ? 'Tax-free part' : `Part taxed at ${pct(p.rate, 0)}`, R0(p.amt), p.rate ? `tax ${R0(p.amt * p.rate)}` : '']));
+    rows.push(['Tax', (tax ? '− ' : '') + R0(tax), 'deduct']);
+    $('resBreak').innerHTML = rows.map(r => `<tr><th scope="row">${r[0]}${r[2] && r[2] !== 'deduct' ? `<span class="lump-sub">${r[2]}</span>` : ''}</th><td${r[2] === 'deduct' ? ' class="deduct"' : ''}>${r[1]}</td></tr>`).join('') +
+      `<tr class="total"><th scope="row">You receive</th><td>${R0(net)}</td></tr>`;
+
+    setText('resAvg', amount > 0 ? pct(tax / amount) : '0%');
+    const freeLeft = Math.max(0, T.lumpSum.retirement[1].from - earlier - amount);
+    setText('resFree', R0(freeLeft));
+    setText('resFreeLabel', `of the ${R0(T.lumpSum.retirement[1].from)} tax-free at retirement left after this`);
+
+    // Withdrawal: compare with waiting until retirement
+    let note = '';
+    if (kind === 'withdrawal' && amount > 0) {
+      const atRet = C.lumpSumTax(amount, earlier, 'retirement');
+      note = `Taken at retirement instead, the same amount would be taxed <strong>${R0(atRet)}</strong>, ${R0(tax - atRet)} less. Moving it to a preservation fund or RA isn't taxed now.`;
+    } else if (kindSel === 'severance') {
+      note = 'Severance pay and any retirement fund payout from the same retrenchment are added together, so enter the total, or put the first one in "Lump sums you’ve had before".';
+    }
+    $('resNote').innerHTML = note;
+
+    // Steps
+    const steps = [];
+    if (amount > 0) {
+      if (earlier > 0) {
+        steps.push(`Add your earlier lump sums: ${R0(earlier)} + ${R0(amount)} = <strong>${R0(earlier + amount)}</strong>.`);
+        steps.push(`Tax on ${R0(earlier + amount)} from the ${kind === 'withdrawal' ? 'withdrawal' : 'retirement'} table: ${R0(tax + C.lumpSumTax(earlier, 0, kind))}.`);
+        steps.push(`Less the tax on your earlier ${R0(earlier)}: ${R0(C.lumpSumTax(earlier, 0, kind))}. Tax on this lump sum: <strong>${R0(tax)}</strong>.`);
+      } else {
+        const band = C.lumpSumBand(amount, kind);
+        steps.push(`Your lump sum is ${R0(amount)}, with no earlier lump sums.`);
+        steps.push(band.rate === 0
+          ? `It's under the ${R0(freeTotal)} tax-free amount, so there's <strong>no tax</strong>.`
+          : `From the ${kind === 'withdrawal' ? 'withdrawal' : 'retirement'} table: ${band.base ? R0(band.base) + ' + ' : ''}${pct(band.rate, 0)} of the ${R0(amount - band.from)} above ${R0(band.from)} = <strong>${R0(tax)}</strong>.`);
+      }
+      steps.push(`You receive ${R0(amount)} − ${R0(tax)} = <strong>${R0(net)}</strong>.<span class="cv-step-sub">Your fund gets a tax directive from SARS before it pays you; that's the final figure.</span>`);
+    }
+    $('stepsList').innerHTML = steps.map(x => `<li>${x}</li>`).join('');
+  }
+
+  // Static tables from the shared SARS figures
+  function tableRows(table) {
+    const nb = n => C.fmtR(n, 0).replace(/ /g, ' ');
+    return table.map(b => {
+      const range = b.upTo === Infinity ? `${nb(b.from + 1)} and above` : `${b.from === 0 ? nb(0) : nb(b.from + 1)} – ${nb(b.upTo)}`;
+      const rule = b.rate === 0 ? '0%' : `${b.base ? nb(b.base) + ' + ' : ''}${Math.round(b.rate * 100)}% of the amount above ${nb(b.from)}`;
+      return `<tr><td>${range}</td><td>${rule}</td></tr>`;
+    }).join('');
+  }
+  $('tblRet').innerHTML = tableRows(T.lumpSum.retirement);
+  $('tblWd').innerHTML = tableRows(T.lumpSum.withdrawal);
+  $('compBody').innerHTML = [100000, 250000, 500000, 750000, 1000000, 1500000, 2000000, 3000000].map(a =>
+    `<tr><td>${C.fmtR(a, 0)}</td><td class="strong">${R0(C.lumpSumTax(a, 0, 'retirement'))}</td><td>${R0(C.lumpSumTax(a, 0, 'withdrawal'))}</td></tr>`).join('');
+
+  (function () {
+    const bar = $('stickyBar'), card = $('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>

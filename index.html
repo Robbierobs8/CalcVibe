@@ -369,7 +369,7 @@
     main { padding: 2rem 1rem 3rem; }
   }
 </style>
-<link rel="stylesheet" href="/calcvibe.css?v=20261205-5">
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-6">
 <style>
   /* Our Mission — nav link + modal */
   .nav-left { display: flex; align-items: center; gap: 1.5rem; }
@@ -485,6 +485,8 @@
   }
   /* Most used (featured) cards — December 2026 */
   .hero { padding: 3.5rem 2rem 3rem; }
+  .feat-also { margin: -2rem 0 3rem; font-size: 0.86rem; color: var(--ink-light); }
+  .feat-also a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
   .feat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
   .feat-card {
     background: var(--white);
@@ -694,6 +696,7 @@
       <span class="feat-cta">Check my income <span aria-hidden="true">→</span></span>
     </a>
   </div>
+  <p class="feat-also">Also: <a href="/retirement-lump-sum-tax-calculator">Retirement lump sum tax</a>, the tax on a pension, provident fund or RA payout.</p>
 
   <!-- More calculators: live and indexed, kept compact -->
   <div class="section-header">
@@ -763,7 +766,7 @@
   </div>
 </div>
 
-<script src="/calcvibe.js?v=20261205-5"></script>
+<script src="/calcvibe.js?v=20261205-6"></script>
 <script>
   (function () {
     var modal = document.getElementById('missionModal');

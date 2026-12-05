@@ -43,7 +43,8 @@ All tax brackets, rebates, thresholds, medical aid credits, the UIF ceiling, the
 deduction cap and transfer duty live in `CalcVibe.TAX` at the top of `calcvibe.js`.
 - Never copy a bracket table or rebate into a page. Use the helpers: `CalcVibe.taxBeforeRebates()`,
   `taxBand()`, `rebateFor(age)`, `medCreditMonthly(members)`, `retirementDeductible()`,
-  `uifMonthly()`, `transferDuty()`.
+  `uifMonthly()`, `transferDuty()`, `lumpSumTax(amount, earlier, kind)` (retirement fund lump sums:
+  `TAX.lumpSum.retirement` and `.withdrawal`, cumulative with earlier lump sums).
 - Text that quotes a figure uses `<span data-tax="rebates.primary">R 17 820</span>` (current value
   in the HTML, refreshed from the table on load). `data-fmt="pct"` for rates, `"perMonth"`, `"R2"`.
 - `TAX.previous` holds LAST year's figures, used only for "compared with last year" text. It is part

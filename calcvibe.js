@@ -71,6 +71,25 @@
     // Two-pot retirement system (from 1 September 2024): savings-component withdrawals are added
     // to your income and taxed at your marginal rate; at least R2 000, once per tax year.
     twoPot: { minWithdrawal: 2000, seedPct: 0.10, seedMax: 30000, start: '1 September 2024' },
+    // Retirement fund lump sums (SARS "Retirement Lump Sum Benefits" page, 2027 tax year: no
+    // changes; checked 5 December 2026). Cumulative: tax on a lump sum = table(it + all earlier
+    // lump sums) - table(earlier lump sums). These tables don't apply to two-pot savings withdrawals.
+    lumpSum: {
+      // On retirement, death, retrenchment (and severance pay from an employer)
+      retirement: [
+        { from: 0,       upTo: 550000,   base: 0,      rate: 0 },
+        { from: 550000,  upTo: 770000,   base: 0,      rate: 0.18 },
+        { from: 770000,  upTo: 1155000,  base: 39600,  rate: 0.27 },
+        { from: 1155000, upTo: Infinity, base: 143550, rate: 0.36 }
+      ],
+      // On withdrawal before retirement (resigning, leaving the fund, divorce assignment)
+      withdrawal: [
+        { from: 0,       upTo: 27500,    base: 0,      rate: 0 },
+        { from: 27500,   upTo: 726000,   base: 0,      rate: 0.18 },
+        { from: 726000,  upTo: 1089000,  base: 125730, rate: 0.27 },
+        { from: 1089000, upTo: Infinity, base: 223740, rate: 0.36 }
+      ]
+    },
     transferDutyFrom: '1 April 2025',
     transferDuty: [
       { from: 0,        upTo: 1210000,  base: 0,       rate: 0 },
@@ -147,6 +166,16 @@
     t = t || TAX;
     var limit = Math.min(t.retirementDeduction.pct * Math.max(0, annualIncome), t.retirementDeduction.cap);
     return Math.min(Math.max(0, annualContribution), limit);
+  }
+
+  // Tax on a retirement fund lump sum. kind: 'retirement' or 'withdrawal'. earlier: the total of
+  // lump sums (and severance benefits) already taxed, which push this one into higher rates.
+  function lumpSumTax(amount, earlier, kind, t) {
+    t = t || TAX;
+    var table = t.lumpSum[kind === 'withdrawal' ? 'withdrawal' : 'retirement'];
+    var onTable = function (a) { a = Math.max(0, a); var b = bandFor(table, a); return b.base + (a - b.from) * b.rate; };
+    var prev = Math.max(0, Number(earlier) || 0), x = Math.max(0, Number(amount) || 0);
+    return onTable(prev + x) - onTable(prev);
   }
 
   function uifMonthly(monthlyGross, t) {
@@ -490,6 +519,8 @@
     rebateFor: rebateFor,
     medCreditMonthly: medCreditMonthly,
     retirementDeductible: retirementDeductible,
+    lumpSumTax: lumpSumTax,
+    lumpSumBand: function (amount, kind, t) { return bandFor((t || TAX).lumpSum[kind === 'withdrawal' ? 'withdrawal' : 'retirement'], Math.max(0, Number(amount) || 0)); },
     uifMonthly: uifMonthly,
     monthlyPay: monthlyPay,
     annualTax: annualTax,
