@@ -13,6 +13,11 @@ the current official SA source:
 - Bond registration: Deeds Office tariff table
 - Labour law (UIF, overtime, leave, retrenchment): Department of Labour / BCEA
 - Interest rates: SARB (resbank.co.za)
+- /about ("How we check our numbers") makes promises to users: official sources, one shared tax
+  table, examples worked by hand, dated pages, no tracking cookies. Keep them true. When a live
+  figure turns out to be wrong, fix it AND add a dated entry to the "When we get it wrong" log there.
+  If ads, analytics or cookies are ever added, update its privacy section the same day.
+- Every page footer links to /about (`.footer-links`); new pages must too.
 
 ## Currency Formatting
 All Rand amounts must use SA thousand separator format (spaces, not commas).

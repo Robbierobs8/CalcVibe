@@ -339,6 +339,7 @@ ${faq.map(f => `    <details>
 <footer>
   <div class="footer-logo">CalcVibe</div>
   <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-links"><a href="/about">About CalcVibe &amp; how we check our numbers</a></div>
   <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Your payslip can differ because of bonuses, allowances, fringe benefits or other deductions; always verify with SARS or a registered tax practitioner.</div>
 </footer>
 

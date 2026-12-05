@@ -624,3 +624,8 @@ input:focus-visible,
 @media (max-width: 480px) {
   .calc-intro { font-size: 0.8rem; line-height: 1.55; margin-top: 0.6rem; }
 }
+
+/* Footer link to the About page (on every page) */
+.footer-links { margin-top: 0.45rem; font-size: 0.75rem; }
+.footer-links a { color: var(--accent); font-weight: 500; text-decoration: none; }
+.footer-links a:hover, .footer-links a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
