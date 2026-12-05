@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Living Annuity Calculator: How Long Will My Retirement Savings Last? | CalcVibe</title>
+<meta name="description" content="See how long your retirement savings last in a South African living annuity, the income you can draw to age 95, and the tax on it. Drawdown limits of 2.5% to 17.5%.">
+<meta name="keywords" content="living annuity calculator, how long will my retirement savings last, drawdown calculator South Africa, living annuity drawdown rate, retirement income calculator, 17.5% drawdown">
+<link rel="canonical" href="https://calcvibe.co.za/living-annuity-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Living Annuity Calculator","item":"https://calcvibe.co.za/living-annuity-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix { position: absolute; left: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .raise-note { margin-top: 1rem; font-size: 0.84rem; line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .raise-note strong { color: #6ee9a0; font-weight: 600; }
+  input.no-prefix { padding-left: 1rem; }
+  .cv-headline-value#resAge { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+  .cv-table tr.la-short td { color: #a8432a; }
+  .cv-table tr.la-short td.strong { color: #a8432a; }
+  .cv-panel p a, .cv-faq a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+    .la-years th:nth-child(3), .la-years td:nth-child(3) { display: none; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-5">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Living Annuity</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Retirement · Living annuity</div>
+  <h1>How Long Will My Retirement Savings Last?</h1>
+  <p class="page-sub">A living annuity calculator: how long your income keeps up, and how much you can draw.</p>
+  <p class="calc-intro">In a living annuity your savings stay invested and you draw an income of between 2.5% and 17.5% of their value each year. Enter what you have and what you want to live on to see how many years your income keeps up with inflation, and the income that would last to the age you plan for.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="capital">Retirement savings in the living annuity</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="capital" placeholder="0" value="3000000" data-share aria-describedby="capital-help">
+          </div>
+          <span class="input-help" id="capital-help">After any tax-free cash you take at retirement.</span>
+        </div>
+
+        <div class="field">
+          <label for="income">Income you want, per month</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="income" placeholder="0" value="18000" data-share aria-describedby="income-help">
+          </div>
+          <span class="input-help" id="income-help">Before tax, in today's money. It goes up with inflation every year.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageNow">Your age now</label>
+            <div class="input-wrap">
+              <input type="number" id="ageNow" class="no-prefix" value="65" min="40" max="100" step="1" inputmode="numeric" data-share oninput="calculate()">
+            </div>
+          </div>
+          <div class="field">
+            <label for="planAge">Plan for income to age</label>
+            <div class="input-wrap">
+              <input type="number" id="planAge" class="no-prefix" value="95" min="60" max="110" step="1" inputmode="numeric" data-share oninput="calculate()">
+            </div>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="annualReturn">Investment return, per year</label>
+            <div class="input-wrap">
+              <span class="input-prefix">%</span>
+              <input type="number" id="annualReturn" value="9" min="0" max="20" step="0.5" inputmode="decimal" data-share oninput="calculate()" aria-describedby="annualReturn-help">
+            </div>
+            <span class="input-help" id="annualReturn-help">After fees.</span>
+          </div>
+          <div class="field">
+            <label for="inflation">Inflation, per year</label>
+            <div class="input-wrap">
+              <span class="input-prefix">%</span>
+              <input type="number" id="inflation" value="5" min="0" max="15" step="0.5" inputmode="decimal" data-share oninput="calculate()" aria-describedby="inflation-help">
+            </div>
+            <span class="input-help" id="inflation-help">How fast your costs rise.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="How long your savings last">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label" id="resLabel">Your income keeps up until age</div>
+            <div class="cv-headline-value" id="resAge">—</div>
+            <div class="cv-headline-sub" id="resSub"></div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody>
+              <tr><th scope="row">Starting drawdown rate</th><td id="resRate"></td></tr>
+              <tr><th scope="row">Income per month, before tax</th><td id="resGross"></td></tr>
+              <tr><th scope="row">Income tax (PAYE), age <span id="resTaxAge">65</span></th><td class="deduct" id="resTax"></td></tr>
+              <tr class="total"><th scope="row">Income per month, after tax</th><td id="resNet"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resSafe">R 0</span><span class="cv-rate-label" id="resSafeLabel">a month would keep up until age 95</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resLeft">R 0</span><span class="cv-rate-label" id="resLeftLabel">left at 95, in today's money</span></div>
+          </div>
+          <p class="raise-note" id="resNote"></p>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Year by year -->
+  <section class="cv-panel" aria-labelledby="yearsTitle">
+    <h2 id="yearsTitle">Year by year</h2>
+    <p>Each year on the anniversary of your living annuity you choose a new income. Here it's set to what you want plus inflation, as long as that's between 2.5% and 17.5% of what's in the annuity. Amounts in today's money are what they'd buy now.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table la-years">
+        <thead><tr><th scope="col">Age</th><th scope="col">Savings at start</th><th scope="col">Drawdown</th><th scope="col">Income / month</th><th scope="col">In today's money</th></tr></thead>
+        <tbody id="yearsBody"></tbody>
+      </table>
+    </div>
+    <p class="input-help" id="yearsKey" style="margin-top:0.7rem">Rows in red: the 17.5% maximum is less than the income you want, so your income falls.</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about living annuities</h2>
+
+    <details>
+      <summary>What is a living annuity?</summary>
+      <p>A way to turn your retirement savings into an income. The money stays invested in funds you choose, and you draw an income of between 2.5% and 17.5% of its value each year. Your income isn't guaranteed: it depends on your investment returns and the rate you draw. A guaranteed (life) annuity is the other option: it pays a fixed income for life, but nothing is usually left for your heirs.</p>
+    </details>
+
+    <details>
+      <summary>Can a living annuity run out of money?</summary>
+      <p>Not completely, because you can only draw a percentage of what's left. But if you draw too much, the 17.5% maximum soon becomes less than you need, and your income falls year after year. That's the point this calculator shows as "keeps up until age".</p>
+    </details>
+
+    <details>
+      <summary>What drawdown rate is safe?</summary>
+      <p>There's no single safe rate: it depends on your returns, inflation and how long you live. The further your drawdown rate is above your return after inflation, the faster your savings shrink. Use "a month would keep up" in the results to see the income that lasts to the age you plan for, and speak to a financial adviser before you choose.</p>
+    </details>
+
+    <details>
+      <summary>How is living annuity income taxed?</summary>
+      <p>Like a salary. Your provider deducts PAYE before paying you, using the SARS tax tables, with the bigger rebates for people over 65 and 75. If you have other income, such as a pension or rent, you may owe more tax when you file. This calculator estimates the tax on the annuity income alone.</p>
+    </details>
+
+    <details>
+      <summary>Can I change my income, and what happens when I die?</summary>
+      <p>You can change your drawdown rate once a year, on the anniversary of the annuity, within the 2.5% to 17.5% range. When you die, what's left goes to your nominated beneficiaries, who can take it as a lump sum, an income, or both.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/retirement-annuity-tax-calculator" class="related-card"><span aria-hidden="true">🧮</span> RA Tax Saving Calculator</a>
+      <a href="/compound-interest-calculator" class="related-card"><span aria-hidden="true">📈</span> Compound Interest Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Last checked: <span data-tax="checked">December 2026</span> | Drawdown limits of 2.5%–17.5% a year; tax from the SARS <span data-tax="yearLong">2026/2027</span> tables</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-links"><a href="/about">About CalcVibe &amp; how we check our numbers</a></div>
+  <div class="footer-disclaimer">For estimation purposes only. Returns are not guaranteed and vary from year to year. CalcVibe does not give financial advice; speak to a registered financial adviser before choosing a drawdown rate.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span id="stickyLabel">Keeps up until age</span> <strong id="stickyAge">—</strong>
+  <a href="#resultCard">See details</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-5"></script>
+<script>
+  const C = CalcVibe;
+  const $ = id => document.getElementById(id);
+  const setText = (id, t) => { $(id).textContent = t; };
+  const R0 = n => C.fmtR(Math.round(n), 0);
+  const pct = (n, dp = 1) => String(Number((n * 100).toFixed(dp))) + '%';
+  const MIN = 0.025, MAX = 0.175, LOOK_TO_AGE = 100;
+
+  function inputs() {
+    const ageNow = Math.min(100, Math.max(40, Math.round(parseFloat($('ageNow').value) || 65)));
+    return {
+      capital: Math.max(0, C.parseVal($('capital').value)),
+      income: Math.max(0, C.parseVal($('income').value)),
+      ageNow,
+      planAge: Math.min(110, Math.max(ageNow + 1, Math.round(parseFloat($('planAge').value) || 95))),
+      r: Math.max(0, parseFloat($('annualReturn').value) || 0) / 100,
+      inf: Math.max(0, parseFloat($('inflation').value) || 0) / 100
+    };
+  }
+
+  /* Year by year: on each anniversary the income is reset to the wanted income plus
+     inflation, held between 2.5% and 17.5% of the capital, then paid monthly while the
+     rest stays invested. keepsUpYears = full years the wanted income could be paid. */
+  function simulate(inp, startIncome, years) {
+    const monthlyR = Math.pow(1 + inp.r, 1 / 12) - 1;
+    let cap = inp.capital, keepsUpYears = null;
+    const rows = [];
+    for (let y = 0; y < years; y++) {
+      const wanted = startIncome * 12 * Math.pow(1 + inp.inf, y);
+      const draw = Math.min(Math.max(wanted, MIN * cap), MAX * cap);
+      if (keepsUpYears === null && draw < wanted - 0.5) keepsUpYears = y;
+      rows.push({ age: inp.ageNow + y, start: cap, rate: cap > 0 ? draw / cap : 0, monthly: draw / 12, today: draw / 12 / Math.pow(1 + inp.inf, y) });
+      for (let m = 0; m < 12; m++) cap = cap * (1 + monthlyR) - draw / 12;
+      cap = Math.max(0, cap);
+    }
+    return { rows, keepsUpYears, endCapital: cap };
+  }
+
+  // Highest starting income (today's money) that keeps up for the given number of years
+  function incomeLasting(inp, years) {
+    if (inp.capital <= 0) return 0;
+    let lo = 0, hi = inp.capital * MAX / 12;
+    for (let i = 0; i < 50; i++) {
+      const mid = (lo + hi) / 2;
+      const k = simulate(inp, mid, years).keepsUpYears;
+      if (k === null) lo = mid; else hi = mid;
+    }
+    return Math.floor(lo / 10) * 10;
+  }
+
+  function calculate() {
+    const inp = inputs();
+    const planYears = inp.planAge - inp.ageNow;
+    const horizon = Math.max(planYears, LOOK_TO_AGE - inp.ageNow + 1);
+    const sim = simulate(inp, inp.income, horizon);
+    const k = sim.keepsUpYears;
+    const startRate = inp.capital > 0 ? inp.income * 12 / inp.capital : 0;
+    const firstDraw = sim.rows[0] ? sim.rows[0].monthly : 0;
+
+    if (inp.capital <= 0 || inp.income <= 0) {
+      setText('resLabel', 'Your income keeps up until age'); setText('resAge', '—');
+      setText('resSub', 'Enter your savings and the income you want.');
+    } else if (k === 0) {
+      setText('resLabel', 'The income you want is');
+      setText('resAge', startRate > MAX ? 'above the maximum' : 'below the minimum');
+      setText('resSub', startRate > MAX
+        ? `It's ${pct(startRate)} of your savings; the most you can draw is 17.5%, ${R0(inp.capital * MAX / 12)} a month.`
+        : `It's ${pct(startRate)} of your savings; you must draw at least 2.5%, ${R0(inp.capital * MIN / 12)} a month.`);
+    } else if (k === null) {
+      setText('resLabel', 'Your income keeps up');
+      setText('resAge', `past age ${inp.ageNow + horizon - 1}`);
+      setText('resSub', 'With these returns, your savings can pay the income you want, plus inflation, for as long as this calculator looks ahead.');
+    } else {
+      setText('resLabel', 'Your income keeps up until age');
+      setText('resAge', String(inp.ageNow + k));
+      setText('resSub', `${k} year${k === 1 ? '' : 's'} of the income you want. After that, the most you're allowed to draw (17.5%) is less than you need, and your income falls each year.`);
+    }
+    setText('stickyAge', $('resAge').textContent);
+    setText('stickyLabel', $('resLabel').textContent);
+
+    // Tax on the first year's income
+    const ageBr = inp.ageNow >= 75 ? '75plus' : inp.ageNow >= 65 ? '65to74' : 'under65';
+    const tax = C.annualTax(firstDraw * 12, ageBr, '0') / 12;
+    setText('resRate', inp.capital > 0 ? pct(firstDraw * 12 / inp.capital) : '—');
+    setText('resGross', R0(firstDraw));
+    setText('resTaxAge', String(inp.ageNow));
+    setText('resTax', (tax > 0 ? '− ' : '') + R0(tax));
+    setText('resNet', R0(firstDraw - tax));
+
+    // Income that lasts to the planned age, and what's left then
+    const safe = incomeLasting(inp, planYears);
+    setText('resSafe', R0(safe));
+    setText('resSafeLabel', `a month (today's money) would keep up until age ${inp.planAge}`);
+    const toPlan = simulate(inp, inp.income, planYears);
+    setText('resLeft', R0(toPlan.endCapital / Math.pow(1 + inp.inf, planYears)));
+    setText('resLeftLabel', `left in the annuity at ${inp.planAge}, in today's money`);
+
+    let note = startRate > 0 && startRate < MIN ? `That's less than the 2.5% minimum, so you'd have to draw at least ${R0(inp.capital * MIN / 12)} a month. ` : '';
+    if (k !== null && k > 0 && sim.rows[k]) {
+      const later = simulate(inp, inp.income, planYears).rows;
+      const last = later[later.length - 1];
+      note = `By age ${last.age}, your income would be about <strong>${R0(last.today)}</strong> a month in today's money, compared with the ${R0(inp.income)} you want.`;
+    }
+    if (startRate > MIN && startRate <= MAX && safe > 0 && inp.income > safe) note += (note ? ' ' : '') + `To keep up until age ${inp.planAge}, start at ${R0(safe)} a month instead.`;
+    $('resNote').innerHTML = note;
+
+    // Year table to the planned age
+    $('yearsKey').hidden = k === null || k >= planYears;
+    $('yearsBody').innerHTML = toPlan.rows.map((x, i) => {
+      const short = k !== null && i >= k;
+      return `<tr${short ? ' class="la-short"' : ''}><td>${x.age}</td><td>${R0(x.start)}</td><td>${pct(x.rate)}</td><td class="strong">${R0(x.monthly)}</td><td>${R0(x.today)}</td></tr>`;
+    }).join('');
+  }
+
+  (function () {
+    const bar = $('stickyBar'), card = $('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  calculate();
+</script>
+</body>
+</html>
