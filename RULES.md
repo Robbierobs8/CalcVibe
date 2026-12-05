@@ -93,7 +93,8 @@ The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
 ## Core Calculators (80/20, December 2026)
 Google Search Console showed ~90% of search impressions are salary/tax and retirement queries.
 - Core, featured on the home page in two groups:
-  - Salary & tax: Salary Tax, Income Tax, Net to Gross (added Dec 2026), the /salary-after-tax pages.
+  - Salary & tax: Salary Tax, Income Tax, Net to Gross and Salary Increase (added Dec 2026), the
+    /salary-after-tax pages, 13th Cheque / Bonus (moved up Dec 2026, bonus season).
   - Retirement & savings: Two-Pot Withdrawal and Tax-Free Savings (added Dec 2026), Retirement,
     Compound Interest.
   Improvements and new calculators go here first: answer a real "how much" or "when" question

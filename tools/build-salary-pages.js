@@ -86,7 +86,7 @@ function buildPage(g, i) {
   }
   const extraUif = raise.uif - w.uif;
   changes.push(`<strong>If you get a R&nbsp;1&nbsp;000 raise</strong> (to ${nb(R0(g + 1000))}), your take-home goes up by ${nb(R(raise.net - w.net))}. The rest goes to PAYE` +
-    (extraUif > 0 ? ` and UIF` : '') + `.`);
+    (extraUif > 0 ? ` and UIF` : '') + `. <a href="/salary-increase-calculator?monthlyGross=${g}">Check your own raise</a>.`);
   const diff = w.net - prev.net;
   changes.push(Math.abs(diff) < 0.005
     ? `<strong>Compared with ${T.previous.year}</strong>, your take-home is the same: ${nb(R(w.net))} a month.`
@@ -208,6 +208,7 @@ ${schema.map(jsonLd).join('\n')}
   .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
   .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
   .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .cv-points a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
   footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
   .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
   .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
@@ -328,7 +329,7 @@ ${faq.map(f => `    <details>
     <div class="related-grid">
       <a href="/salary-calculator?monthlyGross=${g}" class="related-card"><span aria-hidden="true">💰</span> Salary Tax Calculator</a>
       <a href="/income-tax-calculator" class="related-card"><span aria-hidden="true">🧾</span> Income Tax Calculator (yearly)</a>
-      <a href="/retirement-calculator" class="related-card"><span aria-hidden="true">🎯</span> Retirement Calculator</a>
+      <a href="/salary-increase-calculator?monthlyGross=${g}" class="related-card"><span aria-hidden="true">📊</span> Salary Increase Calculator</a>
     </div>
   </div>
 </main>

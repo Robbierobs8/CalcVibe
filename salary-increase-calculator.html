@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Salary Increase Calculator South Africa 2026/27: Your Raise After Tax | CalcVibe</title>
+<meta name="description" content="See how much of your salary increase you take home after PAYE and UIF, whether it beats inflation, and the raise you need to keep up. SARS 2026/27 tax tables.">
+<meta name="keywords" content="salary increase calculator South Africa, raise after tax, how much is my increase after tax, salary increase inflation, PAYE 2026/27, SARS, take-home pay increase">
+<link rel="canonical" href="https://calcvibe.co.za/salary-increase-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Salary Increase Calculator","item":"https://calcvibe.co.za/salary-increase-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  .label-note { font-size: 0.72rem; font-weight: 400; color: var(--accent); font-style: italic; }
+  .input-wrap { position: relative; display: flex; align-items: center; }
+  .input-prefix { position: absolute; left: 14px; font-size: 1rem; font-weight: 600; color: var(--ink-light); pointer-events: none; }
+  input[type="number"], input.js-money { width: 100%; padding: 0.85rem 1rem 0.85rem 2.2rem; font-family: 'Epilogue', sans-serif; font-size: 1.15rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input[type="number"]:focus, input.js-money:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .raise-note { margin-top: 1rem; font-size: 0.84rem; line-height: 1.55; color: rgba(255,255,255,0.8); }
+  .raise-note strong { color: #6ee9a0; font-weight: 600; }
+  .cv-panel p a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 899px) { body { padding-bottom: 64px; } }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+    .raise-break th:nth-child(2), .raise-break td:nth-child(2) { display: none; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-4">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Salary Increase</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Salary · SARS <span data-tax="year">2026/27</span></div>
+  <h1>Salary Increase Calculator</h1>
+  <p class="page-sub">How much of your raise you actually take home, after PAYE and UIF.</p>
+  <p class="calc-intro">Got an increase, or negotiating one? Enter your salary and the raise to see what lands in your bank account, how much goes to tax, and whether it beats inflation. Uses the SARS <span data-tax="yearLong">2026/2027</span> tax tables.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="field">
+          <label for="monthlyGross">Your gross salary now, per month</label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="monthlyGross" placeholder="0" value="25000" data-share aria-describedby="monthlyGross-help">
+          </div>
+          <span class="input-help" id="monthlyGross-help">Before tax and deductions, as on your payslip.</span>
+        </div>
+
+        <div class="field-row raise-row">
+          <div class="field">
+            <label for="raise">Your increase</label>
+            <div class="input-wrap">
+              <span class="input-prefix" id="raisePrefix">%</span>
+              <input type="number" id="raise" placeholder="0" value="6" data-share oninput="calculate()" min="0" step="0.5" inputmode="decimal">
+            </div>
+          </div>
+          <div class="field">
+            <label for="raiseType">Given as</label>
+            <select id="raiseType" data-share onchange="raiseTypeChanged()">
+              <option value="pct">A percentage</option>
+              <option value="rand">Rand a month</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inflation">Inflation over the year</label>
+          <div class="input-wrap">
+            <span class="input-prefix">%</span>
+            <input type="number" id="inflation" placeholder="0" value="3" data-share oninput="calculate()" min="0" max="30" step="0.1" inputmode="decimal" aria-describedby="inflation-help">
+          </div>
+          <span class="input-help" id="inflation-help">To check your raise against rising prices. Stats SA publishes the latest CPI figure every month.</span>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="ageBracket">Your age</label>
+            <select id="ageBracket" data-share onchange="calculate()">
+              <option value="under65">Under 65</option>
+              <option value="65to74">65 – 74</option>
+              <option value="75plus">75 or older</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="medMembers">People on your medical aid</label>
+            <select id="medMembers" data-share onchange="calculate()">
+              <option value="0">None</option>
+              <option value="1">1 (just you)</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="premiumField" hidden>
+          <label for="medPremium">Medical aid premium off your payslip <span class="label-note">optional</span></label>
+          <div class="input-wrap">
+            <span class="input-prefix">R</span>
+            <input type="text" class="js-money" id="medPremium" placeholder="0" value="" data-share aria-describedby="medPremium-help">
+          </div>
+          <span class="input-help" id="medPremium-help">Your monthly share if it comes off your salary. It stays the same after the raise.</span>
+        </div>
+
+        <div class="field">
+          <label for="retirementPct">Pension, provident or RA contribution off your payslip</label>
+          <div class="input-wrap">
+            <span class="input-prefix">%</span>
+            <input type="number" id="retirementPct" placeholder="0" value="0" data-share oninput="calculate()" min="0" max="50" step="0.5" inputmode="decimal" aria-describedby="retirementPct-help">
+          </div>
+          <span class="input-help" id="retirementPct-help">As a % of gross salary, so it goes up with your raise too.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Your raise after tax">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label">Your take-home goes up by</div>
+            <div class="cv-headline-value"><span id="resNetUp">R 0</span><span style="font-size:0.9rem;font-family:'Epilogue',sans-serif;color:rgba(255,255,255,0.72)"> / month</span></div>
+            <div class="cv-headline-sub" id="resSub"></div>
+          </div>
+          <table class="cv-breakdown raise-break">
+            <thead><tr><th scope="col">Per month</th><th scope="col">Now</th><th scope="col">After raise</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gross salary</th><td id="g0"></td><td id="g1"></td><td id="gD"></td></tr>
+              <tr id="rowRet"><th scope="row">Retirement contribution</th><td class="deduct" id="r0"></td><td class="deduct" id="r1"></td><td class="deduct" id="rD"></td></tr>
+              <tr><th scope="row">PAYE income tax</th><td class="deduct" id="p0"></td><td class="deduct" id="p1"></td><td class="deduct" id="pD"></td></tr>
+              <tr><th scope="row">UIF</th><td class="deduct" id="u0"></td><td class="deduct" id="u1"></td><td class="deduct" id="uD"></td></tr>
+              <tr id="rowPrem"><th scope="row">Medical aid premium</th><td class="deduct" id="m0"></td><td class="deduct" id="m1"></td><td class="deduct" id="mD"></td></tr>
+              <tr class="total"><th scope="row">Take-home pay</th><td id="n0"></td><td id="n1"></td><td id="nD"></td></tr>
+            </tbody>
+          </table>
+          <div class="cv-rates">
+            <div class="cv-rate"><span class="cv-rate-num" id="resKeep">0%</span><span class="cv-rate-label">of your raise is yours to keep</span></div>
+            <div class="cv-rate"><span class="cv-rate-num" id="resReal">—</span><span class="cv-rate-label" id="resRealLabel">after inflation</span></div>
+          </div>
+          <p class="raise-note" id="resNeeded"></p>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyResult('resNetUp', this)">Copy amount</button>
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Share link</button>
+          <a class="btn-action" id="checkLink" href="/salary-calculator" style="text-decoration:none">New salary in the Salary Calculator →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- How -->
+  <section class="cv-panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How your raise is worked out</h2>
+    <p>Your take-home pay is worked out twice, before and after the raise, exactly as the <a href="/salary-calculator">Salary Tax Calculator</a> does it. The difference is what the raise is worth to you.</p>
+    <ol class="cv-steps" id="stepsList"></ol>
+  </section>
+
+  <!-- Table -->
+  <section class="cv-panel" aria-labelledby="tableTitle">
+    <h2 id="tableTitle">Your raise at different percentages</h2>
+    <p id="tableIntro">For your salary and settings, <span data-tax="year">2026/27</span> tax tables. Click a percentage to load it into the calculator.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table">
+        <thead><tr><th scope="col">Raise</th><th scope="col">New gross</th><th scope="col">Take-home up</th><th scope="col">Take-home rise</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about salary increases</h2>
+
+    <details>
+      <summary>Why is my take-home increase smaller than my raise?</summary>
+      <p>The extra salary is taxed at your highest (marginal) tax rate, between <span data-tax="brackets.0.rate" data-fmt="pct">18%</span> and <span data-tax="brackets.6.rate" data-fmt="pct">45%</span>, and 1% goes to UIF until you reach the UIF cap. A percentage pension contribution also grows with your salary. So you keep only part of each extra rand: this calculator shows how much.</p>
+    </details>
+
+    <details>
+      <summary>Can a raise push me into a higher tax bracket and leave me worse off?</summary>
+      <p>No. Only the part of your income above a bracket's starting point is taxed at the higher rate; the rest is taxed as before. Moving into a higher bracket means you keep a little less of each extra rand, but your take-home pay still goes up.</p>
+    </details>
+
+    <details>
+      <summary>Is my raise keeping up with inflation?</summary>
+      <p>Compare the rise in your take-home pay, not your gross salary, with inflation (the CPI figure Stats SA publishes each month). Because the raise is taxed at your marginal rate, your take-home usually grows by a smaller percentage than your gross salary. The calculator shows the raise you would need for your take-home to keep up.</p>
+    </details>
+
+    <details>
+      <summary>My raise starts on 1 March. Does the new tax year change this?</summary>
+      <p>Tax tables change on 1 March each year, usually with some relief for inflation, so a raise from 1 March may be taxed a little less than shown here. This calculator uses the <span data-tax="yearLong">2026/2027</span> tables for both your current and new salary, so it shows the effect of the raise alone.</p>
+    </details>
+
+    <details>
+      <summary>My raise is on my cost-to-company package. Does that change things?</summary>
+      <p>It can. If you are on a cost-to-company (CTC) package, part of the increase may go to your employer-paid pension or medical aid share before it reaches your gross salary. Use the increase in your gross salary, as it will appear on your payslip.</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/salary-calculator" class="related-card"><span aria-hidden="true">💰</span> Salary Tax Calculator</a>
+      <a href="/net-to-gross-salary-calculator" class="related-card"><span aria-hidden="true">🔁</span> Net to Gross Salary</a>
+      <a href="/thirteenth-cheque-calculator" class="related-card"><span aria-hidden="true">🎁</span> 13th Cheque / Bonus Tax</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Rates &amp; figures last updated: <span data-tax="checked">December 2026</span> | Based on SARS <span data-tax="yearLong">2026/2027</span> PAYE tax tables</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-disclaimer">For estimation purposes only. CalcVibe does not give financial or tax advice. Payroll systems can round differently, and bonuses, allowances and fringe benefits change PAYE; always verify with SARS or a registered tax practitioner.</div>
+</footer>
+
+<div class="cv-sticky-bar" id="stickyBar" hidden>
+  <span>Take-home up</span> <strong id="stickyUp">R 0</strong><span>/ month</span>
+  <a href="#resultCard">See breakdown</a>
+</div>
+
+<script src="/calcvibe.js?v=20261205-4"></script>
+<script>
+  const C = CalcVibe;
+  const $ = id => document.getElementById(id);
+  const setText = (id, t) => { $(id).textContent = t; };
+  function R(n) { const v = Math.round(n * 100) / 100; return C.fmtR(v, v % 1 === 0 ? 0 : 2); }
+  const plus = n => (n >= 0.005 ? '+ ' : n <= -0.005 ? '− ' : '') + R(Math.abs(n));
+  const minus = n => (n >= 0.005 ? '− ' : '') + R(Math.abs(n));
+  // Percentages with a full stop for decimals, like the rand amounts (3.5%, not 3,5%)
+  const pct = (n, dp = 1) => String(Number((n * 100).toFixed(dp))) + '%';
+
+  function options() {
+    const members = $('medMembers').value;
+    return {
+      age: $('ageBracket').value,
+      members,
+      retirementPct: Math.min(50, Math.max(0, parseFloat($('retirementPct').value) || 0)),
+      premium: members === '0' ? 0 : Math.max(0, C.parseVal($('medPremium').value))
+    };
+  }
+
+  function raiseTypeChanged() {
+    const rand = $('raiseType').value === 'rand';
+    $('raisePrefix').textContent = rand ? 'R' : '%';
+    $('raise').step = rand ? '100' : '0.5';
+    calculate();
+  }
+
+  // Smallest gross (to the cent) whose take-home is at least the target
+  function grossFor(target, opts) {
+    const net = g => C.monthlyPay(g, opts).net;
+    let lo = 0, hi = Math.max(1000, target * 2.5 + opts.premium * 2);
+    while (net(hi) < target) hi *= 2;
+    for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; if (net(mid) >= target) hi = mid; else lo = mid; }
+    return Math.ceil(hi * 100) / 100;
+  }
+
+  function calculate() {
+    const opts = options();
+    $('premiumField').hidden = opts.members === '0';
+    const g0 = Math.max(0, C.parseVal($('monthlyGross').value));
+    const raw = Math.max(0, parseFloat($('raise').value) || 0);
+    const isRand = $('raiseType').value === 'rand';
+    const g1 = Math.round((isRand ? g0 + raw : g0 * (1 + raw / 100)) * 100) / 100;
+    const raisePct = g0 > 0 ? (g1 - g0) / g0 : 0;
+    const inflation = Math.max(0, parseFloat($('inflation').value) || 0) / 100;
+    const a = C.monthlyPay(g0, opts), b = C.monthlyPay(g1, opts);
+    const dGross = g1 - g0, dNet = b.net - a.net;
+
+    setText('resNetUp', R(dNet));
+    setText('stickyUp', R(dNet));
+    setText('resSub', dGross > 0
+      ? `from ${R(a.net)} to ${R(b.net)}, or ${C.fmtR(dNet * 12, 0)} more a year, for a ${pct(raisePct)} raise of ${R(dGross)}`
+      : 'Enter your increase to see what it is worth.');
+    setText('g0', R(g0)); setText('g1', R(g1)); setText('gD', plus(dGross));
+    setText('r0', minus(a.retMonthly)); setText('r1', minus(b.retMonthly)); setText('rD', minus(b.retMonthly - a.retMonthly));
+    setText('p0', minus(a.paye)); setText('p1', minus(b.paye)); setText('pD', minus(b.paye - a.paye));
+    setText('u0', minus(a.uif)); setText('u1', minus(b.uif)); setText('uD', minus(b.uif - a.uif));
+    setText('m0', minus(a.premium)); setText('m1', minus(b.premium)); setText('mD', '—');
+    setText('n0', R(a.net)); setText('n1', R(b.net)); setText('nD', plus(dNet));
+    $('rowRet').hidden = a.retMonthly === 0 && b.retMonthly === 0;
+    $('rowPrem').hidden = a.premium === 0;
+
+    const keep = dGross > 0 ? dNet / dGross : 0;
+    setText('resKeep', dGross > 0 ? pct(keep, 0) : '—');
+
+    // Real terms: take-home growth against inflation
+    const netGrowth = a.net > 0 ? b.net / a.net - 1 : 0;
+    const realGap = b.net - a.net * (1 + inflation);       // rand a month ahead (+) or behind (−) of prices
+    if (a.net > 0 && dGross > 0) {
+      setText('resReal', (realGap >= 0 ? '+ ' : '− ') + R(Math.abs(realGap)));
+      setText('resRealLabel', `a month ${realGap >= 0 ? 'ahead of' : 'behind'} ${pct(inflation)} inflation (take-home up ${pct(netGrowth)})`);
+    } else { setText('resReal', '—'); setText('resRealLabel', 'after inflation'); }
+
+    // The raise needed for take-home to keep up with inflation
+    let neededPct = 0;
+    if (a.net > 0 && inflation > 0) {
+      neededPct = grossFor(a.net * (1 + inflation), opts) / g0 - 1;
+      $('resNeeded').innerHTML = `For your take-home to keep up with ${pct(inflation)} inflation, you need a raise of at least <strong>${pct(neededPct)}</strong>.`;
+    } else $('resNeeded').innerHTML = '';
+
+    // Link to the Salary Calculator with the new salary
+    const p = new URLSearchParams({ monthlyGross: Math.round(g1), ageBracket: opts.age, medMembers: opts.members, retirementPct: opts.retirementPct });
+    if (opts.premium > 0) p.set('medPremium', opts.premium);
+    $('checkLink').href = '/salary-calculator?' + p.toString();
+
+    // Steps
+    const steps = [];
+    if (g0 > 0 && dGross > 0) {
+      steps.push(`Now: ${R(g0)} gross leaves <strong>${R(a.net)}</strong> after ${R(a.paye)} PAYE` + (a.uif ? `, ${R(a.uif)} UIF` : '') + (a.retMonthly ? `, ${R(a.retMonthly)} retirement` : '') + (a.premium ? ` and ${R(a.premium)} medical aid` : '') + `.`);
+      steps.push(`After a ${pct(raisePct)} raise: ${R(g1)} gross leaves <strong>${R(b.net)}</strong> after ${R(b.paye)} PAYE` + (b.uif ? `, ${R(b.uif)} UIF` : '') + (b.retMonthly ? `, ${R(b.retMonthly)} retirement` : '') + (b.premium ? ` and ${R(b.premium)} medical aid` : '') + `.`);
+      const band = b.band && b.paye > 0 ? b.band.rate : 0;
+      steps.push(`Of the ${R(dGross)} raise, ${R(b.paye - a.paye)} goes to PAYE` + (b.uif - a.uif >= 0.005 ? `, ${R(b.uif - a.uif)} to UIF` : '') + (b.retMonthly - a.retMonthly >= 0.005 ? ` and ${R(b.retMonthly - a.retMonthly)} to your retirement fund (still your money, but not in your pocket)` : '') + `. You keep <strong>${R(dNet)}</strong>, or ${pct(keep, 0)}.` +
+        (band ? `<span class="cv-step-sub">Your top tax rate after the raise is ${pct(band, 0)}${a.band && a.paye > 0 && a.band.rate !== band ? `, up from ${pct(a.band.rate, 0)}: only the part above the bracket line is taxed at the higher rate` : ''}.</span>` : ''));
+      if (inflation > 0) steps.push(`Prices up ${pct(inflation)} means your old take-home would need to be ${R(a.net * (1 + inflation))} to buy the same. ` + (realGap >= 0 ? `Your new take-home is ${R(realGap)} a month more than that.` : `Your new take-home is ${R(-realGap)} a month short, so you can afford a little less than last year.`));
+    }
+    $('stepsList').innerHTML = steps.map(x => `<li>${x}</li>`).join('');
+
+    // Table of common raises
+    const rates = [3, 4, 5, 6, 7, 8, 10, 12, 15];
+    $('tableBody').innerHTML = g0 > 0 ? rates.map(r => {
+      const ng = Math.round(g0 * (1 + r / 100) * 100) / 100;
+      const up = C.monthlyPay(ng, opts).net - a.net;
+      return `<tr><td><button type="button" class="cv-use" data-pct="${r}">${r}%</button></td><td>${C.fmtR(ng, 0)}</td><td class="strong">+ ${C.fmtR(up, 0)}</td><td>${pct(up / a.net)}</td></tr>`;
+    }).join('') : '';
+  }
+
+  $('tableBody').addEventListener('click', e => {
+    const btn = e.target.closest('.cv-use');
+    if (!btn) return;
+    $('raiseType').value = 'pct';
+    $('raise').value = btn.dataset.pct;
+    raiseTypeChanged();
+    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  (function () {
+    const bar = $('stickyBar'), card = $('resultCard');
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(entries => { bar.hidden = entries[0].isIntersecting; }, { threshold: 0.15 }).observe(card);
+  })();
+
+  raiseTypeChanged();
+</script>
+</body>
+</html>
