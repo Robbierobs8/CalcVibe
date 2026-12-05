@@ -26,7 +26,8 @@ decimals for large projections (retirement, compound) and 2 for everyday amounts
 - `<script src="/calcvibe.js?v=YYYYMMDD"></script>` just before the page's own `<script>`
 - Cloudflare tells browsers to cache these two files for 4 hours (pages: 0). Whenever you change
   calcvibe.css or calcvibe.js, bump `?v=` to today's date on EVERY page, or returning visitors get
-  new pages with old shared files.
+  new pages with old shared files. Then run `node tools/build-salary-pages.js`: the generated pages
+  copy the `?v=` from salary-calculator.html.
 - calcvibe.js provides: fmtR / parseVal / fmtVal, money-input wiring (class
   `js-money`), copy-to-clipboard (`CalcVibe.copyResult`), shareable URLs
   (`data-share` attribute + `CalcVibe.copyShareLink`), and accessible accordions.
@@ -40,8 +41,15 @@ deduction cap and transfer duty live in `CalcVibe.TAX` at the top of `calcvibe.j
   `uifMonthly()`, `transferDuty()`.
 - Text that quotes a figure uses `<span data-tax="rebates.primary">R 17 820</span>` (current value
   in the HTML, refreshed from the table on load). `data-fmt="pct"` for rates, `"perMonth"`, `"R2"`.
-- Every year after the Budget (late February; new tables apply from 1 March): update `TAX` from
-  sars.gov.za, then the "last updated" notices. Nothing else should need editing.
+- `TAX.previous` holds LAST year's figures, used only for "compared with last year" text. It is part
+  of the same table, not a copy: never use it for current-year maths.
+- The salary sum itself (PAYE, UIF, take-home for a monthly salary) is `CalcVibe.monthlyPay(gross, opts)`.
+  Use it rather than re-doing the steps in a page, so every page gives the same answer.
+- Every year after the Budget (late February; new tables apply from 1 March):
+  1. Move the current figures into `TAX.previous`, then put the new year's figures in `TAX` (from sars.gov.za).
+  2. Update the "last updated" notices (`TAX.checked`).
+  3. Run `node tools/build-salary-pages.js` to rebuild the /salary-after-tax pages.
+  Nothing else should need editing.
 
 ## URLs & SEO (MANDATORY)
 The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
@@ -49,6 +57,26 @@ The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
 - Every page has `<link rel="canonical" href="https://calcvibe.co.za/<page>">` (no `.html`).
 - `sitemap.xml` lists clean URLs only. `404.html` is served for unknown addresses; keep it.
 - Pages that aren't ready for Google get `<meta name="robots" content="noindex">` and stay out of the sitemap.
+
+## Structured Data (labels for search engines)
+- Every indexable page has a `BreadcrumbList` JSON-LD block right after its canonical link (Home > page);
+  the home page has a `WebSite` block (gives Google the site name "CalcVibe").
+- FAQ panels (`.cv-faq` with `<details><summary>`) become `FAQPage` data automatically: calcvibe.js
+  builds it from the visible questions after the SARS figures are filled in. Don't hand-write FAQ
+  JSON-LD on a calculator page; it would go stale at Budget time.
+- Don't add `SoftwareApplication`/`WebApplication` data: Google reports it as an error without
+  star ratings, and ratings must never be invented.
+- Since 2023 Google shows FAQ dropdowns in results only for government and health sites, so FAQ
+  data is for machines (Google's understanding, AI answers, Bing), not for a visual extra.
+
+## Salary-after-tax Pages (/salary-after-tax/<amount>)
+- Built by `tools/build-salary-pages.js` from `CalcVibe.TAX`; never edit the HTML by hand.
+- To add or remove an amount, change `AMOUNTS` in the script and run it: it rewrites the pages, deletes
+  pages no longer listed, and updates their entries in sitemap.xml and the links on salary-calculator.html
+  (between the `salary-after-tax` marker comments; keep the markers).
+- Each page must stay genuinely useful (the answer, the working, what changes it, last year). Keep to
+  common salaries; hundreds of near-identical pages risk Google treating them as spam.
+- Everything in the repo is published, including tools/. Never put secrets or private data in it.
 
 ## Core Calculators (80/20, December 2026)
 Google Search Console showed ~90% of search impressions are salary/tax and retirement queries.

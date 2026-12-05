@@ -498,6 +498,13 @@ input:focus-visible,
 .cv-table thead th:first-child { border-top-left-radius: 8px; }
 .cv-table thead th:last-child { border-top-right-radius: 8px; }
 .cv-table td.strong { font-weight: 600; color: var(--accent); }
+.cv-table a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+@media (max-width: 480px) {
+  /* Four columns must fit a 390px phone without sideways scrolling */
+  .cv-table { font-size: 0.8rem; }
+  .cv-table th, .cv-table td { padding: 0.55rem 0.3rem; }
+  .cv-table thead th { white-space: normal; font-size: 0.62rem; letter-spacing: 0.04em; vertical-align: bottom; }
+}
 .cv-use {
   font: inherit;
   font-weight: 600;
@@ -562,6 +569,56 @@ input:focus-visible,
 .cv-sticky-bar strong { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #6ee9a0; }
 .cv-sticky-bar a { margin-left: auto; color: #fff; font-weight: 600; font-size: 0.8rem; text-decoration: underline; text-underline-offset: 3px; }
 @media (min-width: 900px) { .cv-sticky-bar { display: none !important; } }
+
+/* Bulleted points inside a panel (e.g. "What changes your take-home") */
+.cv-points { list-style: none; margin: 0; padding: 0; }
+.cv-points li {
+  position: relative;
+  padding: 0.7rem 0 0.7rem 1.4rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-light);
+  border-top: 1px solid var(--border);
+}
+.cv-points li:first-child { border-top: none; padding-top: 0.2rem; }
+.cv-points li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 1.25rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.cv-points li:first-child::before { top: 0.75rem; }
+.cv-points strong { color: var(--ink); font-weight: 600; }
+
+/* Pill links to related pages (e.g. the /salary-after-tax amounts) */
+.cv-chips-title { font-size: 0.8rem; font-weight: 600; color: var(--ink); margin: 1.25rem 0 0.6rem; }
+.cv-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.cv-chips a, .cv-chips [aria-current] {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.15s;
+}
+.cv-chips a:hover { border-color: var(--accent); }
+.cv-chips [aria-current] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* /salary-after-tax pages */
+.sat-per { font-size: 0.9rem; font-family: 'Epilogue', sans-serif; color: rgba(255, 255, 255, 0.72); }
+.cv-headline h2.cv-headline-label { font-family: 'Epilogue', sans-serif; margin: 0; }
+.cv-table tr.sat-current td { background: var(--accent-light); font-weight: 600; }
+.sat-stale { background: #fff4dc; color: #6b4a00; text-align: center; font-size: 0.85rem; padding: 0.7rem 1rem; border-bottom: 1px solid #f0d9a0; }
+.sat-stale a { color: inherit; font-weight: 600; }
 
 /* Phones: keep the intro paragraph from pushing the calculator off the first screen */
 @media (max-width: 480px) {

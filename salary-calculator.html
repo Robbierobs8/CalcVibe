@@ -8,6 +8,7 @@
 <meta name="description" content="Work out your take-home pay after PAYE and UIF with the SARS 2026/27 tax tables. See your tax step by step, including medical aid credits and pension.">
 <meta name="keywords" content="salary tax calculator South Africa, take-home pay calculator, how to calculate tax on salary, PAYE calculator 2026/27, net salary South Africa, SARS, UIF">
 <link rel="canonical" href="https://calcvibe.co.za/salary-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Salary Tax Calculator","item":"https://calcvibe.co.za/salary-calculator"}]}</script>
 <meta name="google-site-verification" content="ITemKsIPzdlNXNDdivHryQ_udybfx9siLruXTNzNjY8" />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -461,7 +462,7 @@
     .calc-intro { font-size: 0.8rem; line-height: 1.55; margin-top: 0.6rem; }
   }
 </style>
-<link rel="stylesheet" href="/calcvibe.css?v=20261203">
+<link rel="stylesheet" href="/calcvibe.css?v=20261205">
 </head>
 <body>
 
@@ -603,6 +604,10 @@
         <tbody id="exBody"></tbody>
       </table>
     </div>
+    <h3 class="cv-chips-title">Full breakdown for a salary: tax worked out, what changes it, and last year</h3>
+    <!-- salary-after-tax-links:start -->
+    <ul class="cv-chips"><li><a href="/salary-after-tax/8000">R 8 000</a></li><li><a href="/salary-after-tax/10000">R 10 000</a></li><li><a href="/salary-after-tax/12000">R 12 000</a></li><li><a href="/salary-after-tax/15000">R 15 000</a></li><li><a href="/salary-after-tax/18000">R 18 000</a></li><li><a href="/salary-after-tax/20000">R 20 000</a></li><li><a href="/salary-after-tax/22000">R 22 000</a></li><li><a href="/salary-after-tax/25000">R 25 000</a></li><li><a href="/salary-after-tax/28000">R 28 000</a></li><li><a href="/salary-after-tax/30000">R 30 000</a></li><li><a href="/salary-after-tax/35000">R 35 000</a></li><li><a href="/salary-after-tax/40000">R 40 000</a></li><li><a href="/salary-after-tax/45000">R 45 000</a></li><li><a href="/salary-after-tax/50000">R 50 000</a></li><li><a href="/salary-after-tax/55000">R 55 000</a></li><li><a href="/salary-after-tax/60000">R 60 000</a></li><li><a href="/salary-after-tax/70000">R 70 000</a></li><li><a href="/salary-after-tax/80000">R 80 000</a></li><li><a href="/salary-after-tax/90000">R 90 000</a></li><li><a href="/salary-after-tax/100000">R 100 000</a></li></ul>
+    <!-- salary-after-tax-links:end -->
   </section>
 
   <!-- FAQ -->
@@ -664,7 +669,7 @@
   <a href="#resultCard">See breakdown</a>
 </div>
 
-<script src="/calcvibe.js?v=20261203"></script>
+<script src="/calcvibe.js?v=20261205"></script>
 <script>
   const C = CalcVibe;
   const T = C.TAX;
@@ -682,25 +687,10 @@
     '75plus': 'the primary, secondary and tertiary rebates for people 75 and older'
   };
 
-  // Everything about one salary, per month unless named "annual"
+  // Everything about one salary, per month unless named "annual". The sum itself lives in
+  // calcvibe.js (CalcVibe.monthlyPay) so the /salary-after-tax pages use exactly the same maths.
   function work(monthlyGross, age, members, retirementPct, premium) {
-    const annualGross = monthlyGross * 12;
-    const retMonthly = monthlyGross * retirementPct / 100;
-    const annualRet = retMonthly * 12;
-    const deductible = C.retirementDeductible(annualRet, annualGross);
-    const annualTaxable = annualGross - deductible;
-    const band = C.taxBand(annualTaxable);
-    const beforeRebates = C.taxBeforeRebates(annualTaxable);
-    const rebate = C.rebateFor(age);
-    const annualAfterRebate = Math.max(0, beforeRebates - rebate);
-    const payeBeforeCredit = annualAfterRebate / 12;
-    const medCredit = C.medCreditMonthly(members);
-    const paye = Math.max(0, payeBeforeCredit - medCredit);
-    const uif = C.uifMonthly(monthlyGross);
-    const net = Math.max(0, monthlyGross - retMonthly - paye - uif - premium);
-    return { monthlyGross, annualGross, retMonthly, annualRet, deductible, annualTaxable, band,
-             beforeRebates, rebate, annualAfterRebate, payeBeforeCredit, medCredit, paye, uif,
-             premium, net, members: parseInt(members, 10) || 0, age };
+    return C.monthlyPay(monthlyGross, { age, members, retirementPct, premium });
   }
 
   function setText(id, text) { document.getElementById(id).textContent = text; }
