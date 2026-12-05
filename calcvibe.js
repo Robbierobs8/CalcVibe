@@ -70,7 +70,30 @@
       { from: 2329300,  upTo: 2994800,  base: 53544,   rate: 0.08 },
       { from: 2994800,  upTo: 13310000, base: 106784,  rate: 0.11 },
       { from: 13310000, upTo: Infinity, base: 1241456, rate: 0.13 }
-    ]
+    ],
+
+    /* The tax year before, ONLY for "compared with last year" figures (the
+       /salary-after-tax pages). 2025/26 (1 March 2025 – 28 February 2026),
+       checked on sars.gov.za on 5 December 2026. Each Budget: move the current
+       year's figures down here, then put the new year's figures above. */
+    previous: {
+      year: '2025/26',
+      yearLong: '2025/2026',
+      brackets: [
+        { from: 0,       upTo: 237100,   base: 0,      rate: 0.18 },
+        { from: 237100,  upTo: 370500,   base: 42678,  rate: 0.26 },
+        { from: 370500,  upTo: 512800,   base: 77362,  rate: 0.31 },
+        { from: 512800,  upTo: 673000,   base: 121475, rate: 0.36 },
+        { from: 673000,  upTo: 857900,   base: 179147, rate: 0.39 },
+        { from: 857900,  upTo: 1817000,  base: 251258, rate: 0.41 },
+        { from: 1817000, upTo: Infinity, base: 644489, rate: 0.45 }
+      ],
+      rebates: { primary: 17235, secondary: 9444, tertiary: 3145 },
+      thresholds: { under65: 95750, '65to74': 148217, '75plus': 165689 },
+      medCredit: { main: 364, firstDependant: 364, additional: 246 },
+      uif: { rate: 0.01, ceiling: 17712 },
+      retirementDeduction: { pct: 0.275, cap: 350000 }
+    }
   };
 
   function bandFor(table, amount) {
@@ -80,37 +103,78 @@
     return table[0];
   }
 
+  /* The tax helpers below use the current year (TAX). Pass TAX.previous as the
+     last argument to get last year's figures instead. */
+
   // Tax on a year's taxable income, before rebates
-  function taxBeforeRebates(annualTaxable) {
+  function taxBeforeRebates(annualTaxable, t) {
+    t = t || TAX;
     var a = Math.max(0, Number(annualTaxable) || 0);
-    var b = bandFor(TAX.brackets, a);
+    var b = bandFor(t.brackets, a);
     return b.base + (a - b.from) * b.rate;
   }
 
   // Total rebate for an age bracket: 'under65' | '65to74' | '75plus'
-  function rebateFor(age) {
-    var r = TAX.rebates.primary;
-    if (age === '65to74' || age === '75plus') r += TAX.rebates.secondary;
-    if (age === '75plus') r += TAX.rebates.tertiary;
+  function rebateFor(age, t) {
+    t = t || TAX;
+    var r = t.rebates.primary;
+    if (age === '65to74' || age === '75plus') r += t.rebates.secondary;
+    if (age === '75plus') r += t.rebates.tertiary;
     return r;
   }
 
   // Medical aid tax credit per MONTH for the number of people on the medical aid
-  function medCreditMonthly(members) {
+  function medCreditMonthly(members, t) {
+    t = t || TAX;
     var m = parseInt(members, 10) || 0;
     if (m <= 0) return 0;
-    if (m === 1) return TAX.medCredit.main;
-    return TAX.medCredit.main + TAX.medCredit.firstDependant + TAX.medCredit.additional * (m - 2);
+    if (m === 1) return t.medCredit.main;
+    return t.medCredit.main + t.medCredit.firstDependant + t.medCredit.additional * (m - 2);
   }
 
   // Deductible retirement contributions for a year (27.5% of income, capped)
-  function retirementDeductible(annualContribution, annualIncome) {
-    var limit = Math.min(TAX.retirementDeduction.pct * Math.max(0, annualIncome), TAX.retirementDeduction.cap);
+  function retirementDeductible(annualContribution, annualIncome, t) {
+    t = t || TAX;
+    var limit = Math.min(t.retirementDeduction.pct * Math.max(0, annualIncome), t.retirementDeduction.cap);
     return Math.min(Math.max(0, annualContribution), limit);
   }
 
-  function uifMonthly(monthlyGross) {
-    return Math.min(Math.max(0, monthlyGross), TAX.uif.ceiling) * TAX.uif.rate;
+  function uifMonthly(monthlyGross, t) {
+    t = t || TAX;
+    return Math.min(Math.max(0, monthlyGross), t.uif.ceiling) * t.uif.rate;
+  }
+
+  /* Everything about one monthly salary: PAYE, UIF and take-home, plus each step
+     of the sum (per month unless the name says annual). Used by the Salary Tax
+     Calculator and the /salary-after-tax pages, so they always agree.
+     opts: { age: 'under65' | '65to74' | '75plus', members: people on medical aid,
+             retirementPct: % of salary to a retirement fund, premium: medical aid
+             premium per month (lowers take-home, not tax) } */
+  function monthlyPay(monthlyGross, opts, t) {
+    t = t || TAX;
+    opts = opts || {};
+    var age = opts.age || 'under65';
+    var members = opts.members || 0;
+    var premium = opts.premium || 0;
+    var annualGross = monthlyGross * 12;
+    var retMonthly = monthlyGross * (opts.retirementPct || 0) / 100;
+    var annualRet = retMonthly * 12;
+    var deductible = retirementDeductible(annualRet, annualGross, t);
+    var annualTaxable = annualGross - deductible;
+    var band = bandFor(t.brackets, Math.max(0, annualTaxable));
+    var beforeRebates = taxBeforeRebates(annualTaxable, t);
+    var rebate = rebateFor(age, t);
+    var annualAfterRebate = Math.max(0, beforeRebates - rebate);
+    var payeBeforeCredit = annualAfterRebate / 12;
+    var medCredit = medCreditMonthly(members, t);
+    var paye = Math.max(0, payeBeforeCredit - medCredit);
+    var uif = uifMonthly(monthlyGross, t);
+    var net = Math.max(0, monthlyGross - retMonthly - paye - uif - premium);
+    return { monthlyGross: monthlyGross, annualGross: annualGross, retMonthly: retMonthly,
+             annualRet: annualRet, deductible: deductible, annualTaxable: annualTaxable, band: band,
+             beforeRebates: beforeRebates, rebate: rebate, annualAfterRebate: annualAfterRebate,
+             payeBeforeCredit: payeBeforeCredit, medCredit: medCredit, paye: paye, uif: uif,
+             premium: premium, net: net, members: parseInt(members, 10) || 0, age: age };
   }
 
   function transferDuty(price) {
@@ -120,6 +184,7 @@
   }
 
   TAX.uif.maxMonthly = TAX.uif.ceiling * TAX.uif.rate; // R177.12
+  TAX.previous.uif.maxMonthly = TAX.previous.uif.ceiling * TAX.previous.uif.rate;
 
   // 0.275 -> "27.5%", 0.18 -> "18%"
   function fmtPct(v) {
@@ -286,9 +351,36 @@
     });
   }
 
+  /* ---- FAQ labels for search engines ----
+     Turns the visible questions in a .cv-faq panel into FAQPage structured data,
+     read AFTER fillTaxFigures so the answers quote the current SARS figures and
+     never need editing at Budget time. Skipped if the page already has FAQPage
+     data written into its HTML (the generated /salary-after-tax pages do). */
+  function addFaqSchema() {
+    var items = document.querySelectorAll('.cv-faq details');
+    if (!items.length) return;
+    var existing = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < existing.length; i++) {
+      if (existing[i].textContent.indexOf('"FAQPage"') !== -1) return;
+    }
+    var clean = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var qa = [];
+    Array.prototype.forEach.call(items, function (d) {
+      var q = clean(d.querySelector('summary'));
+      var a = Array.prototype.map.call(d.querySelectorAll('p'), clean).join(' ');
+      if (q && a) qa.push({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } });
+    });
+    if (!qa.length) return;
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: qa });
+    document.head.appendChild(s);
+  }
+
   /* ---- Init ---- */
   document.addEventListener('DOMContentLoaded', function () {
     fillTaxFigures();
+    addFaqSchema();
     attachMoneyInputs();
     initAccordions();
     if (applyShareParams()) runCalculate();
@@ -308,12 +400,13 @@
     toggleAccordion: toggleAccordion,
     TAX: TAX,
     fmtPct: fmtPct,
-    taxBand: function (annualTaxable) { return bandFor(TAX.brackets, Math.max(0, Number(annualTaxable) || 0)); },
+    taxBand: function (annualTaxable, t) { return bandFor((t || TAX).brackets, Math.max(0, Number(annualTaxable) || 0)); },
     taxBeforeRebates: taxBeforeRebates,
     rebateFor: rebateFor,
     medCreditMonthly: medCreditMonthly,
     retirementDeductible: retirementDeductible,
     uifMonthly: uifMonthly,
+    monthlyPay: monthlyPay,
     transferDuty: transferDuty
   };
 
