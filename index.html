@@ -369,7 +369,7 @@
     main { padding: 2rem 1rem 3rem; }
   }
 </style>
-<link rel="stylesheet" href="/calcvibe.css?v=20261205-3">
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-4">
 <style>
   /* Our Mission — nav link + modal */
   .nav-left { display: flex; align-items: center; gap: 1.5rem; }
@@ -514,6 +514,7 @@
   .more-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.5rem; }
   .more-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 1rem; }
   .more-list a { display: flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0; font-size: 0.88rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .more-new { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; color: var(--accent); background: var(--accent-light); padding: 1px 7px; border-radius: 10px; }
   .more-list a:hover, .more-list a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
   @media (max-width: 760px) {
@@ -673,8 +674,10 @@
       </ul>
     </div>
     <div class="more-group">
-      <h3 class="more-title">Work &amp; labour</h3>
+      <h3 class="more-title">Work, leave &amp; dates</h3>
       <ul class="more-list">
+        <li><a href="/public-holidays"><span aria-hidden="true">🗓️</span> Public Holidays 2027 <span class="more-new">New</span></a></li>
+        <li><a href="/working-days-calculator"><span aria-hidden="true">📅</span> Working Days <span class="more-new">New</span></a></li>
         <li><a href="/uif-calculator"><span aria-hidden="true">🛡️</span> UIF Calculator</a></li>
         <li><a href="/overtime-calculator"><span aria-hidden="true">⏰</span> Overtime</a></li>
         <li><a href="/leave-payout-calculator"><span aria-hidden="true">🌴</span> Leave Payout</a></li>
@@ -721,7 +724,7 @@
   </div>
 </div>
 
-<script src="/calcvibe.js?v=20261205-3"></script>
+<script src="/calcvibe.js?v=20261205-4"></script>
 <script>
   (function () {
     var modal = document.getElementById('missionModal');

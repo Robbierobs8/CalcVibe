@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Working Days Calculator South Africa: Business Days Between Dates | CalcVibe</title>
+<meta name="description" content="Count the working days between two dates in South Africa, or add working days to a date, skipping weekends and public holidays. Plus working days per month for 2027.">
+<meta name="keywords" content="working days calculator South Africa, business days calculator, working days between two dates, working days in 2027, add business days to a date, public holidays South Africa">
+<link rel="canonical" href="https://calcvibe.co.za/working-days-calculator">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://calcvibe.co.za/"},{"@type":"ListItem","position":2,"name":"Working Days Calculator","item":"https://calcvibe.co.za/working-days-calculator"}]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #f7f6f2; --white: #ffffff; --ink: #1a1a2e; --ink-light: #5a5a72; --accent: #1a6b3c; --accent-light: #e8f5ee; --accent2: #e8a020; --border: #e2e0d8; }
+  body { background: var(--bg); color: var(--ink); font-family: 'Epilogue', sans-serif; font-weight: 400; line-height: 1.6; min-height: 100vh; }
+  nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.4rem; }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; margin-bottom: 2px; }
+  .breadcrumb { font-size: 0.78rem; color: var(--ink-light); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .breadcrumb a { color: var(--accent); text-decoration: none; }
+  .breadcrumb a:hover { text-decoration: underline; }
+  .page-header { background: var(--white); border-bottom: 1px solid var(--border); padding: 2.25rem 1.5rem 2rem; text-align: center; }
+  .eyebrow { display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem; }
+  h1 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+  .page-sub { color: var(--ink-light); font-size: 0.95rem; font-weight: 300; }
+  .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  .calc-body { padding: 1.75rem; }
+  .field { margin-bottom: 1.25rem; }
+  .calc-card .calc-body > .field:last-child { margin-bottom: 0; }
+  label, .label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--ink-light); margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+  input[type="number"], input[type="date"] { width: 100%; padding: 0.8rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 1.05rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; -moz-appearance: textfield; min-height: 3.1rem; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+  input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(26,107,60,0.1); background-color: var(--white); }
+  select { width: 100%; padding: 0.85rem 1rem; font-family: 'Epilogue', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--ink); background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; outline: none; cursor: pointer; appearance: none; -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a5a72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.3rem; margin-bottom: 1.4rem; }
+  .mode-switch button { font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--ink-light); background: none; border: none; border-radius: 9px; padding: 0.6rem 0.5rem; cursor: pointer; line-height: 1.3; }
+  .mode-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .check { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.86rem; color: var(--ink); margin-bottom: 0.7rem; cursor: pointer; font-weight: 400; letter-spacing: 0; }
+  .check input { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; accent-color: var(--accent); flex-shrink: 0; }
+  .results { background: var(--ink); border-radius: 12px; padding: 1.5rem; }
+  .hol-in-range { margin-top: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+  .hol-in-range strong { color: #fff; font-weight: 600; }
+  .cv-table.month-table th, .cv-table.month-table td { white-space: normal; vertical-align: top; }
+  .cv-table.month-table td:last-child, .cv-table.month-table th:last-child { text-align: left; color: var(--ink-light); }
+  .cv-table.month-table th:last-child { color: #fff; }
+  .cv-panel p a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+  .related { margin-top: 1.5rem; }
+  .related-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.75rem; }
+  .related-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+  .related-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem 1rem; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; font-size: 0.82rem; font-weight: 500; color: var(--ink); transition: border-color 0.2s, box-shadow 0.2s; }
+  .related-card:hover { border-color: var(--accent); box-shadow: 0 2px 12px rgba(26,26,46,0.07); }
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 2rem; text-align: center; margin-top: 2rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 0.4rem; }
+  .footer-text { font-size: 0.75rem; color: var(--ink-light); font-weight: 300; }
+  .footer-disclaimer { margin: 0.6rem auto 0; font-size: 0.68rem; max-width: 500px; }
+  @media (max-width: 640px) { .related-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) {
+    nav { padding: 0 1rem; }
+    .cv-layout { padding: 1.25rem 1rem 3rem; }
+    .cv-panel, .calc-body { padding: 1.25rem; }
+    .page-header { padding: 1.5rem 1rem 1.25rem; }
+    .page-header h1 { font-size: 1.7rem; }
+    .page-sub { font-size: 0.88rem; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/calcvibe.css?v=20261205-4">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to calculator</a>
+
+<nav>
+  <a href="/" class="logo">CalcVibe<span class="logo-dot"></span></a>
+  <div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>›</span>
+    <span>Working Days</span>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="eyebrow">Weekends &amp; public holidays · South Africa</div>
+  <h1>Working Days Calculator</h1>
+  <p class="page-sub">Count the business days between two dates, or find the date that is a number of working days away.</p>
+  <p class="calc-intro">Weekends and South African public holidays are left out, including the Mondays that become holidays when a holiday falls on a Sunday. Use it for notice periods, delivery and payment deadlines, leave and project plans.</p>
+</div>
+
+<main id="main" class="cv-layout">
+  <div class="cv-cols">
+
+    <!-- Inputs -->
+    <div class="calc-card">
+      <div class="calc-body">
+        <div class="mode-switch" role="group" aria-label="What do you want to work out?">
+          <button type="button" id="modeCount" aria-pressed="true">Working days between dates</button>
+          <button type="button" id="modeAdd" aria-pressed="false">Add working days to a date</button>
+        </div>
+        <input type="hidden" id="mode" value="count" data-share>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="startDate">Start date</label>
+            <input type="date" id="startDate" data-share>
+          </div>
+          <div class="field" id="endField">
+            <label for="endDate">End date</label>
+            <input type="date" id="endDate" data-share>
+          </div>
+          <div class="field" id="daysField" hidden>
+            <label for="addDays">Working days to add</label>
+            <input type="number" id="addDays" value="10" min="-1000" max="1000" step="1" inputmode="numeric" data-share>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="workWeek">Your work week</label>
+          <select id="workWeek" data-share>
+            <option value="5">Monday to Friday</option>
+            <option value="6">Monday to Saturday</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="check" id="incStartWrap"><input type="checkbox" id="incStart" checked data-share> Count the start date as a working day</label>
+          <label class="check"><input type="checkbox" id="skipHols" checked data-share> Skip South African public holidays</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <section class="calc-card cv-sticky" id="resultCard" aria-label="Result">
+      <div class="calc-body">
+        <div class="results">
+          <div class="cv-headline" id="results" aria-live="polite" aria-atomic="true">
+            <div class="cv-headline-label" id="resLabel">Working days</div>
+            <div class="cv-headline-value" id="resValue">—</div>
+            <div class="cv-headline-sub" id="resSub"></div>
+          </div>
+          <table class="cv-breakdown">
+            <tbody id="resBreak"></tbody>
+          </table>
+          <div class="hol-in-range" id="resHols"></div>
+        </div>
+        <div class="result-actions">
+          <button type="button" class="btn-action" onclick="CalcVibe.copyShareLink(this)">Copy share link</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cv-panel" aria-labelledby="monthsTitle">
+    <h2 id="monthsTitle">Working days per month in <span id="monthsYear">2027</span></h2>
+    <p id="monthsIntro">For a Monday-to-Friday week, after public holidays. <strong id="monthsTotal">251</strong> working days in the year.</p>
+    <div class="cv-table-wrap">
+      <table class="cv-table month-table">
+        <thead><tr><th scope="col">Month</th><th scope="col">Working days</th><th scope="col">Public holidays on weekdays</th></tr></thead>
+        <tbody id="monthsBody">
+          <tr><td>January</td><td class="strong">20</td><td>1 New Year's Day</td></tr>
+          <tr><td>February</td><td class="strong">20</td><td>—</td></tr>
+          <tr><td>March</td><td class="strong">20</td><td>22 Human Rights Day (observed), 26 Good Friday, 29 Family Day</td></tr>
+          <tr><td>April</td><td class="strong">21</td><td>27 Freedom Day</td></tr>
+          <tr><td>May</td><td class="strong">21</td><td>—</td></tr>
+          <tr><td>June</td><td class="strong">21</td><td>16 Youth Day</td></tr>
+          <tr><td>July</td><td class="strong">22</td><td>—</td></tr>
+          <tr><td>August</td><td class="strong">21</td><td>9 National Women's Day</td></tr>
+          <tr><td>September</td><td class="strong">21</td><td>24 Heritage Day</td></tr>
+          <tr><td>October</td><td class="strong">21</td><td>—</td></tr>
+          <tr><td>November</td><td class="strong">22</td><td>—</td></tr>
+          <tr><td>December</td><td class="strong">21</td><td>16 Day of Reconciliation, 27 Day of Goodwill (observed)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="input-help" style="margin-top:0.8rem">See every date and the long weekends on the <a href="/public-holidays">public holidays page</a>.</p>
+  </section>
+
+  <section class="cv-panel" aria-labelledby="howTitle">
+    <h2 id="howTitle">How the count works</h2>
+    <ul class="cv-points">
+      <li><strong>Between dates:</strong> every day from the start date to the end date is checked, and both dates count. Untick "Count the start date" when the clock starts the day after, as it does for most notice periods and deadlines.</li>
+      <li><strong>Adding days:</strong> the start date itself is never counted. 10 working days from a Friday lands on the Friday two weeks later if there are no holidays in between. A negative number counts backwards.</li>
+      <li><strong>Public holidays:</strong> the 12 holidays in the Public Holidays Act, the Monday after any that falls on a Sunday, and special holidays the President has declared (such as election days). Future special holidays can only be added once they are announced.</li>
+    </ul>
+  </section>
+
+  <section class="cv-panel cv-faq" aria-labelledby="faqTitle">
+    <h2 id="faqTitle">Questions about working days</h2>
+
+    <details>
+      <summary>How many working days are there in 2027?</summary>
+      <p>251 for a Monday-to-Friday week. 2027 has 261 weekdays, and 10 public holidays fall on a weekday: New Year's Day, Human Rights Day (observed on Monday 22 March), Good Friday, Family Day, Freedom Day, Youth Day, Women's Day, Heritage Day, the Day of Reconciliation and the Day of Goodwill (observed on Monday 27 December).</p>
+    </details>
+
+    <details>
+      <summary>What is a business day in South Africa?</summary>
+      <p>Usually any day other than a Saturday, Sunday or public holiday. Some laws and contracts define it themselves, so check the wording of the document you're working from. For example, the Consumer Protection Act uses business days for cooling-off periods.</p>
+    </details>
+
+    <details>
+      <summary>Is Saturday a working day?</summary>
+      <p>For many shops and other businesses that trade on Saturdays, yes. Choose "Monday to Saturday" if your work week includes Saturdays. Sundays and public holidays are always left out.</p>
+    </details>
+
+    <details>
+      <summary>Do I count the first day?</summary>
+      <p>For "how many working days from 1 to 31 March" both dates count, which is the default here. For a deadline such as "within 10 business days of today", today usually isn't counted: use "Add working days to a date", or untick "Count the start date".</p>
+    </details>
+  </section>
+
+  <div class="related">
+    <div class="related-title">Related Calculators</div>
+    <div class="related-grid">
+      <a href="/public-holidays" class="related-card"><span aria-hidden="true">🗓️</span> Public Holidays &amp; Leave Planner</a>
+      <a href="/leave-payout-calculator" class="related-card"><span aria-hidden="true">🌴</span> Leave Payout Calculator</a>
+      <a href="/overtime-calculator" class="related-card"><span aria-hidden="true">⏰</span> Overtime Calculator</a>
+    </div>
+  </div>
+</main>
+
+<div class="last-updated">Dates last checked: December 2026 | Based on the Public Holidays Act 36 of 1994 and gov.za</div>
+
+<footer>
+  <div class="footer-logo">CalcVibe</div>
+  <div class="footer-text">Free South African financial &amp; labour calculators</div>
+  <div class="footer-disclaimer">For planning purposes only. Special public holidays can be declared at short notice, and contracts and laws can define business days differently. CalcVibe does not give legal advice.</div>
+</footer>
+
+<script src="/calcvibe.js?v=20261205-4"></script>
+<script>
+  const C = CalcVibe;
+  const DAY = 86400000;
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const MON3 = MONTHS.map(m => m.slice(0, 3));
+  const DAY3 = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const $ = id => document.getElementById(id);
+  const toT = iso => Date.parse(iso + 'T00:00:00Z');
+  const isoOf = t => new Date(t).toISOString().slice(0, 10);
+  const fmt = t => { const d = new Date(t); return `${DAY3[d.getUTCDay()]} ${d.getUTCDate()} ${MON3[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const plural = (n, w) => `${n.toLocaleString('en-ZA')} ${w}${n === 1 ? '' : 's'}`;
+
+  const holCache = {};
+  function holidayName(t) {
+    const y = new Date(t).getUTCFullYear();
+    if (!holCache[y]) { holCache[y] = {}; C.publicHolidays(y).forEach(h => { holCache[y][h.date] = h.name; }); }
+    return holCache[y][isoOf(t)] || null;
+  }
+  // What kind of day: 'work', 'weekend' or 'holiday' (a holiday on a working weekday)
+  function kind(t, opts) {
+    const wd = new Date(t).getUTCDay();
+    if (wd === 0 || (wd === 6 && opts.week === 5)) return 'weekend';
+    if (opts.skipHols && holidayName(t)) return 'holiday';
+    return 'work';
+  }
+
+  function opts() { return { week: +$('workWeek').value, skipHols: $('skipHols').checked }; }
+
+  function setMode(m) {
+    $('mode').value = m;
+    $('modeCount').setAttribute('aria-pressed', String(m === 'count'));
+    $('modeAdd').setAttribute('aria-pressed', String(m === 'add'));
+    $('endField').hidden = m !== 'count';
+    $('daysField').hidden = m !== 'add';
+    $('incStartWrap').hidden = m !== 'count';
+    calculate();
+  }
+
+  function holList(hols) {
+    if (!hols.length) return '';
+    const shown = hols.slice(0, 8).map(h => `${fmt(h.t).replace(/ \d{4}$/, '')} ${h.name}`).join(', ');
+    return `<strong>Public holidays skipped:</strong> ${shown}${hols.length > 8 ? `, and ${hols.length - 8} more` : ''}.`;
+  }
+
+  function calculate() {
+    const o = opts();
+    const sIso = $('startDate').value;
+    if (!sIso) return;
+    const s = toT(sIso);
+    const rows = [];
+    if ($('mode').value === 'count') {
+      const eIso = $('endDate').value;
+      if (!eIso) return;
+      let a = s, b = toT(eIso), sign = 1;
+      if (b < a) { [a, b] = [b, a]; sign = -1; }
+      if (!$('incStart').checked) a += DAY;   // the clock starts the day after the start date
+      let work = 0, weekend = 0;
+      const hols = [];
+      for (let t = a; t <= b; t += DAY) {
+        const k = kind(t, o);
+        if (k === 'work') work++;
+        else if (k === 'weekend') weekend++;
+        else hols.push({ t, name: holidayName(t) });
+      }
+      const cal = Math.max(0, Math.round((b - a) / DAY) + 1);
+      $('resLabel').textContent = 'Working days';
+      $('resValue').textContent = plural(work, 'working day');
+      $('resSub').textContent = cal ? `${sign < 0 ? 'from ' + fmt(toT(eIso)) + ' to ' + fmt(s) : 'from ' + fmt(a) + ' to ' + fmt(b)}` : 'The dates leave no days to count.';
+      rows.push(['Calendar days', cal], [o.week === 5 ? 'Saturdays and Sundays' : 'Sundays', weekend]);
+      if (o.skipHols) rows.push(['Public holidays on working days', hols.length]);
+      rows.push(['Working days', work]);
+      $('resBreak').innerHTML = rows.map((r, i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><th scope="row">${r[0]}</th><td>${r[1].toLocaleString('en-ZA')}</td></tr>`).join('');
+      $('resHols').innerHTML = holList(hols);
+    } else {
+      const n = Math.max(-1000, Math.min(1000, Math.round(parseFloat($('addDays').value) || 0)));
+      const step = n < 0 ? -DAY : DAY;
+      let t = s, left = Math.abs(n), skippedWeekend = 0;
+      const hols = [];
+      while (left > 0) {
+        t += step;
+        const k = kind(t, o);
+        if (k === 'work') left--;
+        else if (k === 'weekend') skippedWeekend++;
+        else hols.push({ t, name: holidayName(t) });
+      }
+      $('resLabel').textContent = n < 0 ? `${plural(-n, 'working day')} before ${fmt(s)}` : `${plural(n, 'working day')} after ${fmt(s)}`;
+      $('resValue').textContent = fmt(t);
+      const cal = Math.abs(Math.round((t - s) / DAY));
+      $('resSub').textContent = n === 0 ? 'Add a number of days to count.' : `${plural(cal, 'calendar day')} ${n < 0 ? 'earlier' : 'later'}`;
+      rows.push([o.week === 5 ? 'Weekend days skipped' : 'Sundays skipped', skippedWeekend]);
+      if (o.skipHols) rows.push(['Public holidays skipped', hols.length]);
+      rows.push(['Working days counted', Math.abs(n)]);
+      $('resBreak').innerHTML = rows.map((r, i) => `<tr${i === rows.length - 1 ? ' class="total"' : ''}><th scope="row">${r[0]}</th><td>${r[1].toLocaleString('en-ZA')}</td></tr>`).join('');
+      $('resHols').innerHTML = holList(hols);
+    }
+  }
+
+  /* Working days per month (Monday to Friday). The page is written for 2027 (update the
+     heading, static table and FAQ each year); once that year has passed it shows the current one. */
+  function renderMonths(y) {
+    const o = { week: 5, skipHols: true };
+    let total = 0;
+    $('monthsBody').innerHTML = MONTHS.map((name, m) => {
+      let work = 0;
+      const hols = [];
+      for (let t = Date.UTC(y, m, 1); new Date(t).getUTCMonth() === m; t += DAY) {
+        const k = kind(t, o);
+        if (k === 'work') work++;
+        else if (k === 'holiday') hols.push(`${new Date(t).getUTCDate()} ${holidayName(t)}`);
+      }
+      total += work;
+      return `<tr><td>${name}</td><td class="strong">${work}</td><td>${hols.join(', ') || '—'}</td></tr>`;
+    }).join('');
+    $('monthsYear').textContent = y;
+    $('monthsTotal').textContent = total;
+  }
+
+  // Defaults: today to the same date next month (local time, not UTC)
+  const now = new Date();
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const next = new Date(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  $('startDate').value = todayIso;
+  $('endDate').value = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}-${String(next.getDate()).padStart(2, '0')}`;
+
+  $('modeCount').addEventListener('click', () => setMode('count'));
+  $('modeAdd').addEventListener('click', () => setMode('add'));
+  $('mode').addEventListener('input', e => setMode(e.target.value === 'add' ? 'add' : 'count'));
+  ['startDate', 'endDate', 'addDays'].forEach(id => $(id).addEventListener('input', calculate));
+  ['workWeek', 'incStart', 'skipHols'].forEach(id => $(id).addEventListener('change', calculate));
+  renderMonths(Math.max(2027, now.getFullYear()));
+  calculate();
+</script>
+</body>
+</html>

@@ -78,6 +78,18 @@ The site runs on Cloudflare Pages, which 308-redirects `/page.html` to `/page`.
   common salaries; hundreds of near-identical pages risk Google treating them as spam.
 - Everything in the repo is published, including tools/. Never put secrets or private data in it.
 
+## Public Holidays & Working Days (/public-holidays, /working-days-calculator)
+- Dates come from `CalcVibe.publicHolidays(year)` in calcvibe.js: the 12 holidays in the Public
+  Holidays Act, Easter worked out each year, and the Monday after a Sunday holiday ("observed").
+- One-off holidays (election days etc.) go in `SPECIAL_HOLIDAYS` in calcvibe.js as soon as the
+  President declares them, then bump `?v=`.
+- Both pages are written for one year (2027 now). Each December, move them on a year: the H1, title,
+  meta description, the static holiday list and FAQ dates on /public-holidays (`PAGE_YEAR` in its
+  script), and the static per-month table, total and FAQ on /working-days-calculator (and the
+  `Math.max(2027, …)` in its script). Print the new figures with node from `publicHolidays`, don't type them.
+- gov.za's list can leave out an "observed" Monday (it omitted Mon 27 Dec 2027). Section 2(1) of the
+  Act still makes it a holiday, so keep it.
+
 ## Core Calculators (80/20, December 2026)
 Google Search Console showed ~90% of search impressions are salary/tax and retirement queries.
 - Core, featured on the home page in two groups:
@@ -88,6 +100,8 @@ Google Search Console showed ~90% of search impressions are salary/tax and retir
   people search for, in the salary/tax/retirement/savings space. Salary and Income Tax use the side-by-side `.cv-*` layout in
   `calcvibe.css` (result beside the inputs, take-home bar on phones, step-by-step working, FAQ).
 - Everything else is parked: live, in the sitemap, listed under "More calculators", no new work.
+  Exception: Public Holidays + leave planner and Working Days (added Dec 2026, under "Work, leave &
+  dates") are traffic pages; "public holidays <year>" searches peak in December and January.
 - Sign-in (Supabase, `cv-auth.js`) is parked with the Portfolio Tracker and loads ONLY on
   `portfolio-tracker.html` (library pinned to an exact version). Don't add it to other pages.
 

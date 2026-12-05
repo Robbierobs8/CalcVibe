@@ -169,6 +169,66 @@
     return Math.max(0, afterRebate - medCreditMonthly(members, t) * 12);
   }
 
+  /* ---- South African public holidays (Public Holidays Act 36 of 1994) ----
+     Twelve holidays a year; Good Friday and Family Day follow Easter. Whenever a public
+     holiday falls on a Sunday, the Monday after it is a public holiday too. One-off days
+     declared by the President (elections, special days) must be added to SPECIAL_HOLIDAYS
+     when they are announced. Checked against gov.za/about-sa/public-holidays, 5 Dec 2026. */
+  var SPECIAL_HOLIDAYS = [
+    { date: '2016-08-03', name: 'Local government elections' },
+    { date: '2019-05-08', name: 'National and provincial elections' },
+    { date: '2021-11-01', name: 'Local government elections' },
+    { date: '2022-12-27', name: 'Special public holiday' },
+    { date: '2023-12-15', name: 'Special public holiday' },
+    { date: '2024-05-29', name: 'National and provincial elections' }
+  ];
+  var FIXED_HOLIDAYS = [
+    [1, 1, "New Year's Day"], [3, 21, 'Human Rights Day'], [4, 27, 'Freedom Day'],
+    [5, 1, "Workers' Day"], [6, 16, 'Youth Day'], [8, 9, "National Women's Day"],
+    [9, 24, 'Heritage Day'], [12, 16, 'Day of Reconciliation'], [12, 25, 'Christmas Day'],
+    [12, 26, 'Day of Goodwill']
+  ];
+
+  // Dates as 'YYYY-MM-DD' strings; arithmetic in UTC so time zones never shift a day
+  function isoDate(t) { return new Date(t).toISOString().slice(0, 10); }
+  function utc(y, m, d) { return Date.UTC(y, m - 1, d); }
+  var DAY_MS = 86400000;
+
+  // Easter Sunday (Gregorian calendar, "anonymous" algorithm) as a UTC timestamp
+  function easterSunday(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+    return utc(y, month, day);
+  }
+
+  // All public holidays in a calendar year: [{ date: 'YYYY-MM-DD', name, observed }], sorted
+  function publicHolidays(year) {
+    var list = FIXED_HOLIDAYS.map(function (h) { return { t: utc(year, h[0], h[1]), name: h[2], observed: false }; });
+    var easter = easterSunday(year);
+    list.push({ t: easter - 2 * DAY_MS, name: 'Good Friday', observed: false });
+    list.push({ t: easter + DAY_MS, name: 'Family Day', observed: false });
+    var taken = {};
+    list.forEach(function (h) { taken[h.t] = true; });
+    list.slice().forEach(function (h) {
+      if (new Date(h.t).getUTCDay() === 0) {
+        var monday = h.t + DAY_MS;
+        if (!taken[monday]) { list.push({ t: monday, name: h.name + ' (observed)', observed: true }); taken[monday] = true; }
+      }
+    });
+    SPECIAL_HOLIDAYS.forEach(function (s) {
+      if (s.date.slice(0, 4) === String(year)) {
+        var p = s.date.split('-');
+        var t = utc(+p[0], +p[1], +p[2]);
+        if (!taken[t]) { list.push({ t: t, name: s.name, observed: false }); taken[t] = true; }
+      }
+    });
+    list.sort(function (x, y) { return x.t - y.t; });
+    return list.map(function (h) { return { date: isoDate(h.t), name: h.name, observed: h.observed }; });
+  }
+
   // Age in years -> the rebate bracket SARS uses
   function ageBracket(years) {
     var y = Number(years) || 0;
@@ -434,6 +494,8 @@
     monthlyPay: monthlyPay,
     annualTax: annualTax,
     ageBracket: ageBracket,
+    publicHolidays: publicHolidays,
+    easterSunday: function (y) { return isoDate(easterSunday(y)); },
     transferDuty: transferDuty
   };
 
